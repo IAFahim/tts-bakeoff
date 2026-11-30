@@ -43,6 +43,9 @@ case "${1:-}" in
     wait_for_ci
     docker run --rm --name "tts-$1-$2" "${LIMITS[@]}" "${GPU[@]}" "${SEALED[@]}" -e CI_BUSY="$(ci_busy)" \
       "$IMAGE" python3 "/lab/app/$1.py" "$2" ;;
+  heard)
+    wait_for_ci
+    docker run --rm "${LIMITS[@]}" "${GPU[@]}" "${SEALED[@]}" "$IMAGE" /lab/venvs/ming/bin/python /lab/app/heard.py ;;
   up)
     relay_up
     if ! running tts-web; then
@@ -52,5 +55,5 @@ case "${1:-}" in
     fi
     echo up ;;
   down) docker rm -f tts-web tts-relay >/dev/null 2>&1 || true; echo down ;;
-  *) echo "lab.sh build | fetch ID | env ID | sample ID | bench ID | up | down"; exit 2 ;;
+  *) echo "lab.sh build | fetch ID | env ID | sample ID | bench ID | heard | up | down"; exit 2 ;;
 esac

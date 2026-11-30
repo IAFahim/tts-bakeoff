@@ -35,7 +35,7 @@
           "ram_mb": 7490
         }
       ],
-      "stopped": "next step would not fit in RAM"
+      "stopped": "next step would pass the lab's 12 GB RAM limit"
     },
     "cpu": {
       "rows": [

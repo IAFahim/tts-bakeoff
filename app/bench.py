@@ -77,7 +77,7 @@ def device_bench(model, device, folder):
             stopped = "next step would not fit in VRAM beside audio8"
             break
         if row["ram_mb"] and row["ram_mb"] * 2 > RAM_LIMIT_MB:
-            stopped = "next step would not fit in RAM"
+            stopped = "next step would pass the lab's 12 GB RAM limit"
             break
     return {"rows": rows, "stopped": stopped}
 

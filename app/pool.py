@@ -5,7 +5,7 @@ import subprocess
 import time
 
 CONFIG = json.load(open("/lab/app/models.json"))
-MODELS = {model["id"]: model for model in CONFIG["models"]}
+MODELS = {model["id"]: model for model in CONFIG["models"] + CONFIG["listeners"]}
 
 
 def gpu_memory():

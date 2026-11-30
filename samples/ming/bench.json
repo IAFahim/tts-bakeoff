@@ -50,7 +50,7 @@
           "ram_mb": 5880
         }
       ],
-      "stopped": "next step would not fit in RAM"
+      "stopped": "next step would pass the lab's 12 GB RAM limit"
     }
   }
 }

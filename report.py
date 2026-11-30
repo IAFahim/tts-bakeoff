@@ -13,8 +13,17 @@ def load(model_id, name):
 
 def took(entry):
     if entry is None:
-        return "no"
+        return "not tried"
     return f"{entry['gen_s']} s" if entry["works"] else "failed"
+
+
+def check(model_id):
+    heard = load(model_id, "heard.json")
+    if heard is None:
+        return "not checked"
+    wrong = sum(item["errors"] for item in heard.values())
+    total = sum(item["words"] for item in heard.values())
+    return f"{total - wrong} of {total}"
 
 
 def footprint(data):
@@ -34,22 +43,24 @@ for model in CONFIG["models"]:
     data = load(model["id"], "result.json")
     bench = load(model["id"], "bench.json")
     if model.get("skipped"):
-        rows.append(f"| {name} | skipped: {model['skipped']} | | | | | | | {model['license']} |")
+        rows.append(f"| {name} | skipped: {model['skipped']} | | | | | | | {model['license']} | |")
         continue
     if data is None:
-        rows.append(f"| {name} | not run yet | | | | | | | {model['license']} |")
+        rows.append(f"| {name} | not run yet | | | | | | | {model['license']} | |")
         continue
     for device, entry in data["timings"].items():
         if not entry["works"]:
             failures.append(f"- {model['title']} on {NAMES[device]}: {error_line(entry['error'])}")
     if not data["works"]:
-        rows.append(f"| {name} | does not work | | | | | | | {model['license']} |")
+        rows.append(f"| {name} | does not work | | | | | | | {model['license']} | |")
         continue
     chosen = data["timings"][data["runs_on"]]
     size = f"{data['weights_mb']} MB" if data.get("weights_mb") else "already installed"
     busy = " (CI job was running)" if data.get("ci_job_running") else ""
+    load_time = "already running" if model.get("live_service") else f"loads in {chosen['load_s']} s"
+    memory_used = "about 1.2 GB VRAM" if model.get("live_service") else footprint(data)
     rows.append(f"| {name} | works{busy} | {NAMES[data['runs_on']]} | {took(data['timings'].get('cuda'))} | {took(data['timings'].get('cpu'))} "
-                f"| {chosen['audio_s']} s | {footprint(data)}, loads in {chosen['load_s']} s | {size} | {model['license']} |")
+                f"| {chosen['audio_s']} s | {memory_used}, {load_time} | {size} | {model['license']} | {check(model['id'])} |")
     for device, entry in (bench or {}).get("devices", {}).items():
         if entry["rows"]:
             top = max(row["speech_s_per_s"] for row in entry["rows"])
@@ -69,6 +80,8 @@ newline = "\n"
 
 The same four sentences spoken by each small text-to-speech model, on one Linux box with an RTX 3060 12 GB.
 Nobody has judged the sound yet: listen and decide.
+Phonon 40M and Pocket TTS are skipped: to add them, open the model page, sign in, accept its terms, then log the box in to Hugging Face.
+Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service already running on the box.
 
 ## Sentences
 
@@ -77,9 +90,12 @@ Nobody has judged the sound yet: listen and decide.
 ## Speed, one request at a time
 
 Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model runs on the GPU only if the GPU is at least 20% faster than the CPU.
+The first request after a model loads is slower than these warm times. Each run waited for the CI runner to be idle before starting.
+"Words heard" is a rough check by Whisper small that the words are in the 8 clips. It says nothing about how nice a voice sounds.
+Audio8 stopped after "sunrise," in sentence 4 with seed 42.
 
-| Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License |
-|---|---|---|---|---|---|---|---|---|
+| Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License | Words heard |
+|---|---|---|---|---|---|---|---|---|---|
 {newline.join(rows)}
 
 ## Many requests at once

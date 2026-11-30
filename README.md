@@ -2,6 +2,8 @@
 
 The same four sentences spoken by each small text-to-speech model, on one Linux box with an RTX 3060 12 GB.
 Nobody has judged the sound yet: listen and decide.
+Phonon 40M and Pocket TTS are skipped: to add them, open the model page, sign in, accept its terms, then log the box in to Hugging Face.
+Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service already running on the box.
 
 ## Sentences
 
@@ -13,20 +15,23 @@ Nobody has judged the sound yet: listen and decide.
 ## Speed, one request at a time
 
 Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model runs on the GPU only if the GPU is at least 20% faster than the CPU.
+The first request after a model loads is slower than these warm times. Each run waited for the CI runner to be idle before starting.
+"Words heard" is a rough check by Whisper small that the words are in the 8 clips. It says nothing about how nice a voice sounds.
+Audio8 stopped after "sunrise," in sentence 4 with seed 42.
 
-| Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License |
-|---|---|---|---|---|---|---|---|---|
-| [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | works | GPU | 0.072 s | 1.155 s | 5.15 s | 912 MB VRAM, loads in 8.14 s | 328.3 MB | Apache-2.0 |
-| [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | works | CPU | 0.07 s | 0.082 s | 6.0 s | 566 MB RAM, loads in 0.46 s | 43.2 MB | Apache-2.0 |
-| [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | works | GPU | 2.58 s | 9.481 s | 4.9 s | 3130 MB VRAM, loads in 8.03 s | 3003.3 MB | MIT |
-| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 |
-| [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) |
-| [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | works | GPU | 3.915 s | no | 5.34 s | in the running service, loads in 0.01 s | already installed | Apache-2.0 |
-| [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | works | CPU | 0.131 s | 0.038 s | 5.01 s | 138 MB RAM, loads in 0.3 s | 26.8 MB | Apache-2.0 |
-| [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | works | GPU | 0.041 s | 0.111 s | 5.03 s | 364 MB VRAM, loads in 7.71 s | 62.4 MB | Apache-2.0 |
-| [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | works | GPU | 0.012 s | 0.039 s | 5.17 s | 214 MB VRAM, loads in 1.92 s | 52.1 MB | Apache-2.0 |
-| [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | works | CPU | no | 0.268 s | 5.04 s | 405 MB RAM, loads in 0.12 s | 65.9 MB | Apache-2.0 |
-| [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | works | GPU | 0.073 s | 1.146 s | 5.58 s | 516 MB VRAM, loads in 9.18 s | 258.7 MB | Apache-2.0 |
+| Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License | Words heard |
+|---|---|---|---|---|---|---|---|---|---|
+| [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | works | GPU | 0.072 s | 1.155 s | 5.15 s | 912 MB VRAM, loads in 8.14 s | 328.3 MB | Apache-2.0 | 134 of 134 |
+| [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | works | CPU | 0.07 s | 0.082 s | 6.0 s | 566 MB RAM, loads in 0.46 s | 43.2 MB | Apache-2.0 | 134 of 134 |
+| [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | works | GPU | 2.58 s | 9.481 s | 4.9 s | 3130 MB VRAM, loads in 8.03 s | 3003.3 MB | MIT | 134 of 134 |
+| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 | |
+| [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) | |
+| [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | works | GPU | 3.915 s | not tried | 5.34 s | about 1.2 GB VRAM, already running | already installed | Apache-2.0 | 119 of 134 |
+| [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | works | CPU | 0.131 s | 0.038 s | 5.01 s | 138 MB RAM, loads in 0.3 s | 26.8 MB | Apache-2.0 | 134 of 134 |
+| [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | works | GPU | 0.041 s | 0.111 s | 5.03 s | 364 MB VRAM, loads in 7.71 s | 62.4 MB | Apache-2.0 | 134 of 134 |
+| [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | works | GPU | 0.012 s | 0.039 s | 5.17 s | 214 MB VRAM, loads in 1.92 s | 52.1 MB | Apache-2.0 | 134 of 134 |
+| [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | works | CPU | not tried | 0.268 s | 5.04 s | 405 MB RAM, loads in 0.12 s | 65.9 MB | Apache-2.0 | 134 of 134 |
+| [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | works | GPU | 0.073 s | 1.146 s | 5.58 s | 516 MB VRAM, loads in 9.18 s | 258.7 MB | Apache-2.0 | 134 of 134 |
 
 ## Many requests at once
 
@@ -37,21 +42,21 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 
 | Model | On | Best N | Speech per second | Wait, middle / worst | Memory at best | All steps | Why it stopped |
 |---|---|---|---|---|---|---|---|
-| Kokoro 82M | GPU | 1 | 70.03x | 0.073 s / 0.076 s | 912 MB VRAM | 1: 70.03x, 2: 72.28x, 4: 74.18x | next step would not fit in RAM |
-| Kokoro 82M | CPU | 1 | 6.65x | 0.768 s / 0.794 s | 1712 MB RAM | 1: 6.65x, 2: 6.33x, 4: 5.17x | next step would not fit in RAM |
+| Kokoro 82M | GPU | 1 | 70.03x | 0.073 s / 0.076 s | 912 MB VRAM | 1: 70.03x, 2: 72.28x, 4: 74.18x | next step would pass the lab's 12 GB RAM limit |
+| Kokoro 82M | CPU | 1 | 6.65x | 0.768 s / 0.794 s | 1712 MB RAM | 1: 6.65x, 2: 6.33x, 4: 5.17x | next step would pass the lab's 12 GB RAM limit |
 | Paradee 8M v1.3 | GPU | 4 | 212.8x | 0.099 s / 0.127 s | 1557 MB VRAM | 1: 84.65x, 2: 153.22x, 4: 212.8x, 8: 226.27x | more at once stopped adding speed |
 | Paradee 8M v1.3 | CPU | 8 | 138.92x | 0.322 s / 0.42 s | 4524 MB RAM | 1: 70.29x, 2: 104.11x, 4: 119.24x, 8: 138.92x, 16: 99.35x | more at once stopped adding speed |
 | Ming 3.0 TTS 0.5B | GPU | 2 | 3.17x | 3.097 s / 3.099 s | 6259 MB VRAM | 1: 1.93x, 2: 3.17x | next step would not fit in VRAM beside audio8 |
-| Ming 3.0 TTS 0.5B | CPU | 2 | 0.82x | 11.948 s / 12.25 s | 5880 MB RAM | 1: 0.55x, 2: 0.82x | next step would not fit in RAM |
+| Ming 3.0 TTS 0.5B | CPU | 2 | 0.82x | 11.948 s / 12.25 s | 5880 MB RAM | 1: 0.55x, 2: 0.82x | next step would pass the lab's 12 GB RAM limit |
 | Audio8 TTS Realistic (the running service) | GPU | 1 | 1.36x | 3.917 s / 3.924 s | service | 1: 1.36x, 2: 1.36x, 4: 1.36x | reached the highest level tried |
 | tiny-voca 4.5M | GPU | 1 | 38.29x | 0.131 s / 0.131 s | 198 MB VRAM | 1: 38.29x, 2: 38.1x, 4: 38.45x, 8: 38.1x | more at once stopped adding speed |
 | tiny-voca 4.5M | CPU | 8 | 267.72x | 0.112 s / 0.198 s | 1091 MB RAM | 1: 125.48x, 2: 198.01x, 4: 225.39x, 8: 267.72x, 16: 191.17x | more at once stopped adding speed |
-| Inflect Micro v3 | GPU | 4 | 189.08x | 0.098 s / 0.114 s | 1453 MB VRAM | 1: 117.22x, 2: 165.11x, 4: 189.08x | next step would not fit in RAM |
-| Inflect Micro v3 | CPU | 8 | 87.85x | 0.42 s / 0.536 s | 8841 MB RAM | 1: 50.16x, 2: 64.74x, 4: 74.61x, 8: 87.85x | next step would not fit in RAM |
-| nano-edge-tts standalone | GPU | 4 | 959.91x | 0.018 s / 0.025 s | 853 MB VRAM | 1: 476.34x, 2: 701.48x, 4: 959.91x | next step would not fit in RAM |
-| nano-edge-tts standalone | CPU | 8 | 255.94x | 0.147 s / 0.201 s | 6248 MB RAM | 1: 114.49x, 2: 115.27x, 4: 224.68x, 8: 255.94x | next step would not fit in RAM |
+| Inflect Micro v3 | GPU | 4 | 189.08x | 0.098 s / 0.114 s | 1453 MB VRAM | 1: 117.22x, 2: 165.11x, 4: 189.08x | next step would pass the lab's 12 GB RAM limit |
+| Inflect Micro v3 | CPU | 8 | 87.85x | 0.42 s / 0.536 s | 8841 MB RAM | 1: 50.16x, 2: 64.74x, 4: 74.61x, 8: 87.85x | next step would pass the lab's 12 GB RAM limit |
+| nano-edge-tts standalone | GPU | 4 | 959.91x | 0.018 s / 0.025 s | 853 MB VRAM | 1: 476.34x, 2: 701.48x, 4: 959.91x | next step would pass the lab's 12 GB RAM limit |
+| nano-edge-tts standalone | CPU | 8 | 255.94x | 0.147 s / 0.201 s | 6248 MB RAM | 1: 114.49x, 2: 115.27x, 4: 224.68x, 8: 255.94x | next step would pass the lab's 12 GB RAM limit |
 | Phonon 31M | CPU | 1 | 18.36x | 0.276 s / 0.282 s | 415 MB RAM | 1: 18.36x, 2: 13.32x, 4: 9.56x, 8: 9.69x | more at once stopped adding speed |
-| Inflect Mini v3 | GPU | 1 | 74.05x | 0.075 s / 0.078 s | 516 MB VRAM | 1: 74.05x, 2: 76.69x, 4: 80.63x | next step would not fit in RAM |
+| Inflect Mini v3 | GPU | 1 | 74.05x | 0.075 s / 0.078 s | 516 MB VRAM | 1: 74.05x, 2: 76.69x, 4: 80.63x | next step would pass the lab's 12 GB RAM limit |
 | Inflect Mini v3 | CPU | 1 | 7.37x | 0.746 s / 0.783 s | 1215 MB RAM | 1: 7.37x, 2: 6.77x, 4: 6.33x, 8: 6.89x | more at once stopped adding speed |
 
 ## Failures
