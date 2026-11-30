@@ -1,0 +1,85 @@
+{
+  "id": "tinyvoca",
+  "ci_job_running": false,
+  "weights_mb": 26.8,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 0.94,
+      "first_s": 0.721,
+      "gen_s": 0.131,
+      "audio_s": 5.01,
+      "vram_mb": 198,
+      "ram_mb": 947
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 0.3,
+      "first_s": 0.129,
+      "gen_s": 0.038,
+      "audio_s": 5.01,
+      "vram_mb": null,
+      "ram_mb": 138
+    }
+  },
+  "clips": [
+    {
+      "file": "F2-1.wav",
+      "voice": "F2",
+      "sentence": 1,
+      "gen_s": 0.119,
+      "audio_s": 5.01
+    },
+    {
+      "file": "F2-2.wav",
+      "voice": "F2",
+      "sentence": 2,
+      "gen_s": 0.049,
+      "audio_s": 5.44
+    },
+    {
+      "file": "F2-3.wav",
+      "voice": "F2",
+      "sentence": 3,
+      "gen_s": 0.029,
+      "audio_s": 3.96
+    },
+    {
+      "file": "F2-4.wav",
+      "voice": "F2",
+      "sentence": 4,
+      "gen_s": 0.049,
+      "audio_s": 5.74
+    },
+    {
+      "file": "M2-1.wav",
+      "voice": "M2",
+      "sentence": 1,
+      "gen_s": 0.035,
+      "audio_s": 4.57
+    },
+    {
+      "file": "M2-2.wav",
+      "voice": "M2",
+      "sentence": 2,
+      "gen_s": 0.037,
+      "audio_s": 4.82
+    },
+    {
+      "file": "M2-3.wav",
+      "voice": "M2",
+      "sentence": 3,
+      "gen_s": 0.029,
+      "audio_s": 3.87
+    },
+    {
+      "file": "M2-4.wav",
+      "voice": "M2",
+      "sentence": 4,
+      "gen_s": 0.041,
+      "audio_s": 5.22
+    }
+  ],
+  "runs_on": "cpu",
+  "works": true
+}

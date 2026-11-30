@@ -1,0 +1,106 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 38.29,
+          "wait_median_s": 0.131,
+          "wait_worst_s": 0.131,
+          "audio_s": 5.01,
+          "vram_mb": 198,
+          "vram_free_mb": 9724,
+          "ram_mb": 947
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 38.1,
+          "wait_median_s": 0.261,
+          "wait_worst_s": 0.267,
+          "audio_s": 5.01,
+          "vram_mb": 395,
+          "vram_free_mb": 9527,
+          "ram_mb": 1899
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 38.45,
+          "wait_median_s": 0.516,
+          "wait_worst_s": 0.524,
+          "audio_s": 5.01,
+          "vram_mb": 725,
+          "vram_free_mb": 9197,
+          "ram_mb": 3801
+        },
+        {
+          "at_once": 8,
+          "speech_s_per_s": 38.1,
+          "wait_median_s": 1.04,
+          "wait_worst_s": 1.079,
+          "audio_s": 5.01,
+          "vram_mb": 1580,
+          "vram_free_mb": 8342,
+          "ram_mb": 7593
+        }
+      ],
+      "stopped": "more at once stopped adding speed"
+    },
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 125.48,
+          "wait_median_s": 0.04,
+          "wait_worst_s": 0.04,
+          "audio_s": 5.01,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 137
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 198.01,
+          "wait_median_s": 0.049,
+          "wait_worst_s": 0.051,
+          "audio_s": 5.01,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 269
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 225.39,
+          "wait_median_s": 0.07,
+          "wait_worst_s": 0.099,
+          "audio_s": 5.01,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 548
+        },
+        {
+          "at_once": 8,
+          "speech_s_per_s": 267.72,
+          "wait_median_s": 0.112,
+          "wait_worst_s": 0.198,
+          "audio_s": 5.01,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 1091
+        },
+        {
+          "at_once": 16,
+          "speech_s_per_s": 191.17,
+          "wait_median_s": 0.336,
+          "wait_worst_s": 0.88,
+          "audio_s": 5.01,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 2187
+        }
+      ],
+      "stopped": "more at once stopped adding speed"
+    }
+  }
+}

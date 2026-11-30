@@ -22,7 +22,7 @@ Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model r
 | [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 |
 | [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) |
 | [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | works | GPU | 3.915 s | no | 5.34 s | in the running service, loads in 0.01 s | already installed | Apache-2.0 |
-| [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | not run yet | | | | | | | Apache-2.0 |
+| [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | works | CPU | 0.131 s | 0.038 s | 5.01 s | 138 MB RAM, loads in 0.3 s | 26.8 MB | Apache-2.0 |
 | [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | not run yet | | | | | | | Apache-2.0 |
 | [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | not run yet | | | | | | | Apache-2.0 |
 | [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | not run yet | | | | | | | Apache-2.0 |
@@ -44,6 +44,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Ming 3.0 TTS 0.5B | GPU | 2 | 3.17x | 3.097 s / 3.099 s | 6259 MB VRAM | 1: 1.93x, 2: 3.17x | next step would not fit in VRAM beside audio8 |
 | Ming 3.0 TTS 0.5B | CPU | 2 | 0.82x | 11.948 s / 12.25 s | 5880 MB RAM | 1: 0.55x, 2: 0.82x | next step would not fit in RAM |
 | Audio8 TTS Realistic (the running service) | GPU | 1 | 1.36x | 3.917 s / 3.924 s | service | 1: 1.36x, 2: 1.36x, 4: 1.36x | reached the highest level tried |
+| tiny-voca 4.5M | GPU | 1 | 38.29x | 0.131 s / 0.131 s | 198 MB VRAM | 1: 38.29x, 2: 38.1x, 4: 38.45x, 8: 38.1x | more at once stopped adding speed |
+| tiny-voca 4.5M | CPU | 8 | 267.72x | 0.112 s / 0.198 s | 1091 MB RAM | 1: 125.48x, 2: 198.01x, 4: 225.39x, 8: 267.72x, 16: 191.17x | more at once stopped adding speed |
 
 ## Failures
 
@@ -78,6 +80,13 @@ None.
 |---|---|---|---|---|
 | seed-7 | [play](samples/audio8/seed-7-1.wav) | [play](samples/audio8/seed-7-2.wav) | [play](samples/audio8/seed-7-3.wav) | [play](samples/audio8/seed-7-4.wav) |
 | seed-42 | [play](samples/audio8/seed-42-1.wav) | [play](samples/audio8/seed-42-2.wav) | [play](samples/audio8/seed-42-3.wav) | [play](samples/audio8/seed-42-4.wav) |
+
+### tiny-voca 4.5M
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| F2 | [play](samples/tinyvoca/F2-1.wav) | [play](samples/tinyvoca/F2-2.wav) | [play](samples/tinyvoca/F2-3.wav) | [play](samples/tinyvoca/F2-4.wav) |
+| M2 | [play](samples/tinyvoca/M2-1.wav) | [play](samples/tinyvoca/M2-2.wav) | [play](samples/tinyvoca/M2-3.wav) | [play](samples/tinyvoca/M2-4.wav) |
 
 ## Live page
 
