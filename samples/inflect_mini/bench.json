@@ -1,0 +1,86 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 74.05,
+          "wait_median_s": 0.075,
+          "wait_worst_s": 0.078,
+          "audio_s": 5.58,
+          "vram_mb": 516,
+          "vram_free_mb": 9406,
+          "ram_mb": 1923
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 76.69,
+          "wait_median_s": 0.145,
+          "wait_worst_s": 0.149,
+          "audio_s": 5.58,
+          "vram_mb": 1031,
+          "vram_free_mb": 8891,
+          "ram_mb": 3737
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 80.63,
+          "wait_median_s": 0.267,
+          "wait_worst_s": 0.287,
+          "audio_s": 5.58,
+          "vram_mb": 2061,
+          "vram_free_mb": 7861,
+          "ram_mb": 7490
+        }
+      ],
+      "stopped": "next step would not fit in RAM"
+    },
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 7.37,
+          "wait_median_s": 0.746,
+          "wait_worst_s": 0.783,
+          "audio_s": 5.58,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 1215
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 6.77,
+          "wait_median_s": 1.517,
+          "wait_worst_s": 1.666,
+          "audio_s": 5.58,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 2450
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 6.33,
+          "wait_median_s": 3.073,
+          "wait_worst_s": 3.869,
+          "audio_s": 5.58,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 4771
+        },
+        {
+          "at_once": 8,
+          "speech_s_per_s": 6.89,
+          "wait_median_s": 5.939,
+          "wait_worst_s": 7.849,
+          "audio_s": 5.58,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 9663
+        }
+      ],
+      "stopped": "more at once stopped adding speed"
+    }
+  }
+}

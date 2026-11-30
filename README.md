@@ -26,7 +26,7 @@ Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model r
 | [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | works | GPU | 0.041 s | 0.111 s | 5.03 s | 364 MB VRAM, loads in 7.71 s | 62.4 MB | Apache-2.0 |
 | [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | works | GPU | 0.012 s | 0.039 s | 5.17 s | 214 MB VRAM, loads in 1.92 s | 52.1 MB | Apache-2.0 |
 | [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | works | CPU | no | 0.268 s | 5.04 s | 405 MB RAM, loads in 0.12 s | 65.9 MB | Apache-2.0 |
-| [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | not run yet | | | | | | | Apache-2.0 |
+| [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | works | GPU | 0.073 s | 1.146 s | 5.58 s | 516 MB VRAM, loads in 9.18 s | 258.7 MB | Apache-2.0 |
 
 ## Many requests at once
 
@@ -51,6 +51,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | nano-edge-tts standalone | GPU | 4 | 959.91x | 0.018 s / 0.025 s | 853 MB VRAM | 1: 476.34x, 2: 701.48x, 4: 959.91x | next step would not fit in RAM |
 | nano-edge-tts standalone | CPU | 8 | 255.94x | 0.147 s / 0.201 s | 6248 MB RAM | 1: 114.49x, 2: 115.27x, 4: 224.68x, 8: 255.94x | next step would not fit in RAM |
 | Phonon 31M | CPU | 1 | 18.36x | 0.276 s / 0.282 s | 415 MB RAM | 1: 18.36x, 2: 13.32x, 4: 9.56x, 8: 9.69x | more at once stopped adding speed |
+| Inflect Mini v3 | GPU | 1 | 74.05x | 0.075 s / 0.078 s | 516 MB VRAM | 1: 74.05x, 2: 76.69x, 4: 80.63x | next step would not fit in RAM |
+| Inflect Mini v3 | CPU | 1 | 7.37x | 0.746 s / 0.783 s | 1215 MB RAM | 1: 7.37x, 2: 6.77x, 4: 6.33x, 8: 6.89x | more at once stopped adding speed |
 
 ## Failures
 
@@ -113,6 +115,13 @@ None.
 |---|---|---|---|---|
 | Zoey | [play](samples/phonon31/Zoey-1.wav) | [play](samples/phonon31/Zoey-2.wav) | [play](samples/phonon31/Zoey-3.wav) | [play](samples/phonon31/Zoey-4.wav) |
 | Easton | [play](samples/phonon31/Easton-1.wav) | [play](samples/phonon31/Easton-2.wav) | [play](samples/phonon31/Easton-3.wav) | [play](samples/phonon31/Easton-4.wav) |
+
+### Inflect Mini v3
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| cassidy | [play](samples/inflect_mini/cassidy-1.wav) | [play](samples/inflect_mini/cassidy-2.wav) | [play](samples/inflect_mini/cassidy-3.wav) | [play](samples/inflect_mini/cassidy-4.wav) |
+| mark | [play](samples/inflect_mini/mark-1.wav) | [play](samples/inflect_mini/mark-2.wav) | [play](samples/inflect_mini/mark-3.wav) | [play](samples/inflect_mini/mark-4.wav) |
 
 ## Live page
 
