@@ -1,0 +1,85 @@
+{
+  "id": "paradee",
+  "ci_job_running": false,
+  "weights_mb": 43.2,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 1.46,
+      "first_s": 2.383,
+      "gen_s": 0.07,
+      "audio_s": 6.0,
+      "vram_mb": 390,
+      "ram_mb": 1242
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 0.46,
+      "first_s": 1.726,
+      "gen_s": 0.082,
+      "audio_s": 6.0,
+      "vram_mb": null,
+      "ram_mb": 566
+    }
+  },
+  "clips": [
+    {
+      "file": "af_heart-1.wav",
+      "voice": "af_heart",
+      "sentence": 1,
+      "gen_s": 1.698,
+      "audio_s": 6.0
+    },
+    {
+      "file": "af_heart-2.wav",
+      "voice": "af_heart",
+      "sentence": 2,
+      "gen_s": 0.104,
+      "audio_s": 6.38
+    },
+    {
+      "file": "af_heart-3.wav",
+      "voice": "af_heart",
+      "sentence": 3,
+      "gen_s": 0.067,
+      "audio_s": 4.65
+    },
+    {
+      "file": "af_heart-4.wav",
+      "voice": "af_heart",
+      "sentence": 4,
+      "gen_s": 0.086,
+      "audio_s": 6.5
+    },
+    {
+      "file": "am_puck-1.wav",
+      "voice": "am_puck",
+      "sentence": 1,
+      "gen_s": 0.077,
+      "audio_s": 5.67
+    },
+    {
+      "file": "am_puck-2.wav",
+      "voice": "am_puck",
+      "sentence": 2,
+      "gen_s": 0.1,
+      "audio_s": 6.45
+    },
+    {
+      "file": "am_puck-3.wav",
+      "voice": "am_puck",
+      "sentence": 3,
+      "gen_s": 0.064,
+      "audio_s": 4.5
+    },
+    {
+      "file": "am_puck-4.wav",
+      "voice": "am_puck",
+      "sentence": 4,
+      "gen_s": 0.08,
+      "audio_s": 6.47
+    }
+  ],
+  "runs_on": "cpu",
+  "works": true
+}

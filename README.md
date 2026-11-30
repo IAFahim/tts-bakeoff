@@ -17,7 +17,7 @@ Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model r
 | Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License |
 |---|---|---|---|---|---|---|---|---|
 | [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | works | GPU | 0.072 s | 1.155 s | 5.15 s | 912 MB VRAM, loads in 8.14 s | 328.3 MB | Apache-2.0 |
-| [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | not run yet | | | | | | | Apache-2.0 |
+| [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | works | CPU | 0.07 s | 0.082 s | 6.0 s | 566 MB RAM, loads in 0.46 s | 43.2 MB | Apache-2.0 |
 | [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | not run yet | | | | | | | MIT |
 | [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 |
 | [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) |
@@ -30,14 +30,17 @@ Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model r
 
 ## Many requests at once
 
-N copies of the model each make sentence 1 three times, all at the same moment.
+N copies of the model each make sentence 1 three times, all at the same moment. On CPU each copy gets 6/N threads.
+"Best N" is the fewest copies that reach 90% of the top total speed.
 "Speech per second" is seconds of speech made per second of waiting: 20x keeps up with about 20 listeners.
 Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existing audio8 service holding about 1.3 GB of VRAM.
 
 | Model | On | Best N | Speech per second | Wait, middle / worst | Memory at best | All steps | Why it stopped |
 |---|---|---|---|---|---|---|---|
-| Kokoro 82M | GPU | 4 | 74.18x | 0.274 s / 0.286 s | 3645 MB VRAM | 1: 70.03x, 2: 72.28x, 4: 74.18x | next step would not fit in RAM |
+| Kokoro 82M | GPU | 1 | 70.03x | 0.073 s / 0.076 s | 912 MB VRAM | 1: 70.03x, 2: 72.28x, 4: 74.18x | next step would not fit in RAM |
 | Kokoro 82M | CPU | 1 | 6.65x | 0.768 s / 0.794 s | 1712 MB RAM | 1: 6.65x, 2: 6.33x, 4: 5.17x | next step would not fit in RAM |
+| Paradee 8M v1.3 | GPU | 4 | 212.8x | 0.099 s / 0.127 s | 1557 MB VRAM | 1: 84.65x, 2: 153.22x, 4: 212.8x, 8: 226.27x | more at once stopped adding speed |
+| Paradee 8M v1.3 | CPU | 8 | 138.92x | 0.322 s / 0.42 s | 4524 MB RAM | 1: 70.29x, 2: 104.11x, 4: 119.24x, 8: 138.92x, 16: 99.35x | more at once stopped adding speed |
 
 ## Failures
 
@@ -51,6 +54,13 @@ None.
 |---|---|---|---|---|
 | af_heart | [play](samples/kokoro/af_heart-1.wav) | [play](samples/kokoro/af_heart-2.wav) | [play](samples/kokoro/af_heart-3.wav) | [play](samples/kokoro/af_heart-4.wav) |
 | am_michael | [play](samples/kokoro/am_michael-1.wav) | [play](samples/kokoro/am_michael-2.wav) | [play](samples/kokoro/am_michael-3.wav) | [play](samples/kokoro/am_michael-4.wav) |
+
+### Paradee 8M v1.3
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| af_heart | [play](samples/paradee/af_heart-1.wav) | [play](samples/paradee/af_heart-2.wav) | [play](samples/paradee/af_heart-3.wav) | [play](samples/paradee/af_heart-4.wav) |
+| am_puck | [play](samples/paradee/am_puck-1.wav) | [play](samples/paradee/am_puck-2.wav) | [play](samples/paradee/am_puck-3.wav) | [play](samples/paradee/am_puck-4.wav) |
 
 ## Live page
 
