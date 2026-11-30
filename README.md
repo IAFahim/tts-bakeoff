@@ -24,7 +24,7 @@ The first request after a model loads is slower than these warm times. Each run 
 | [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | works | GPU | 0.072 s | 1.155 s | 5.15 s | 912 MB VRAM, loads in 8.14 s | 328.3 MB | Apache-2.0 | 134 of 134 |
 | [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | works | CPU | 0.07 s | 0.082 s | 6.0 s | 566 MB RAM, loads in 0.46 s | 43.2 MB | Apache-2.0 | 134 of 134 |
 | [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | works | GPU | 2.58 s | 9.481 s | 4.9 s | 3130 MB VRAM, loads in 8.03 s | 3003.3 MB | MIT | 134 of 134 |
-| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | works | GPU | 0.299 s | 1.203 s | 4.24 s | 848 MB VRAM, loads in 6.54 s | 463.5 MB | CC-BY-4.0 (gated, accepted by the owner) | 134 of 134 |
+| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | works | GPU | 0.299 s | 1.203 s | 4.24 s | 848 MB VRAM, loads in 6.54 s | 231.8 MB | CC-BY-4.0 (gated, accepted by the owner) | 134 of 134 |
 | [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | works | CPU | not tried | 0.296 s | 5.2 s | 416 MB RAM, loads in 0.08 s | 76.0 MB | CC-BY-NC-4.0, no commercial use (gated, accepted by the owner) | 134 of 134 |
 | [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | works | GPU | 3.915 s | not tried | 5.34 s | about 1.2 GB VRAM, already running | already installed | Apache-2.0 | 134 of 134 |
 | [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | works | CPU | 0.131 s | 0.038 s | 5.01 s | 138 MB RAM, loads in 0.3 s | 26.8 MB | Apache-2.0 | 134 of 134 |

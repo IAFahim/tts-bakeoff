@@ -11,7 +11,7 @@ GPU_MUST_BE_THIS_MUCH_FASTER = 0.8
 def weights_mb(model_id):
     total = sum(os.path.getsize(os.path.join(root, name))
                 for root, _, names in os.walk(f"/lab/models/{model_id}") if ".cache" not in root
-                for name in names)
+                for name in names if not os.path.islink(os.path.join(root, name)))
     return round(total / 1e6, 1)
 
 

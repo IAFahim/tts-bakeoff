@@ -1,7 +1,7 @@
 {
   "id": "pocket",
   "ci_job_running": false,
-  "weights_mb": 463.5,
+  "weights_mb": 231.8,
   "timings": {
     "cuda": {
       "works": true,
