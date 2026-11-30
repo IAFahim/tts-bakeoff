@@ -1,0 +1,41 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 1.36,
+          "wait_median_s": 3.917,
+          "wait_worst_s": 3.924,
+          "audio_s": 5.34,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": null
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 1.36,
+          "wait_median_s": 7.838,
+          "wait_worst_s": 7.845,
+          "audio_s": 5.34,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": null
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 1.36,
+          "wait_median_s": 15.672,
+          "wait_worst_s": 15.692,
+          "audio_s": 5.34,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": null
+        }
+      ],
+      "stopped": "reached the highest level tried"
+    }
+  }
+}

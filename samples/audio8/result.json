@@ -1,0 +1,76 @@
+{
+  "id": "audio8",
+  "ci_job_running": false,
+  "weights_mb": 0.0,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 0.01,
+      "first_s": 8.87,
+      "gen_s": 3.915,
+      "audio_s": 5.34,
+      "vram_mb": null,
+      "ram_mb": null
+    }
+  },
+  "clips": [
+    {
+      "file": "seed-7-1.wav",
+      "voice": "seed-7",
+      "sentence": 1,
+      "gen_s": 3.918,
+      "audio_s": 5.34
+    },
+    {
+      "file": "seed-7-2.wav",
+      "voice": "seed-7",
+      "sentence": 2,
+      "gen_s": 5.218,
+      "audio_s": 6.18
+    },
+    {
+      "file": "seed-7-3.wav",
+      "voice": "seed-7",
+      "sentence": 3,
+      "gen_s": 4.923,
+      "audio_s": 5.06
+    },
+    {
+      "file": "seed-7-4.wav",
+      "voice": "seed-7",
+      "sentence": 4,
+      "gen_s": 5.814,
+      "audio_s": 7.01
+    },
+    {
+      "file": "seed-42-1.wav",
+      "voice": "seed-42",
+      "sentence": 1,
+      "gen_s": 4.455,
+      "audio_s": 5.53
+    },
+    {
+      "file": "seed-42-2.wav",
+      "voice": "seed-42",
+      "sentence": 2,
+      "gen_s": 5.052,
+      "audio_s": 6.5
+    },
+    {
+      "file": "seed-42-3.wav",
+      "voice": "seed-42",
+      "sentence": 3,
+      "gen_s": 4.055,
+      "audio_s": 4.97
+    },
+    {
+      "file": "seed-42-4.wav",
+      "voice": "seed-42",
+      "sentence": 4,
+      "gen_s": 6.274,
+      "audio_s": 8.17
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}
