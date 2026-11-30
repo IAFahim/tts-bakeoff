@@ -1,0 +1,76 @@
+{
+  "id": "phonon31",
+  "ci_job_running": false,
+  "weights_mb": 65.9,
+  "timings": {
+    "cpu": {
+      "works": true,
+      "load_s": 0.12,
+      "first_s": 0.467,
+      "gen_s": 0.268,
+      "audio_s": 5.04,
+      "vram_mb": null,
+      "ram_mb": 405
+    }
+  },
+  "clips": [
+    {
+      "file": "Zoey-1.wav",
+      "voice": "Zoey",
+      "sentence": 1,
+      "gen_s": 0.413,
+      "audio_s": 5.04
+    },
+    {
+      "file": "Zoey-2.wav",
+      "voice": "Zoey",
+      "sentence": 2,
+      "gen_s": 0.296,
+      "audio_s": 5.44
+    },
+    {
+      "file": "Zoey-3.wav",
+      "voice": "Zoey",
+      "sentence": 3,
+      "gen_s": 0.223,
+      "audio_s": 4.16
+    },
+    {
+      "file": "Zoey-4.wav",
+      "voice": "Zoey",
+      "sentence": 4,
+      "gen_s": 0.301,
+      "audio_s": 5.76
+    },
+    {
+      "file": "Easton-1.wav",
+      "voice": "Easton",
+      "sentence": 1,
+      "gen_s": 0.277,
+      "audio_s": 4.64
+    },
+    {
+      "file": "Easton-2.wav",
+      "voice": "Easton",
+      "sentence": 2,
+      "gen_s": 0.276,
+      "audio_s": 5.28
+    },
+    {
+      "file": "Easton-3.wav",
+      "voice": "Easton",
+      "sentence": 3,
+      "gen_s": 0.227,
+      "audio_s": 4.24
+    },
+    {
+      "file": "Easton-4.wav",
+      "voice": "Easton",
+      "sentence": 4,
+      "gen_s": 0.28,
+      "audio_s": 5.44
+    }
+  ],
+  "runs_on": "cpu",
+  "works": true
+}

@@ -25,7 +25,7 @@ Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model r
 | [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | works | CPU | 0.131 s | 0.038 s | 5.01 s | 138 MB RAM, loads in 0.3 s | 26.8 MB | Apache-2.0 |
 | [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | works | GPU | 0.041 s | 0.111 s | 5.03 s | 364 MB VRAM, loads in 7.71 s | 62.4 MB | Apache-2.0 |
 | [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | works | GPU | 0.012 s | 0.039 s | 5.17 s | 214 MB VRAM, loads in 1.92 s | 52.1 MB | Apache-2.0 |
-| [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | not run yet | | | | | | | Apache-2.0 |
+| [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | works | CPU | no | 0.268 s | 5.04 s | 405 MB RAM, loads in 0.12 s | 65.9 MB | Apache-2.0 |
 | [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | not run yet | | | | | | | Apache-2.0 |
 
 ## Many requests at once
@@ -50,6 +50,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Inflect Micro v3 | CPU | 8 | 87.85x | 0.42 s / 0.536 s | 8841 MB RAM | 1: 50.16x, 2: 64.74x, 4: 74.61x, 8: 87.85x | next step would not fit in RAM |
 | nano-edge-tts standalone | GPU | 4 | 959.91x | 0.018 s / 0.025 s | 853 MB VRAM | 1: 476.34x, 2: 701.48x, 4: 959.91x | next step would not fit in RAM |
 | nano-edge-tts standalone | CPU | 8 | 255.94x | 0.147 s / 0.201 s | 6248 MB RAM | 1: 114.49x, 2: 115.27x, 4: 224.68x, 8: 255.94x | next step would not fit in RAM |
+| Phonon 31M | CPU | 1 | 18.36x | 0.276 s / 0.282 s | 415 MB RAM | 1: 18.36x, 2: 13.32x, 4: 9.56x, 8: 9.69x | more at once stopped adding speed |
 
 ## Failures
 
@@ -105,6 +106,13 @@ None.
 |---|---|---|---|---|
 | af_heart | [play](samples/nano/af_heart-1.wav) | [play](samples/nano/af_heart-2.wav) | [play](samples/nano/af_heart-3.wav) | [play](samples/nano/af_heart-4.wav) |
 | am_michael | [play](samples/nano/am_michael-1.wav) | [play](samples/nano/am_michael-2.wav) | [play](samples/nano/am_michael-3.wav) | [play](samples/nano/am_michael-4.wav) |
+
+### Phonon 31M
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| Zoey | [play](samples/phonon31/Zoey-1.wav) | [play](samples/phonon31/Zoey-2.wav) | [play](samples/phonon31/Zoey-3.wav) | [play](samples/phonon31/Zoey-4.wav) |
+| Easton | [play](samples/phonon31/Easton-1.wav) | [play](samples/phonon31/Easton-2.wav) | [play](samples/phonon31/Easton-3.wav) | [play](samples/phonon31/Easton-4.wav) |
 
 ## Live page
 

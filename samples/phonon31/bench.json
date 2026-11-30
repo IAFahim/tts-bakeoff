@@ -1,0 +1,51 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 18.36,
+          "wait_median_s": 0.276,
+          "wait_worst_s": 0.282,
+          "audio_s": 5.04,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 415
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 13.32,
+          "wait_median_s": 0.742,
+          "wait_worst_s": 0.86,
+          "audio_s": 5.04,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 821
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 9.56,
+          "wait_median_s": 2.03,
+          "wait_worst_s": 2.285,
+          "audio_s": 5.04,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 1548
+        },
+        {
+          "at_once": 8,
+          "speech_s_per_s": 9.69,
+          "wait_median_s": 4.002,
+          "wait_worst_s": 5.27,
+          "audio_s": 5.04,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 3134
+        }
+      ],
+      "stopped": "more at once stopped adding speed"
+    }
+  }
+}
