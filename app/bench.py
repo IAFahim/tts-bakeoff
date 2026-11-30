@@ -19,8 +19,8 @@ RAM_LIMIT_MB = 10000
 
 
 def level(model, device, count, folder):
-    text = CONFIG["sentences"][0]
-    voice = model["voices"][0]
+    text = model.get("bench_input") or CONFIG["sentences"][0]
+    voice = (model.get("voices") or [""])[0]
     before = gpu_memory()
     workers = []
     try:

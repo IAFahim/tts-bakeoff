@@ -38,7 +38,7 @@ case "${1:-}" in
     online sh -c '[ -x /lab/venvs/tools/bin/python ] || sh /lab/app/setup/tools.sh'
     online /lab/venvs/tools/bin/python /lab/app/fetch.py "$2" ;;
   env) online sh "/lab/app/setup/$2.sh" ;;
-  sample|bench)
+  sample|bench|listen)
     relay_up
     wait_for_ci
     docker run --rm --name "tts-$1-$2" "${LIMITS[@]}" "${GPU[@]}" "${SEALED[@]}" -e CI_BUSY="$(ci_busy)" \
@@ -55,5 +55,5 @@ case "${1:-}" in
     fi
     echo up ;;
   down) docker rm -f tts-web tts-relay >/dev/null 2>&1 || true; echo down ;;
-  *) echo "lab.sh build | fetch ID | env ID | sample ID | bench ID | heard | up | down"; exit 2 ;;
+  *) echo "lab.sh build | fetch ID | env ID | sample ID | bench ID | listen ID | heard | up | down"; exit 2 ;;
 esac

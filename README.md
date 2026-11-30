@@ -58,6 +58,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Inflect Mini v3 | GPU | 1 | 74.05x | 0.075 s / 0.078 s | 516 MB VRAM | 1: 74.05x, 2: 76.69x, 4: 80.63x | next step would pass the lab's 12 GB RAM limit |
 | Inflect Mini v3 | CPU | 1 | 7.37x | 0.746 s / 0.783 s | 1215 MB RAM | 1: 7.37x, 2: 6.77x, 4: 6.33x, 8: 6.89x | more at once stopped adding speed |
 
+
 ## Failures
 
 None.

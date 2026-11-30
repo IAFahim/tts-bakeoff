@@ -36,6 +36,9 @@ for line in sys.stdin:
         started = time.perf_counter()
         audio = synth(ask["text"], ask["voice"])
         took = time.perf_counter() - started
+        if isinstance(audio, dict):
+            send({"ok": True, "gen_s": round(took, 3), **audio, **memory()})
+            continue
         with open(ask["out"], "wb") as target:
             target.write(audio)
         with wave.open(io.BytesIO(audio)) as clip:

@@ -30,7 +30,7 @@
      "fetch": [{"repo": "owensong/Inflect-Mini-v3", "revision": "fdefa06ed090ba0f3e1c5e455c492d2a0b9512e6", "dir": "inflect_mini"}]}
   ],
   "listeners": [
-    {"id": "emotion2vec", "title": "emotion2vec+ large", "repo": "emotion2vec/emotion2vec_plus_large", "also": "iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256", "license": "FunASR Model License 1.1 (ModelScope page says Apache-2.0)", "devices": ["cuda", "cpu"], "python": "/lab/venvs/emotion2vec/bin/python",
+    {"id": "emotion2vec", "title": "emotion2vec+ large", "repo": "emotion2vec/emotion2vec_plus_large", "also": "iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256", "license": "FunASR Model License 1.1 (ModelScope page says Apache-2.0)", "devices": ["cuda", "cpu"], "python": "/lab/venvs/emotion2vec/bin/python", "bench_input": "/lab/out/samples/kokoro/af_heart-1.wav",
      "fetch": [{"repo": "emotion2vec/emotion2vec_plus_large", "revision": "6c303ba987b86b93193de93e34bb2b077a6bedc4", "dir": "emotion2vec", "allow": ["config.yaml", "configuration.json", "model.pt", "tokens.txt", "example/test.wav", "README.md"]}]}
   ]
 }

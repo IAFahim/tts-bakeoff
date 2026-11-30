@@ -27,6 +27,8 @@
 <p><button id="go">SAY IT (Ctrl + Enter)</button> <button id="all">SAY IT WITH EVERY MODEL</button></p>
 <p id="status"></p>
 <div id="results"></div>
+<h2>What emotion is in a sound file?</h2>
+<p><input type="file" id="file" accept="audio/*"> <span id="found"></span></p>
 <h2>Ready-made samples</h2>
 <div id="samples"></div>
 <script>
@@ -55,6 +57,18 @@ function player(src) {
   return a;
 }
 
+const percent = r => `sounds ${r.emotion} (${Math.round(r.score * 100)}%)`;
+
+async function emotion(path, body, kind, target) {
+  target.textContent = " listening ...";
+  try {
+    const reply = await fetch(path, { method: "POST", headers: { "Content-Type": kind }, body });
+    target.textContent = reply.ok ? " " + percent(await reply.json()) : " " + await reply.text();
+  } catch (error) {
+    target.textContent = " Cannot reach the box. Run: tts";
+  }
+}
+
 function usable() {
   return data.models.filter(m => !m.skipped && (!m.result || m.result.works));
 }
@@ -80,7 +94,9 @@ async function say(target, which) {
   const box = document.createElement("section");
   if (reply.ok) {
     const r = await reply.json();
-    box.append(element("div", `${target.title}, ${which}, ${r.device}: ${r.gen_s} s to make ${r.audio_s} s of speech` + (r.load_s ? `, plus ${r.load_s} s to load` : "")), player(r.url));
+    const label = element("span", "");
+    box.append(element("div", `${target.title}, ${which}, ${r.device}: ${r.gen_s} s to make ${r.audio_s} s of speech` + (r.load_s ? `, plus ${r.load_s} s to load` : "")), player(r.url),
+      button("What emotion?", false, () => emotion("/emotion", JSON.stringify({ url: r.url }), "application/json", label)), label);
     $("results").prepend(box);
     return box.querySelector("audio");
   }
@@ -110,7 +126,8 @@ function showSamples() {
       for (const clip of (m.result?.clips ?? []).filter(c => c.sentence === index + 1)) {
         const row = element("div", "");
         row.className = "clip";
-        row.append(element("span", `${m.title}, ${clip.voice}`), player(`/samples/${m.id}/${clip.file}`));
+        const mood = data.emotion?.heard?.[m.id]?.[clip.file];
+        row.append(element("span", `${m.title}, ${clip.voice}`), player(`/samples/${m.id}/${clip.file}`), element("small", mood ? percent(mood) : ""));
         box.append(row);
       }
     }
@@ -126,6 +143,7 @@ fetch("/models").then(r => r.json()).then(d => {
   pick(usable()[0]);
   showSamples();
 });
+$("file").onchange = () => $("file").files[0] && emotion("/emotion-file", $("file").files[0], "application/octet-stream", $("found"));
 $("go").onclick = () => run([[model, voice]]);
 $("all").onclick = () => run(usable().map(m => [m, m.voices[0]]));
 $("text").onkeydown = e => { if (e.key === "Enter" && e.ctrlKey) run([[model, voice]]); };

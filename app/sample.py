@@ -15,13 +15,14 @@ def weights_mb(model_id):
     return round(total / 1e6, 1)
 
 
-def measure(model, device, probe):
+def measure(model, device, probe, text=None, voice=None):
+    text = CONFIG["sentences"][0] if text is None else text
+    voice = model["voices"][0] if voice is None else voice
     before = gpu_memory()
     worker = Worker(model["id"], device)
     try:
-        fixed = CONFIG["sentences"][0]
-        first = worker.say(fixed, model["voices"][0], probe)
-        timed = [worker.say(fixed, model["voices"][0], probe) for _ in range(3)]
+        first = worker.say(text, voice, probe)
+        timed = [worker.say(text, voice, probe) for _ in range(3)]
         after = gpu_memory()
         used = None
         if device == "cuda" and before and after and not model.get("live_service"):
@@ -76,4 +77,5 @@ def run(model_id):
     sys.exit(0 if result["works"] else 1)
 
 
-run(sys.argv[1])
+if __name__ == "__main__":
+    run(sys.argv[1])

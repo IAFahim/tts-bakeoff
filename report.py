@@ -74,6 +74,31 @@ for model in CONFIG["models"]:
         cells = [f"[play](samples/{model['id']}/{clip['file']})" for clip in data["clips"] if clip["voice"] == voice]
         listen.append(f"| {voice} | " + " | ".join(cells) + " |")
 
+emotion_text = ""
+for listener in CONFIG["listeners"]:
+    data = load(listener["id"], "result.json")
+    if data is None:
+        continue
+    name = f"[{listener['title']}](https://huggingface.co/{listener['repo']})"
+    emotion_text += f"\n## Emotion listener\n\n{name} does not speak. It hears a clip and names an emotion. `{listener['also']}`. License: {listener['license']}.\n"
+    if not data["works"]:
+        emotion_text += f"\nDoes not work: {error_line(data['error'])}\n"
+        continue
+    chosen = data["timings"][data["runs_on"]]
+    emotion_text += (f"\nRuns on {NAMES[data['runs_on']]}. Time to hear a {chosen['audio_s']} s clip: GPU {took(data['timings'].get('cuda'))}, CPU {took(data['timings'].get('cpu'))}. "
+                     f"Memory: {footprint(data)}. Loads in {chosen['load_s']} s. Weights: {data['weights_mb']} MB.\n"
+                     f"On its own example file it says: {data['its_own_example']['emotion']}.\n")
+    for device, entry in (load(listener["id"], "bench.json") or {}).get("devices", {}).items():
+        steps = ", ".join(f"{row['at_once']}: {row['speech_s_per_s']}x" for row in entry["rows"])
+        emotion_text += f"\nMany at once on {NAMES[device]} (seconds of audio heard per second): {steps}. Stopped: {entry['stopped']}.\n"
+    emotion_text += "\nWhat it heard in each clip. Its guess about synthetic voices is not a quality score.\n\n| Clip | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |\n|---|---|---|---|---|\n"
+    for model in CONFIG["models"]:
+        for voice in model["voices"]:
+            clips = data["heard"].get(model["id"], {})
+            cells = [clips.get(f"{voice}-{number}.wav") for number in range(1, 5)]
+            if all(cells):
+                emotion_text += f"| {model['title']}, {voice} | " + " | ".join(f"{cell['emotion']} {round(cell['score'] * 100)}%" for cell in cells) + " |\n"
+
 sentences = "\n".join(f"{number}. {text}" for number, text in enumerate(CONFIG["sentences"], 1))
 newline = "\n"
 (ROOT / "README.md").write_text(f"""# TTS bake-off
@@ -108,6 +133,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 |---|---|---|---|---|---|---|---|
 {newline.join(load_rows)}
 
+{emotion_text}
 ## Failures
 
 {newline.join(failures) or "None."}
