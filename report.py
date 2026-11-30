@@ -52,7 +52,8 @@ for model in CONFIG["models"]:
                 f"| {chosen['audio_s']} s | {footprint(data)}, loads in {chosen['load_s']} s | {size} | {model['license']} |")
     for device, entry in (bench or {}).get("devices", {}).items():
         if entry["rows"]:
-            best = max(entry["rows"], key=lambda row: row["speech_s_per_s"])
+            top = max(row["speech_s_per_s"] for row in entry["rows"])
+            best = next(row for row in entry["rows"] if row["speech_s_per_s"] >= top * 0.9)
             memory = f"{best['vram_mb']} MB VRAM" if best["vram_mb"] else f"{best['ram_mb']} MB RAM" if best["ram_mb"] else "service"
             steps = ", ".join(f"{row['at_once']}: {row['speech_s_per_s']}x" for row in entry["rows"])
             load_rows.append(f"| {model['title']} | {NAMES[device]} | {best['at_once']} | {best['speech_s_per_s']}x | {best['wait_median_s']} s / {best['wait_worst_s']} s "
@@ -83,7 +84,8 @@ Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model r
 
 ## Many requests at once
 
-N copies of the model each make sentence 1 three times, all at the same moment.
+N copies of the model each make sentence 1 three times, all at the same moment. On CPU each copy gets 6/N threads.
+"Best N" is the fewest copies that reach 90% of the top total speed.
 "Speech per second" is seconds of speech made per second of waiting: 20x keeps up with about 20 listeners.
 Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existing audio8 service holding about 1.3 GB of VRAM.
 
