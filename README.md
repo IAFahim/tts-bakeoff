@@ -10,26 +10,47 @@ Nobody has judged the sound yet: listen and decide.
 3. Wait, are you serious? I really thought you had forgotten my birthday!
 4. The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.
 
-## Results
+## Speed, one request at a time
 
-Time is the best of three warm runs of sentence 1. Load is the time to start the model. CPU models use 4 threads, inside a 6-core container.
+Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model runs on the GPU only if the GPU is at least 20% faster than the CPU.
 
-| Model | Status | Memory | Load | Time | Weights | License |
-|---|---|---|---|---|---|---|
-| [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | not run yet | | | | | Apache-2.0 |
-| [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | not run yet | | | | | Apache-2.0 |
-| [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | not run yet | | | | | MIT |
-| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | CC-BY-4.0 |
-| [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | CC-BY-NC-4.0 (non-commercial) |
-| [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | not run yet | | | | | Apache-2.0 |
-| [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | not run yet | | | | | Apache-2.0 |
-| [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | not run yet | | | | | Apache-2.0 |
-| [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | not run yet | | | | | Apache-2.0 |
-| [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | not run yet | | | | | Apache-2.0 |
-| [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | not run yet | | | | | Apache-2.0 |
+| Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License |
+|---|---|---|---|---|---|---|---|---|
+| [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | works | GPU | 0.072 s | 1.155 s | 5.15 s | 912 MB VRAM, loads in 8.14 s | 328.3 MB | Apache-2.0 |
+| [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | not run yet | | | | | | | Apache-2.0 |
+| [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | not run yet | | | | | | | MIT |
+| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 |
+| [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) |
+| [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | not run yet | | | | | | | Apache-2.0 |
+| [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | not run yet | | | | | | | Apache-2.0 |
+| [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | not run yet | | | | | | | Apache-2.0 |
+| [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | not run yet | | | | | | | Apache-2.0 |
+| [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | not run yet | | | | | | | Apache-2.0 |
+| [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | not run yet | | | | | | | Apache-2.0 |
+
+## Many requests at once
+
+N copies of the model each make sentence 1 three times, all at the same moment.
+"Speech per second" is seconds of speech made per second of waiting: 20x keeps up with about 20 listeners.
+Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existing audio8 service holding about 1.3 GB of VRAM.
+
+| Model | On | Best N | Speech per second | Wait, middle / worst | Memory at best | All steps | Why it stopped |
+|---|---|---|---|---|---|---|---|
+| Kokoro 82M | GPU | 4 | 74.18x | 0.274 s / 0.286 s | 3645 MB VRAM | 1: 70.03x, 2: 72.28x, 4: 74.18x | next step would not fit in RAM |
+| Kokoro 82M | CPU | 1 | 6.65x | 0.768 s / 0.794 s | 1712 MB RAM | 1: 6.65x, 2: 6.33x, 4: 5.17x | next step would not fit in RAM |
+
+## Failures
+
+None.
 
 ## Listen
 
+### Kokoro 82M
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| af_heart | [play](samples/kokoro/af_heart-1.wav) | [play](samples/kokoro/af_heart-2.wav) | [play](samples/kokoro/af_heart-3.wav) | [play](samples/kokoro/af_heart-4.wav) |
+| am_michael | [play](samples/kokoro/am_michael-1.wav) | [play](samples/kokoro/am_michael-2.wav) | [play](samples/kokoro/am_michael-3.wav) | [play](samples/kokoro/am_michael-4.wav) |
 
 ## Live page
 
@@ -37,5 +58,5 @@ Put `TTS_BOX=user@host` in `.env`, then run `./tts`. It opens http://localhost:8
 
 ## On the box
 
-Everything lives in `~/tts-lab`. `app/lab.sh build`, `fetch ID`, `env ID`, `sample ID`, `up`, `down`.
+Everything lives in `~/tts-lab`. `app/lab.sh build`, `fetch ID`, `env ID`, `sample ID`, `bench ID`, `up`, `down`.
 Models run in Docker with no network. To remove all of it: `app/lab.sh down`, `docker rmi tts-lab:1`, `rm -rf ~/tts-lab`.

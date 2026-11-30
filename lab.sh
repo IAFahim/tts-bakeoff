@@ -12,7 +12,16 @@ SEALED=(--network none
 mkdir -p "$LAB"/{app,models,venvs,python,src,out,run,cache}
 
 online() { docker run --rm "${LIMITS[@]}" -v "$LAB:/lab" "$IMAGE" "$@"; }
-ci_busy() { docker top ci -eo args 2>/dev/null | grep -c 'Runner[.]Worker' || true; }
+ci_busy() { docker top ci -eo pid,args 2>/dev/null | grep -c 'Runner[.]Worker' || true; }
+wait_for_ci() {
+  for _ in $(seq 120); do
+    [ "$(ci_busy)" = 0 ] && return
+    echo "waiting: a CI job is running"
+    sleep 30
+  done
+  echo "CI still busy after an hour; not running" >&2
+  exit 3
+}
 running() { [ "$(docker inspect -f '{{.State.Running}}' "$1" 2>/dev/null || echo false)" = true ]; }
 
 relay_up() {
@@ -29,10 +38,11 @@ case "${1:-}" in
     online sh -c '[ -x /lab/venvs/tools/bin/python ] || sh /lab/app/setup/tools.sh'
     online /lab/venvs/tools/bin/python /lab/app/fetch.py "$2" ;;
   env) online sh "/lab/app/setup/$2.sh" ;;
-  sample)
+  sample|bench)
     relay_up
-    docker run --rm --name "tts-sample-$2" "${LIMITS[@]}" "${GPU[@]}" "${SEALED[@]}" -e CI_BUSY="$(ci_busy)" \
-      "$IMAGE" python3 /lab/app/sample.py "$2" ;;
+    wait_for_ci
+    docker run --rm --name "tts-$1-$2" "${LIMITS[@]}" "${GPU[@]}" "${SEALED[@]}" -e CI_BUSY="$(ci_busy)" \
+      "$IMAGE" python3 "/lab/app/$1.py" "$2" ;;
   up)
     relay_up
     if ! running tts-web; then
@@ -42,5 +52,5 @@ case "${1:-}" in
     fi
     echo up ;;
   down) docker rm -f tts-web tts-relay >/dev/null 2>&1 || true; echo down ;;
-  *) echo "lab.sh build | fetch ID | env ID | sample ID | up | down"; exit 2 ;;
+  *) echo "lab.sh build | fetch ID | env ID | sample ID | bench ID | up | down"; exit 2 ;;
 esac

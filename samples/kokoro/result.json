@@ -1,0 +1,85 @@
+{
+  "id": "kokoro",
+  "ci_job_running": false,
+  "weights_mb": 328.3,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 8.14,
+      "first_s": 1.715,
+      "gen_s": 0.072,
+      "audio_s": 5.15,
+      "vram_mb": 912,
+      "ram_mb": 1836
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 6.54,
+      "first_s": 1.827,
+      "gen_s": 1.155,
+      "audio_s": 5.15,
+      "vram_mb": null,
+      "ram_mb": 1730
+    }
+  },
+  "clips": [
+    {
+      "file": "af_heart-1.wav",
+      "voice": "af_heart",
+      "sentence": 1,
+      "gen_s": 0.821,
+      "audio_s": 5.15
+    },
+    {
+      "file": "af_heart-2.wav",
+      "voice": "af_heart",
+      "sentence": 2,
+      "gen_s": 0.112,
+      "audio_s": 6.62
+    },
+    {
+      "file": "af_heart-3.wav",
+      "voice": "af_heart",
+      "sentence": 3,
+      "gen_s": 0.071,
+      "audio_s": 4.12
+    },
+    {
+      "file": "af_heart-4.wav",
+      "voice": "af_heart",
+      "sentence": 4,
+      "gen_s": 0.094,
+      "audio_s": 6.67
+    },
+    {
+      "file": "am_michael-1.wav",
+      "voice": "am_michael",
+      "sentence": 1,
+      "gen_s": 0.091,
+      "audio_s": 5.95
+    },
+    {
+      "file": "am_michael-2.wav",
+      "voice": "am_michael",
+      "sentence": 2,
+      "gen_s": 0.101,
+      "audio_s": 7.47
+    },
+    {
+      "file": "am_michael-3.wav",
+      "voice": "am_michael",
+      "sentence": 3,
+      "gen_s": 0.073,
+      "audio_s": 4.6
+    },
+    {
+      "file": "am_michael-4.wav",
+      "voice": "am_michael",
+      "sentence": 4,
+      "gen_s": 0.1,
+      "audio_s": 7.4
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}

@@ -1,13 +1,13 @@
 import ptts
 
-from . import wav_bytes
+from . import DEVICE, wav_bytes
 
 ROOT = "/lab/models/phonon31"
 VOICE_FILES = {"Zoey": "NbpkqMVS3CJeq2j8", "Easton": "LMDIYE0Oa377Qh6Z"}
 
 
 def load():
-    model = ptts.TTS(ROOT, lang="en", quant="q8")
+    model = ptts.TTS(ROOT, device=DEVICE, lang="en", quant="q8")
     for name, voice_id in VOICE_FILES.items():
         model.add_voice(name, f"{ROOT}/catalog/voices/{voice_id}.safetensors")
 

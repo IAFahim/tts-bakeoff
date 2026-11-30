@@ -5,7 +5,7 @@ from pathlib import Path
 
 import soundfile
 
-from . import wav_bytes
+from . import DEVICE, THREADS, wav_bytes
 
 ROOT = Path("/lab/models/inflect_mini/core")
 
@@ -16,8 +16,8 @@ def load():
     sys.modules["inflect_mini_cli"] = release
     spec.loader.exec_module(release)
     release.verify(ROOT)
-    cli, runtime, enhancer = release.load_selected("mini", "cpu", root=ROOT)
-    runtime[3].set_num_threads(4)
+    cli, runtime, enhancer = release.load_selected("mini", DEVICE, runtime="cuda-source" if DEVICE == "cuda" else "canonical", root=ROOT)
+    runtime[3].set_num_threads(THREADS)
     normalize = cli.load_numeric(ROOT / "baseline")
 
     def synth(text, voice):

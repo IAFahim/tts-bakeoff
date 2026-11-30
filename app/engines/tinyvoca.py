@@ -4,7 +4,7 @@ import re
 import numpy as np
 import onnxruntime as ort
 
-from . import wav_bytes
+from . import DEVICE, THREADS, wav_bytes
 
 ROOT = "/lab/models/tinyvoca"
 os.environ["DIZIONE_DATA"] = f"{ROOT}/phonemizer"
@@ -15,8 +15,13 @@ def load():
     import dizione
 
     options = ort.SessionOptions()
-    options.intra_op_num_threads = 4
-    session = ort.InferenceSession(f"{ROOT}/onnx/model.onnx", options, providers=["CPUExecutionProvider"])
+    options.intra_op_num_threads = THREADS
+    provider = "CUDAExecutionProvider" if DEVICE == "cuda" else "CPUExecutionProvider"
+    if DEVICE == "cuda":
+        ort.preload_dlls()
+    session = ort.InferenceSession(f"{ROOT}/onnx/model.onnx", options, providers=[provider])
+    if provider not in session.get_providers():
+        raise RuntimeError("onnxruntime did not start on the GPU")
     one = lambda value: np.array([value], dtype=np.float32)
 
     def sentence(text, voice):

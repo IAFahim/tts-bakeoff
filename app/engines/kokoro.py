@@ -1,14 +1,15 @@
 import torch
 from kokoro import KModel, KPipeline
 
-from . import wav_bytes
+from . import DEVICE, THREADS, wav_bytes
 
 ROOT = "/lab/models/kokoro"
 REPO = "hexgrad/Kokoro-82M"
 
 
 def load():
-    model = KModel(repo_id=REPO, config=f"{ROOT}/config.json", model=f"{ROOT}/kokoro-v1_0.pth").to("cuda").eval()
+    model = KModel(repo_id=REPO, config=f"{ROOT}/config.json", model=f"{ROOT}/kokoro-v1_0.pth").to(DEVICE).eval()
+    torch.set_num_threads(THREADS)
     pipes = {}
 
     def synth(text, voice):

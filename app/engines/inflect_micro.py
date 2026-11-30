@@ -4,7 +4,7 @@ from pathlib import Path
 
 import soundfile
 
-from . import wav_bytes
+from . import DEVICE, THREADS, wav_bytes
 
 ROOT = Path("/lab/models/inflect_micro")
 
@@ -14,8 +14,8 @@ def load():
     cli = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cli)
     cli.verify_candidate(ROOT)
-    runtime = cli.load_runtime(ROOT, "micro", "cpu")
-    runtime[3].set_num_threads(4)
+    runtime = cli.load_runtime(ROOT, "micro", DEVICE)
+    runtime[3].set_num_threads(THREADS)
     normalize = cli.load_numeric(ROOT)
 
     def synth(text, voice):

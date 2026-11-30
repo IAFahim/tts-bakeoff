@@ -19,11 +19,7 @@ def send(message):
 
 
 def memory():
-    used = {"ram_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)}
-    torch = sys.modules.get("torch")
-    if torch is not None and torch.cuda.is_available() and torch.cuda.is_initialized():
-        used["vram_mb"] = round(torch.cuda.max_memory_reserved() / 1048576)
-    return used
+    return {"ram_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)}
 
 
 try:

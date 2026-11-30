@@ -1,0 +1,76 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 70.03,
+          "wait_median_s": 0.073,
+          "wait_worst_s": 0.076,
+          "audio_s": 5.15,
+          "vram_mb": 912,
+          "vram_free_mb": 9726,
+          "ram_mb": 1855
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 72.28,
+          "wait_median_s": 0.14,
+          "wait_worst_s": 0.147,
+          "audio_s": 5.15,
+          "vram_mb": 1823,
+          "vram_free_mb": 8815,
+          "ram_mb": 3709
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 74.18,
+          "wait_median_s": 0.274,
+          "wait_worst_s": 0.286,
+          "audio_s": 5.15,
+          "vram_mb": 3645,
+          "vram_free_mb": 6993,
+          "ram_mb": 7399
+        }
+      ],
+      "stopped": "next step would not fit in RAM"
+    },
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 6.65,
+          "wait_median_s": 0.768,
+          "wait_worst_s": 0.794,
+          "audio_s": 5.15,
+          "vram_mb": null,
+          "vram_free_mb": 10637,
+          "ram_mb": 1712
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 6.33,
+          "wait_median_s": 1.611,
+          "wait_worst_s": 1.648,
+          "audio_s": 5.15,
+          "vram_mb": null,
+          "vram_free_mb": 10637,
+          "ram_mb": 3457
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 5.17,
+          "wait_median_s": 3.115,
+          "wait_worst_s": 4.422,
+          "audio_s": 5.15,
+          "vram_mb": null,
+          "vram_free_mb": 10637,
+          "ram_mb": 6881
+        }
+      ],
+      "stopped": "next step would not fit in RAM"
+    }
+  }
+}

@@ -80,7 +80,7 @@ async function say(target, which) {
   const box = document.createElement("section");
   if (reply.ok) {
     const r = await reply.json();
-    box.append(element("div", `${target.title}, ${which}: ${r.gen_s} s to make ${r.audio_s} s of speech` + (r.load_s ? `, plus ${r.load_s} s to load` : "")), player(r.url));
+    box.append(element("div", `${target.title}, ${which}, ${r.device}: ${r.gen_s} s to make ${r.audio_s} s of speech` + (r.load_s ? `, plus ${r.load_s} s to load` : "")), player(r.url));
     $("results").prepend(box);
     return box.querySelector("audio");
   }

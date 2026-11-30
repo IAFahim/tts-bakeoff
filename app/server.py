@@ -35,7 +35,8 @@ def say(model_id, voice, text):
             if current is not None:
                 current.close()
                 current = None
-            current = Worker(model_id)
+            saved = result(model_id) or {}
+            current = Worker(model_id, saved.get("runs_on", model["devices"][0]))
             load_s = current.ready["load_s"]
         else:
             load_s = 0
@@ -44,7 +45,7 @@ def say(model_id, voice, text):
         used_at = time.monotonic()
         for old in sorted(os.listdir(LIVE))[:-40]:
             os.remove(f"{LIVE}/{old}")
-    return {"url": f"/live/{name}", "load_s": load_s, **reply}
+    return {"url": f"/live/{name}", "load_s": load_s, "device": (result(model_id) or {}).get("runs_on", ""), **reply}
 
 
 def reap():

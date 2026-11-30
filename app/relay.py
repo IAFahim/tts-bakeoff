@@ -51,8 +51,12 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class Server(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
+    daemon_threads = True
+
+
 if os.path.exists(SOCKET):
     os.unlink(SOCKET)
-with socketserver.UnixStreamServer(SOCKET, Handler) as server:
+with Server(SOCKET, Handler) as server:
     os.chmod(SOCKET, 0o600)
     server.serve_forever()

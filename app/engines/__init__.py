@@ -1,5 +1,9 @@
 import io
+import os
 import wave
+
+DEVICE = os.environ.get("ENGINE_DEVICE", "cpu")
+THREADS = int(os.environ.get("ENGINE_THREADS", "4"))
 
 
 def wav_bytes(samples, rate):

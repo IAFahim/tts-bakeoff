@@ -1,4 +1,5 @@
 import json
+import os
 import select
 import subprocess
 import time
@@ -7,13 +8,24 @@ CONFIG = json.load(open("/lab/app/models.json"))
 MODELS = {model["id"]: model for model in CONFIG["models"]}
 
 
+def gpu_memory():
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.free", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=30, check=True).stdout
+        used, free = out.split(",")
+        return int(used), int(free)
+    except Exception:
+        return None
+
+
 class Worker:
-    def __init__(self, model_id):
+    def __init__(self, model_id, device, threads=4):
         model = MODELS[model_id]
         self.id = model_id
         self.process = subprocess.Popen(
             [model["python"], "/lab/app/worker.py", model_id],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+            env={**os.environ, "ENGINE_DEVICE": device, "ENGINE_THREADS": str(threads), "OMP_NUM_THREADS": str(threads)},
         )
         self.ready = self.read(900)
         if not self.ready.get("ready"):

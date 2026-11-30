@@ -1,58 +1,78 @@
 import json
 import os
-import subprocess
 import sys
 import traceback
 
-from pool import CONFIG, MODELS, Worker
+from pool import CONFIG, MODELS, Worker, gpu_memory
+
+GPU_MUST_BE_THIS_MUCH_FASTER = 0.8
 
 
-def gpu_used():
+def weights_mb(model_id):
+    total = sum(os.path.getsize(os.path.join(root, name))
+                for root, _, names in os.walk(f"/lab/models/{model_id}") if ".cache" not in root
+                for name in names)
+    return round(total / 1e6, 1)
+
+
+def measure(model, device, probe):
+    before = gpu_memory()
+    worker = Worker(model["id"], device)
     try:
-        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
-                             capture_output=True, text=True, timeout=30, check=True).stdout
-        return int(out.split()[0])
-    except Exception:
-        return None
+        fixed = CONFIG["sentences"][0]
+        first = worker.say(fixed, model["voices"][0], probe)
+        timed = [worker.say(fixed, model["voices"][0], probe) for _ in range(3)]
+        after = gpu_memory()
+        used = None
+        if device == "cuda" and before and after and not model.get("live_service"):
+            used = after[0] - before[0]
+        return {"works": True, "load_s": worker.ready["load_s"], "first_s": first["gen_s"],
+                "gen_s": min(reply["gen_s"] for reply in timed), "audio_s": timed[0]["audio_s"],
+                "vram_mb": used, "ram_mb": None if model.get("live_service") else timed[-1]["ram_mb"]}
+    finally:
+        worker.close()
+        os.path.exists(probe) and os.remove(probe)
+
+
+def choose(timings):
+    good = {device: entry for device, entry in timings.items() if entry["works"]}
+    if {"cuda", "cpu"} <= set(good):
+        return "cuda" if good["cuda"]["gen_s"] < good["cpu"]["gen_s"] * GPU_MUST_BE_THIS_MUCH_FASTER else "cpu"
+    return next(iter(good), None)
 
 
 def run(model_id):
     model = MODELS[model_id]
     folder = f"/lab/out/samples/{model_id}"
     os.makedirs(folder, exist_ok=True)
-    result = {"id": model_id, "device": model["device"], "ci_job_running": os.environ.get("CI_BUSY", "0") != "0", "clips": []}
-    result["weights_mb"] = round(sum(os.path.getsize(os.path.join(root, name))
-                                     for root, _, names in os.walk(f"/lab/models/{model_id}") if ".cache" not in root
-                                     for name in names) / 1e6, 1)
-    try:
-        before = gpu_used()
-        worker = Worker(model_id)
-        result["load_s"] = worker.ready["load_s"]
-        fixed = CONFIG["sentences"][0]
-        probe = f"{folder}/probe.wav"
-        result["first_s"] = worker.say(fixed, model["voices"][0], probe)["gen_s"]
-        timed = [worker.say(fixed, model["voices"][0], probe) for _ in range(3)]
-        os.remove(probe)
-        result["gen_s"] = min(reply["gen_s"] for reply in timed)
-        result["audio_s"] = timed[0]["audio_s"]
-        for voice in model["voices"]:
-            for number, text in enumerate(CONFIG["sentences"], 1):
-                name = f"{voice}-{number}.wav"
-                reply = worker.say(text, voice, f"{folder}/{name}")
-                result["clips"].append({"file": name, "voice": voice, "sentence": number, **reply})
-        last = result["clips"][-1]
-        result["ram_mb"] = last.get("ram_mb")
-        result["vram_mb"] = max((clip.get("vram_mb", 0) for clip in result["clips"]), default=0) or None
-        after = gpu_used()
-        result["gpu_delta_mb"] = None if before is None or after is None else after - before
-        result["works"] = True
-        worker.close()
-    except Exception:
-        result["works"] = False
-        result["error"] = traceback.format_exc()[-3000:]
+    result = {"id": model_id, "ci_job_running": os.environ.get("CI_BUSY", "0") != "0",
+              "weights_mb": weights_mb(model_id), "timings": {}, "clips": []}
+    for device in model["devices"]:
+        try:
+            result["timings"][device] = measure(model, device, f"{folder}/probe.wav")
+        except Exception:
+            result["timings"][device] = {"works": False, "error": traceback.format_exc()[-3000:]}
+        print(device, json.dumps(result["timings"][device]), flush=True)
+    result["runs_on"] = choose(result["timings"])
+    result["works"] = result["runs_on"] is not None
+    if result["works"]:
+        try:
+            worker = Worker(model_id, result["runs_on"])
+            for voice in model["voices"]:
+                for number, text in enumerate(CONFIG["sentences"], 1):
+                    name = f"{voice}-{number}.wav"
+                    reply = worker.say(text, voice, f"{folder}/{name}")
+                    result["clips"].append({"file": name, "voice": voice, "sentence": number,
+                                            "gen_s": reply["gen_s"], "audio_s": reply["audio_s"]})
+            worker.close()
+        except Exception:
+            result["works"] = False
+            result["error"] = traceback.format_exc()[-3000:]
+    else:
+        result["error"] = "\n".join(entry["error"] for entry in result["timings"].values())[-3000:]
     with open(f"{folder}/result.json", "w") as out:
         json.dump(result, out, indent=2)
-    print(json.dumps({key: value for key, value in result.items() if key != "clips"}, indent=2))
+    print("runs on", result["runs_on"], "works", result["works"], "clips", len(result["clips"]))
     sys.exit(0 if result["works"] else 1)
 
 
