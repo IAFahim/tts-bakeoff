@@ -2,6 +2,7 @@
 set -euo pipefail
 LAB="${LAB:-$HOME/tts-lab}"
 IMAGE=tts-lab:1
+TOKEN_DIR="$HOME/.config/tts-hf"
 LIMITS=(--cpus 6 --memory 12g --cpu-shares 256 --cap-drop ALL --security-opt no-new-privileges --user 1000:100)
 GPU=(--device nvidia.com/gpu=all)
 SEALED=(--network none
@@ -36,7 +37,15 @@ case "${1:-}" in
   build) docker build -t "$IMAGE" "$LAB" ;;
   fetch)
     online sh -c '[ -x /lab/venvs/tools/bin/python ] || sh /lab/app/setup/tools.sh'
-    online /lab/venvs/tools/bin/python /lab/app/fetch.py "$2" ;;
+    mkdir -p -m 700 "$TOKEN_DIR"
+    docker run --rm "${LIMITS[@]}" -v "$LAB:/lab" -v "$TOKEN_DIR:/hf:ro" -e HF_TOKEN_PATH=/hf/token \
+      "$IMAGE" /lab/venvs/tools/bin/python /lab/app/fetch.py "$2" ;;
+  login)
+    mkdir -p -m 700 "$TOKEN_DIR"
+    docker run --rm -it --cap-drop ALL --security-opt no-new-privileges --user 1000:100 \
+      -v "$LAB/app:/lab/app:ro" -v "$LAB/venvs:/lab/venvs:ro" -v "$LAB/python:/lab/python:ro" -v "$TOKEN_DIR:/hf" -e HF_HOME=/hf \
+      "$IMAGE" /lab/venvs/tools/bin/python /lab/app/login.py ;;
+  logout) rm -f "$TOKEN_DIR/token" "$TOKEN_DIR/stored_tokens"; echo "token removed from the box" ;;
   env) online sh "/lab/app/setup/$2.sh" ;;
   sample|bench|listen)
     relay_up
@@ -55,5 +64,5 @@ case "${1:-}" in
     fi
     echo up ;;
   down) docker rm -f tts-web tts-relay >/dev/null 2>&1 || true; echo down ;;
-  *) echo "lab.sh build | fetch ID | env ID | sample ID | bench ID | listen ID | heard | up | down"; exit 2 ;;
+  *) echo "lab.sh build | login | logout | fetch ID | env ID | sample ID | bench ID | listen ID | heard | up | down"; exit 2 ;;
 esac

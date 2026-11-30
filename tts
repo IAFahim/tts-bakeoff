@@ -6,6 +6,10 @@ url=http://localhost:8997
 ctl="${XDG_RUNTIME_DIR:-/tmp}/tts-tunnel.sock"
 lab="$(ssh "$box" 'echo $HOME')/tts-lab" || { echo "Cannot reach the box."; exit 1; }
 
+if [[ "${1:-}" == l* ]]; then
+  exec ssh -t "$box" "tts-lab/app/lab.sh login"
+fi
+
 if [[ "${1:-}" == o* ]]; then
   ssh -S "$ctl" -O exit "$box" 2>/dev/null
   ssh "$box" "$lab/app/lab.sh down"
