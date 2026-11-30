@@ -18,7 +18,7 @@ Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model r
 |---|---|---|---|---|---|---|---|---|
 | [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | works | GPU | 0.072 s | 1.155 s | 5.15 s | 912 MB VRAM, loads in 8.14 s | 328.3 MB | Apache-2.0 |
 | [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | works | CPU | 0.07 s | 0.082 s | 6.0 s | 566 MB RAM, loads in 0.46 s | 43.2 MB | Apache-2.0 |
-| [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | not run yet | | | | | | | MIT |
+| [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | works | GPU | 2.58 s | 9.481 s | 4.9 s | 3130 MB VRAM, loads in 8.03 s | 3003.3 MB | MIT |
 | [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 |
 | [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) |
 | [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | not run yet | | | | | | | Apache-2.0 |
@@ -41,6 +41,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Kokoro 82M | CPU | 1 | 6.65x | 0.768 s / 0.794 s | 1712 MB RAM | 1: 6.65x, 2: 6.33x, 4: 5.17x | next step would not fit in RAM |
 | Paradee 8M v1.3 | GPU | 4 | 212.8x | 0.099 s / 0.127 s | 1557 MB VRAM | 1: 84.65x, 2: 153.22x, 4: 212.8x, 8: 226.27x | more at once stopped adding speed |
 | Paradee 8M v1.3 | CPU | 8 | 138.92x | 0.322 s / 0.42 s | 4524 MB RAM | 1: 70.29x, 2: 104.11x, 4: 119.24x, 8: 138.92x, 16: 99.35x | more at once stopped adding speed |
+| Ming 3.0 TTS 0.5B | GPU | 2 | 3.17x | 3.097 s / 3.099 s | 6259 MB VRAM | 1: 1.93x, 2: 3.17x | next step would not fit in VRAM beside audio8 |
+| Ming 3.0 TTS 0.5B | CPU | 2 | 0.82x | 11.948 s / 12.25 s | 5880 MB RAM | 1: 0.55x, 2: 0.82x | next step would not fit in RAM |
 
 ## Failures
 
@@ -61,6 +63,13 @@ None.
 |---|---|---|---|---|
 | af_heart | [play](samples/paradee/af_heart-1.wav) | [play](samples/paradee/af_heart-2.wav) | [play](samples/paradee/af_heart-3.wav) | [play](samples/paradee/af_heart-4.wav) |
 | am_puck | [play](samples/paradee/am_puck-1.wav) | [play](samples/paradee/am_puck-2.wav) | [play](samples/paradee/am_puck-3.wav) | [play](samples/paradee/am_puck-4.wav) |
+
+### Ming 3.0 TTS 0.5B
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| US_Emma | [play](samples/ming/US_Emma-1.wav) | [play](samples/ming/US_Emma-2.wav) | [play](samples/ming/US_Emma-3.wav) | [play](samples/ming/US_Emma-4.wav) |
+| UK_George | [play](samples/ming/UK_George-1.wav) | [play](samples/ming/UK_George-2.wav) | [play](samples/ming/UK_George-3.wav) | [play](samples/ming/UK_George-4.wav) |
 
 ## Live page
 
