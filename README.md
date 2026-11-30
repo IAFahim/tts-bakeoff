@@ -2,7 +2,8 @@
 
 The same four sentences spoken by each small text-to-speech model, on one Linux box with an RTX 3060 12 GB.
 Nobody has judged the sound yet: listen and decide.
-Phonon 40M and Pocket TTS are skipped: to add them, open the model page, sign in, accept its terms, then log the box in to Hugging Face.
+Phonon 40M is for non-commercial use only (CC-BY-NC-4.0), including its samples.
+Pocket TTS may not be used to copy or fake a real person's voice without consent, or to deceive.
 Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service already running on the box.
 
 ## Sentences
@@ -23,8 +24,8 @@ The first request after a model loads is slower than these warm times. Each run 
 | [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | works | GPU | 0.072 s | 1.155 s | 5.15 s | 912 MB VRAM, loads in 8.14 s | 328.3 MB | Apache-2.0 | 134 of 134 |
 | [Paradee 8M v1.3](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3) | works | CPU | 0.07 s | 0.082 s | 6.0 s | 566 MB RAM, loads in 0.46 s | 43.2 MB | Apache-2.0 | 134 of 134 |
 | [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | works | GPU | 2.58 s | 9.481 s | 4.9 s | 3130 MB VRAM, loads in 8.03 s | 3003.3 MB | MIT | 134 of 134 |
-| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 | |
-| [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) | |
+| [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | works | GPU | 0.299 s | 1.203 s | 4.24 s | 848 MB VRAM, loads in 6.54 s | 463.5 MB | CC-BY-4.0 (gated, accepted by the owner) | 134 of 134 |
+| [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | works | CPU | not tried | 0.296 s | 5.2 s | 416 MB RAM, loads in 0.08 s | 76.0 MB | CC-BY-NC-4.0, no commercial use (gated, accepted by the owner) | 134 of 134 |
 | [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | works | GPU | 3.915 s | not tried | 5.34 s | about 1.2 GB VRAM, already running | already installed | Apache-2.0 | 134 of 134 |
 | [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | works | CPU | 0.131 s | 0.038 s | 5.01 s | 138 MB RAM, loads in 0.3 s | 26.8 MB | Apache-2.0 | 134 of 134 |
 | [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | works | GPU | 0.041 s | 0.111 s | 5.03 s | 364 MB VRAM, loads in 7.71 s | 62.4 MB | Apache-2.0 | 134 of 134 |
@@ -47,6 +48,9 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Paradee 8M v1.3 | CPU | 8 | 138.92x | 0.322 s / 0.42 s | 4524 MB RAM | 1: 70.29x, 2: 104.11x, 4: 119.24x, 8: 138.92x, 16: 99.35x | more at once stopped adding speed |
 | Ming 3.0 TTS 0.5B | GPU | 2 | 3.17x | 3.097 s / 3.099 s | 6259 MB VRAM | 1: 1.93x, 2: 3.17x | next step would not fit in VRAM beside audio8 |
 | Ming 3.0 TTS 0.5B | CPU | 2 | 0.82x | 11.948 s / 12.25 s | 5880 MB RAM | 1: 0.55x, 2: 0.82x | next step would pass the lab's 12 GB RAM limit |
+| Pocket TTS | GPU | 2 | 16.22x | 0.534 s / 0.568 s | 1442 MB VRAM | 1: 14.03x, 2: 16.22x, 4: 17.11x | next step would pass the lab's 12 GB RAM limit |
+| Pocket TTS | CPU | 4 | 7.92x | 2.225 s / 2.302 s | 5335 MB RAM | 1: 4.38x, 2: 3.38x, 4: 7.92x | next step would pass the lab's 12 GB RAM limit |
+| Phonon 40M | CPU | 1 | 16.21x | 0.32 s / 0.325 s | 409 MB RAM | 1: 16.21x, 2: 11.85x, 4: 8.37x, 8: 8.66x | more at once stopped adding speed |
 | Audio8 TTS Realistic (the running service) | GPU | 1 | 1.36x | 3.917 s / 3.924 s | service | 1: 1.36x, 2: 1.36x, 4: 1.36x | reached the highest level tried |
 | tiny-voca 4.5M | GPU | 1 | 38.29x | 0.131 s / 0.131 s | 198 MB VRAM | 1: 38.29x, 2: 38.1x, 4: 38.45x, 8: 38.1x | more at once stopped adding speed |
 | tiny-voca 4.5M | CPU | 8 | 267.72x | 0.112 s / 0.198 s | 1091 MB RAM | 1: 125.48x, 2: 198.01x, 4: 225.39x, 8: 267.72x, 16: 191.17x | more at once stopped adding speed |
@@ -63,7 +67,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 
 [emotion2vec+ large](https://huggingface.co/emotion2vec/emotion2vec_plus_large) does not speak. It hears a clip and names an emotion. Same model as iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256. License: FunASR Model License 1.1 (ModelScope page says Apache-2.0).
 
-Runs on GPU. Time to hear a 5.15 s clip: GPU 0.028 s, CPU 0.509 s. Memory: 802 MB VRAM. Loads in 14.8 s. Weights: 1945.9 MB.
+Runs on GPU. Time to hear a 5.15 s clip: GPU 0.028 s, CPU 0.498 s. Memory: 804 MB VRAM. Loads in 7.73 s. Weights: 1945.9 MB.
 On its own example file it says: angry.
 
 Many at once on GPU (seconds of audio heard per second): 1: 181.19x, 2: 181.68x. Stopped: next step would pass the lab's 12 GB RAM limit.
@@ -80,6 +84,10 @@ What it heard in each clip. Its guess about synthetic voices is not a quality sc
 | Paradee 8M v1.3, am_puck | neutral 100% | neutral 98% | happy 97% | neutral 97% |
 | Ming 3.0 TTS 0.5B, US_Emma | neutral 100% | neutral 100% | neutral 46% | neutral 100% |
 | Ming 3.0 TTS 0.5B, UK_George | neutral 66% | neutral 100% | happy 82% | neutral 100% |
+| Pocket TTS, alba | neutral 94% | neutral 100% | unk 71% | neutral 100% |
+| Pocket TTS, marius | neutral 67% | neutral 100% | happy 96% | neutral 100% |
+| Phonon 40M, Zoey | happy 100% | neutral 100% | unk 90% | neutral 100% |
+| Phonon 40M, Easton | happy 100% | neutral 100% | unk 97% | neutral 100% |
 | Audio8 TTS Realistic (the running service), seed-7 | neutral 100% | neutral 100% | unk 96% | neutral 98% |
 | Audio8 TTS Realistic (the running service), seed-42 | neutral 100% | neutral 100% | unk 46% | sad 91% |
 | tiny-voca 4.5M, F2 | happy 100% | neutral 99% | happy 100% | happy 100% |
@@ -119,6 +127,20 @@ None.
 |---|---|---|---|---|
 | US_Emma | [play](samples/ming/US_Emma-1.wav) | [play](samples/ming/US_Emma-2.wav) | [play](samples/ming/US_Emma-3.wav) | [play](samples/ming/US_Emma-4.wav) |
 | UK_George | [play](samples/ming/UK_George-1.wav) | [play](samples/ming/UK_George-2.wav) | [play](samples/ming/UK_George-3.wav) | [play](samples/ming/UK_George-4.wav) |
+
+### Pocket TTS
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| alba | [play](samples/pocket/alba-1.wav) | [play](samples/pocket/alba-2.wav) | [play](samples/pocket/alba-3.wav) | [play](samples/pocket/alba-4.wav) |
+| marius | [play](samples/pocket/marius-1.wav) | [play](samples/pocket/marius-2.wav) | [play](samples/pocket/marius-3.wav) | [play](samples/pocket/marius-4.wav) |
+
+### Phonon 40M
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| Zoey | [play](samples/phonon40/Zoey-1.wav) | [play](samples/phonon40/Zoey-2.wav) | [play](samples/phonon40/Zoey-3.wav) | [play](samples/phonon40/Zoey-4.wav) |
+| Easton | [play](samples/phonon40/Easton-1.wav) | [play](samples/phonon40/Easton-2.wav) | [play](samples/phonon40/Easton-3.wav) | [play](samples/phonon40/Easton-4.wav) |
 
 ### Audio8 TTS Realistic (the running service)
 

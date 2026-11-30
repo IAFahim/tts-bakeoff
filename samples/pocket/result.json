@@ -1,0 +1,85 @@
+{
+  "id": "pocket",
+  "ci_job_running": false,
+  "weights_mb": 463.5,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 6.54,
+      "first_s": 0.725,
+      "gen_s": 0.299,
+      "audio_s": 4.24,
+      "vram_mb": 848,
+      "ram_mb": 1407
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 4.9,
+      "first_s": 1.421,
+      "gen_s": 1.203,
+      "audio_s": 4.4,
+      "vram_mb": null,
+      "ram_mb": 1334
+    }
+  },
+  "clips": [
+    {
+      "file": "alba-1.wav",
+      "voice": "alba",
+      "sentence": 1,
+      "gen_s": 0.417,
+      "audio_s": 4.08
+    },
+    {
+      "file": "alba-2.wav",
+      "voice": "alba",
+      "sentence": 2,
+      "gen_s": 0.344,
+      "audio_s": 4.72
+    },
+    {
+      "file": "alba-3.wav",
+      "voice": "alba",
+      "sentence": 3,
+      "gen_s": 0.275,
+      "audio_s": 3.84
+    },
+    {
+      "file": "alba-4.wav",
+      "voice": "alba",
+      "sentence": 4,
+      "gen_s": 0.417,
+      "audio_s": 5.84
+    },
+    {
+      "file": "marius-1.wav",
+      "voice": "marius",
+      "sentence": 1,
+      "gen_s": 0.342,
+      "audio_s": 4.64
+    },
+    {
+      "file": "marius-2.wav",
+      "voice": "marius",
+      "sentence": 2,
+      "gen_s": 0.315,
+      "audio_s": 4.4
+    },
+    {
+      "file": "marius-3.wav",
+      "voice": "marius",
+      "sentence": 3,
+      "gen_s": 0.373,
+      "audio_s": 4.72
+    },
+    {
+      "file": "marius-4.wav",
+      "voice": "marius",
+      "sentence": 4,
+      "gen_s": 0.441,
+      "audio_s": 5.6
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}

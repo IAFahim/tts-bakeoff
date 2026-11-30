@@ -5,18 +5,18 @@
   "timings": {
     "cuda": {
       "works": true,
-      "load_s": 14.8,
-      "first_s": 0.467,
+      "load_s": 7.73,
+      "first_s": 0.166,
       "gen_s": 0.028,
       "audio_s": 5.15,
-      "vram_mb": 802,
-      "ram_mb": 3271
+      "vram_mb": 804,
+      "ram_mb": 3276
     },
     "cpu": {
       "works": true,
-      "load_s": 8.0,
-      "first_s": 0.577,
-      "gen_s": 0.509,
+      "load_s": 7.38,
+      "first_s": 0.541,
+      "gen_s": 0.498,
       "audio_s": 5.15,
       "vram_mb": null,
       "ram_mb": 3271
@@ -121,6 +121,74 @@
         "score": 0.818
       },
       "UK_George-4.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      }
+    },
+    "pocket": {
+      "alba-1.wav": {
+        "emotion": "neutral",
+        "score": 0.94
+      },
+      "alba-2.wav": {
+        "emotion": "neutral",
+        "score": 0.999
+      },
+      "alba-3.wav": {
+        "emotion": "unk",
+        "score": 0.714
+      },
+      "alba-4.wav": {
+        "emotion": "neutral",
+        "score": 0.999
+      },
+      "marius-1.wav": {
+        "emotion": "neutral",
+        "score": 0.667
+      },
+      "marius-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "marius-3.wav": {
+        "emotion": "happy",
+        "score": 0.955
+      },
+      "marius-4.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      }
+    },
+    "phonon40": {
+      "Zoey-1.wav": {
+        "emotion": "happy",
+        "score": 0.998
+      },
+      "Zoey-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "Zoey-3.wav": {
+        "emotion": "unk",
+        "score": 0.9
+      },
+      "Zoey-4.wav": {
+        "emotion": "neutral",
+        "score": 0.999
+      },
+      "Easton-1.wav": {
+        "emotion": "happy",
+        "score": 1.0
+      },
+      "Easton-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "Easton-3.wav": {
+        "emotion": "unk",
+        "score": 0.972
+      },
+      "Easton-4.wav": {
         "emotion": "neutral",
         "score": 1.0
       }

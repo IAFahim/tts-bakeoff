@@ -105,7 +105,8 @@ newline = "\n"
 
 The same four sentences spoken by each small text-to-speech model, on one Linux box with an RTX 3060 12 GB.
 Nobody has judged the sound yet: listen and decide.
-Phonon 40M and Pocket TTS are skipped: to add them, open the model page, sign in, accept its terms, then log the box in to Hugging Face.
+Phonon 40M is for non-commercial use only (CC-BY-NC-4.0), including its samples.
+Pocket TTS may not be used to copy or fake a real person's voice without consent, or to deceive.
 Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service already running on the box.
 
 ## Sentences
