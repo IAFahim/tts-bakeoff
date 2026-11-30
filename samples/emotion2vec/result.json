@@ -1,0 +1,339 @@
+{
+  "id": "emotion2vec",
+  "ci_job_running": false,
+  "weights_mb": 1945.9,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 14.8,
+      "first_s": 0.467,
+      "gen_s": 0.028,
+      "audio_s": 5.15,
+      "vram_mb": 802,
+      "ram_mb": 3271
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 8.0,
+      "first_s": 0.577,
+      "gen_s": 0.509,
+      "audio_s": 5.15,
+      "vram_mb": null,
+      "ram_mb": 3271
+    }
+  },
+  "heard": {
+    "kokoro": {
+      "af_heart-1.wav": {
+        "emotion": "happy",
+        "score": 0.988
+      },
+      "af_heart-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "af_heart-3.wav": {
+        "emotion": "happy",
+        "score": 0.424
+      },
+      "af_heart-4.wav": {
+        "emotion": "happy",
+        "score": 0.591
+      },
+      "am_michael-1.wav": {
+        "emotion": "neutral",
+        "score": 0.999
+      },
+      "am_michael-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "am_michael-3.wav": {
+        "emotion": "unk",
+        "score": 0.915
+      },
+      "am_michael-4.wav": {
+        "emotion": "neutral",
+        "score": 0.996
+      }
+    },
+    "paradee": {
+      "af_heart-1.wav": {
+        "emotion": "happy",
+        "score": 0.996
+      },
+      "af_heart-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "af_heart-3.wav": {
+        "emotion": "happy",
+        "score": 0.91
+      },
+      "af_heart-4.wav": {
+        "emotion": "neutral",
+        "score": 0.996
+      },
+      "am_puck-1.wav": {
+        "emotion": "neutral",
+        "score": 0.998
+      },
+      "am_puck-2.wav": {
+        "emotion": "neutral",
+        "score": 0.984
+      },
+      "am_puck-3.wav": {
+        "emotion": "happy",
+        "score": 0.966
+      },
+      "am_puck-4.wav": {
+        "emotion": "neutral",
+        "score": 0.971
+      }
+    },
+    "ming": {
+      "US_Emma-1.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "US_Emma-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "US_Emma-3.wav": {
+        "emotion": "neutral",
+        "score": 0.459
+      },
+      "US_Emma-4.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "UK_George-1.wav": {
+        "emotion": "neutral",
+        "score": 0.655
+      },
+      "UK_George-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "UK_George-3.wav": {
+        "emotion": "happy",
+        "score": 0.818
+      },
+      "UK_George-4.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      }
+    },
+    "audio8": {
+      "seed-7-1.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "seed-7-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "seed-7-3.wav": {
+        "emotion": "unk",
+        "score": 0.965
+      },
+      "seed-7-4.wav": {
+        "emotion": "neutral",
+        "score": 0.979
+      },
+      "seed-42-1.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "seed-42-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "seed-42-3.wav": {
+        "emotion": "unk",
+        "score": 0.457
+      },
+      "seed-42-4.wav": {
+        "emotion": "sad",
+        "score": 0.908
+      }
+    },
+    "tinyvoca": {
+      "F2-1.wav": {
+        "emotion": "happy",
+        "score": 1.0
+      },
+      "F2-2.wav": {
+        "emotion": "neutral",
+        "score": 0.988
+      },
+      "F2-3.wav": {
+        "emotion": "happy",
+        "score": 1.0
+      },
+      "F2-4.wav": {
+        "emotion": "happy",
+        "score": 0.995
+      },
+      "M2-1.wav": {
+        "emotion": "happy",
+        "score": 1.0
+      },
+      "M2-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "M2-3.wav": {
+        "emotion": "happy",
+        "score": 0.909
+      },
+      "M2-4.wav": {
+        "emotion": "neutral",
+        "score": 0.727
+      }
+    },
+    "inflect_micro": {
+      "cassidy-1.wav": {
+        "emotion": "neutral",
+        "score": 0.923
+      },
+      "cassidy-2.wav": {
+        "emotion": "neutral",
+        "score": 0.999
+      },
+      "cassidy-3.wav": {
+        "emotion": "neutral",
+        "score": 0.372
+      },
+      "cassidy-4.wav": {
+        "emotion": "neutral",
+        "score": 0.996
+      },
+      "mark-1.wav": {
+        "emotion": "happy",
+        "score": 0.939
+      },
+      "mark-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "mark-3.wav": {
+        "emotion": "happy",
+        "score": 0.522
+      },
+      "mark-4.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      }
+    },
+    "nano": {
+      "af_heart-1.wav": {
+        "emotion": "neutral",
+        "score": 0.992
+      },
+      "af_heart-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "af_heart-3.wav": {
+        "emotion": "happy",
+        "score": 0.836
+      },
+      "af_heart-4.wav": {
+        "emotion": "neutral",
+        "score": 0.982
+      },
+      "am_michael-1.wav": {
+        "emotion": "neutral",
+        "score": 0.957
+      },
+      "am_michael-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "am_michael-3.wav": {
+        "emotion": "unk",
+        "score": 0.993
+      },
+      "am_michael-4.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      }
+    },
+    "phonon31": {
+      "Zoey-1.wav": {
+        "emotion": "happy",
+        "score": 0.994
+      },
+      "Zoey-2.wav": {
+        "emotion": "neutral",
+        "score": 0.999
+      },
+      "Zoey-3.wav": {
+        "emotion": "unk",
+        "score": 0.876
+      },
+      "Zoey-4.wav": {
+        "emotion": "neutral",
+        "score": 0.994
+      },
+      "Easton-1.wav": {
+        "emotion": "happy",
+        "score": 0.999
+      },
+      "Easton-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "Easton-3.wav": {
+        "emotion": "unk",
+        "score": 0.55
+      },
+      "Easton-4.wav": {
+        "emotion": "neutral",
+        "score": 0.998
+      }
+    },
+    "inflect_mini": {
+      "cassidy-1.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "cassidy-2.wav": {
+        "emotion": "neutral",
+        "score": 0.969
+      },
+      "cassidy-3.wav": {
+        "emotion": "neutral",
+        "score": 0.659
+      },
+      "cassidy-4.wav": {
+        "emotion": "neutral",
+        "score": 0.982
+      },
+      "mark-1.wav": {
+        "emotion": "happy",
+        "score": 0.997
+      },
+      "mark-2.wav": {
+        "emotion": "neutral",
+        "score": 1.0
+      },
+      "mark-3.wav": {
+        "emotion": "unk",
+        "score": 0.81
+      },
+      "mark-4.wav": {
+        "emotion": "neutral",
+        "score": 0.997
+      }
+    }
+  },
+  "runs_on": "cuda",
+  "works": true,
+  "its_own_example": {
+    "emotion": "angry",
+    "score": 1.0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 181.19,
+          "wait_median_s": 0.028,
+          "wait_worst_s": 0.029,
+          "audio_s": 5.15,
+          "vram_mb": 802,
+          "vram_free_mb": 9120,
+          "ram_mb": 3271
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 181.68,
+          "wait_median_s": 0.057,
+          "wait_worst_s": 0.058,
+          "audio_s": 5.15,
+          "vram_mb": 1603,
+          "vram_free_mb": 8319,
+          "ram_mb": 6552
+        }
+      ],
+      "stopped": "next step would pass the lab's 12 GB RAM limit"
+    },
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 16.68,
+          "wait_median_s": 0.31,
+          "wait_worst_s": 0.31,
+          "audio_s": 5.15,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 3271
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 14.62,
+          "wait_median_s": 0.695,
+          "wait_worst_s": 0.718,
+          "audio_s": 5.15,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 6542
+        }
+      ],
+      "stopped": "next step would pass the lab's 12 GB RAM limit"
+    }
+  }
+}

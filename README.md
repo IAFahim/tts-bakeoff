@@ -59,6 +59,40 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Inflect Mini v3 | CPU | 1 | 7.37x | 0.746 s / 0.783 s | 1215 MB RAM | 1: 7.37x, 2: 6.77x, 4: 6.33x, 8: 6.89x | more at once stopped adding speed |
 
 
+## Emotion listener
+
+[emotion2vec+ large](https://huggingface.co/emotion2vec/emotion2vec_plus_large) does not speak. It hears a clip and names an emotion. `iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256`. License: FunASR Model License 1.1 (ModelScope page says Apache-2.0).
+
+Runs on GPU. Time to hear a 5.15 s clip: GPU 0.028 s, CPU 0.509 s. Memory: 802 MB VRAM. Loads in 14.8 s. Weights: 1945.9 MB.
+On its own example file it says: angry.
+
+Many at once on GPU (seconds of audio heard per second): 1: 181.19x, 2: 181.68x. Stopped: next step would pass the lab's 12 GB RAM limit.
+
+Many at once on CPU (seconds of audio heard per second): 1: 16.68x, 2: 14.62x. Stopped: next step would pass the lab's 12 GB RAM limit.
+
+What it heard in each clip. Its guess about synthetic voices is not a quality score.
+
+| Clip | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| Kokoro 82M, af_heart | happy 99% | neutral 100% | happy 42% | happy 59% |
+| Kokoro 82M, am_michael | neutral 100% | neutral 100% | unk 92% | neutral 100% |
+| Paradee 8M v1.3, af_heart | happy 100% | neutral 100% | happy 91% | neutral 100% |
+| Paradee 8M v1.3, am_puck | neutral 100% | neutral 98% | happy 97% | neutral 97% |
+| Ming 3.0 TTS 0.5B, US_Emma | neutral 100% | neutral 100% | neutral 46% | neutral 100% |
+| Ming 3.0 TTS 0.5B, UK_George | neutral 66% | neutral 100% | happy 82% | neutral 100% |
+| Audio8 TTS Realistic (the running service), seed-7 | neutral 100% | neutral 100% | unk 96% | neutral 98% |
+| Audio8 TTS Realistic (the running service), seed-42 | neutral 100% | neutral 100% | unk 46% | sad 91% |
+| tiny-voca 4.5M, F2 | happy 100% | neutral 99% | happy 100% | happy 100% |
+| tiny-voca 4.5M, M2 | happy 100% | neutral 100% | happy 91% | neutral 73% |
+| Inflect Micro v3, cassidy | neutral 92% | neutral 100% | neutral 37% | neutral 100% |
+| Inflect Micro v3, mark | happy 94% | neutral 100% | happy 52% | neutral 100% |
+| nano-edge-tts standalone, af_heart | neutral 99% | neutral 100% | happy 84% | neutral 98% |
+| nano-edge-tts standalone, am_michael | neutral 96% | neutral 100% | unk 99% | neutral 100% |
+| Phonon 31M, Zoey | happy 99% | neutral 100% | unk 88% | neutral 99% |
+| Phonon 31M, Easton | happy 100% | neutral 100% | unk 55% | neutral 100% |
+| Inflect Mini v3, cassidy | neutral 100% | neutral 97% | neutral 66% | neutral 98% |
+| Inflect Mini v3, mark | happy 100% | neutral 100% | unk 81% | neutral 100% |
+
 ## Failures
 
 None.
