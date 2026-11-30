@@ -1,0 +1,86 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 476.34,
+          "wait_median_s": 0.011,
+          "wait_worst_s": 0.011,
+          "audio_s": 5.17,
+          "vram_mb": 214,
+          "vram_free_mb": 9708,
+          "ram_mb": 1446
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 701.48,
+          "wait_median_s": 0.014,
+          "wait_worst_s": 0.016,
+          "audio_s": 5.17,
+          "vram_mb": 427,
+          "vram_free_mb": 9495,
+          "ram_mb": 2813
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 959.91,
+          "wait_median_s": 0.018,
+          "wait_worst_s": 0.025,
+          "audio_s": 5.17,
+          "vram_mb": 853,
+          "vram_free_mb": 9069,
+          "ram_mb": 5618
+        }
+      ],
+      "stopped": "next step would not fit in RAM"
+    },
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 114.49,
+          "wait_median_s": 0.031,
+          "wait_worst_s": 0.074,
+          "audio_s": 5.17,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 786
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 115.27,
+          "wait_median_s": 0.076,
+          "wait_worst_s": 0.117,
+          "audio_s": 5.17,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 1565
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 224.68,
+          "wait_median_s": 0.073,
+          "wait_worst_s": 0.103,
+          "audio_s": 5.17,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 3122
+        },
+        {
+          "at_once": 8,
+          "speech_s_per_s": 255.94,
+          "wait_median_s": 0.147,
+          "wait_worst_s": 0.201,
+          "audio_s": 5.17,
+          "vram_mb": null,
+          "vram_free_mb": 9921,
+          "ram_mb": 6248
+        }
+      ],
+      "stopped": "next step would not fit in RAM"
+    }
+  }
+}
