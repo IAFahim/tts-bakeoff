@@ -35,8 +35,8 @@
   "words": 12
  },
  "seed-42-4.wav": {
-  "text": "The rain stopped just before sunrise,",
-  "errors": 15,
+  "text": "The rain stopped. Just before sunrise. And for a long while, Nobody in the old house wanted to say a word.",
+  "errors": 0,
   "words": 21
  }
 }

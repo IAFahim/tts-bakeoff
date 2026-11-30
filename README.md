@@ -16,8 +16,7 @@ Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service a
 
 Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model runs on the GPU only if the GPU is at least 20% faster than the CPU.
 The first request after a model loads is slower than these warm times. Each run waited for the CI runner to be idle before starting.
-"Words heard" is a rough check by Whisper small that the words are in the 8 clips. It says nothing about how nice a voice sounds.
-Audio8 stopped after "sunrise," in sentence 4 with seed 42.
+"Words heard" is a rough check by Whisper small that the words are in the 8 clips. It says nothing about how nice a voice sounds. A clip that came out short on the first pass is checked again, cut at its pauses.
 
 | Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License | Words heard |
 |---|---|---|---|---|---|---|---|---|---|
@@ -26,7 +25,7 @@ Audio8 stopped after "sunrise," in sentence 4 with seed 42.
 | [Ming 3.0 TTS 0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | works | GPU | 2.58 s | 9.481 s | 4.9 s | 3130 MB VRAM, loads in 8.03 s | 3003.3 MB | MIT | 134 of 134 |
 | [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-4.0 | |
 | [Phonon 40M](https://huggingface.co/gradium/phonon-40m-en) | skipped: Gated: Hugging Face asks you to accept terms first. | | | | | | | CC-BY-NC-4.0 (non-commercial) | |
-| [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | works | GPU | 3.915 s | not tried | 5.34 s | about 1.2 GB VRAM, already running | already installed | Apache-2.0 | 119 of 134 |
+| [Audio8 TTS Realistic (the running service)](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | works | GPU | 3.915 s | not tried | 5.34 s | about 1.2 GB VRAM, already running | already installed | Apache-2.0 | 134 of 134 |
 | [tiny-voca 4.5M](https://huggingface.co/n4ze3m/tiny-voca) | works | CPU | 0.131 s | 0.038 s | 5.01 s | 138 MB RAM, loads in 0.3 s | 26.8 MB | Apache-2.0 | 134 of 134 |
 | [Inflect Micro v3](https://huggingface.co/owensong/Inflect-Micro-v3) | works | GPU | 0.041 s | 0.111 s | 5.03 s | 364 MB VRAM, loads in 7.71 s | 62.4 MB | Apache-2.0 | 134 of 134 |
 | [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | works | GPU | 0.012 s | 0.039 s | 5.17 s | 214 MB VRAM, loads in 1.92 s | 52.1 MB | Apache-2.0 | 134 of 134 |

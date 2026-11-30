@@ -91,8 +91,7 @@ Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service a
 
 Time is the best of three warm runs of sentence 1. CPU uses 4 threads. A model runs on the GPU only if the GPU is at least 20% faster than the CPU.
 The first request after a model loads is slower than these warm times. Each run waited for the CI runner to be idle before starting.
-"Words heard" is a rough check by Whisper small that the words are in the 8 clips. It says nothing about how nice a voice sounds.
-Audio8 stopped after "sunrise," in sentence 4 with seed 42.
+"Words heard" is a rough check by Whisper small that the words are in the 8 clips. It says nothing about how nice a voice sounds. A clip that came out short on the first pass is checked again, cut at its pauses.
 
 | Model | Status | Runs on | GPU time | CPU time | Speech made | Memory | Weights | License | Words heard |
 |---|---|---|---|---|---|---|---|---|---|

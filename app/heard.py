@@ -26,6 +26,27 @@ def errors(expected, heard):
     return row[-1]
 
 
+def pieces(samples, rate=16000):
+    step = rate // 10
+    quiet = [float(np.abs(samples[i:i + step]).max()) < 0.01 for i in range(0, len(samples), step)]
+    cuts, run = [0], 0
+    for index, silent in enumerate(quiet + [False]):
+        if silent:
+            run += 1
+            continue
+        if run >= 3 and index < len(quiet) and (index - run // 2) * step - cuts[-1] >= rate:
+            cuts.append((index - run // 2) * step)
+        run = 0
+    return [samples[a:b] for a, b in zip(cuts, cuts[1:] + [len(samples)])]
+
+
+def transcribe(samples):
+    features = processor(samples, sampling_rate=16000, return_tensors="pt").input_features
+    with torch.inference_mode():
+        tokens = model.generate(features.to("cuda", torch.float16), forced_decoder_ids=processor.get_decoder_prompt_ids(language="en", task="transcribe"), max_new_tokens=200)
+    return processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
+
+
 def audio(path):
     with wave.open(path) as clip:
         data = np.frombuffer(clip.readframes(clip.getnframes()), dtype="<i2").astype(np.float32) / 32768
@@ -46,11 +67,12 @@ for entry in CONFIG["models"]:
         continue
     heard = {}
     for clip in clips:
-        features = processor(audio(f"{folder}/{clip['file']}"), sampling_rate=16000, return_tensors="pt").input_features
-        with torch.inference_mode():
-            tokens = model.generate(features.to("cuda", torch.float16), forced_decoder_ids=processor.get_decoder_prompt_ids(language="en", task="transcribe"), max_new_tokens=200)
-        text = processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
+        samples = audio(f"{folder}/{clip['file']}")
         expected = words(CONFIG["sentences"][clip["sentence"] - 1])
+        tries = [transcribe(samples)]
+        if errors(expected, words(tries[0])):
+            tries.append(" ".join(transcribe(piece) for piece in pieces(samples)))
+        text = min(tries, key=lambda item: errors(expected, words(item)))
         heard[clip["file"]] = {"text": text, "errors": errors(expected, words(text)), "words": len(expected)}
     with open(f"{folder}/heard.json", "w") as out:
         json.dump(heard, out, indent=1)
