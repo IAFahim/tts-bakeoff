@@ -1,0 +1,85 @@
+{
+  "id": "inflect_micro",
+  "ci_job_running": false,
+  "weights_mb": 62.4,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 7.71,
+      "first_s": 1.056,
+      "gen_s": 0.041,
+      "audio_s": 5.03,
+      "vram_mb": 364,
+      "ram_mb": 1821
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 5.93,
+      "first_s": 0.182,
+      "gen_s": 0.111,
+      "audio_s": 5.03,
+      "vram_mb": null,
+      "ram_mb": 1109
+    }
+  },
+  "clips": [
+    {
+      "file": "cassidy-1.wav",
+      "voice": "cassidy",
+      "sentence": 1,
+      "gen_s": 0.362,
+      "audio_s": 5.03
+    },
+    {
+      "file": "cassidy-2.wav",
+      "voice": "cassidy",
+      "sentence": 2,
+      "gen_s": 0.057,
+      "audio_s": 6.38
+    },
+    {
+      "file": "cassidy-3.wav",
+      "voice": "cassidy",
+      "sentence": 3,
+      "gen_s": 0.059,
+      "audio_s": 4.2
+    },
+    {
+      "file": "cassidy-4.wav",
+      "voice": "cassidy",
+      "sentence": 4,
+      "gen_s": 0.047,
+      "audio_s": 6.38
+    },
+    {
+      "file": "mark-1.wav",
+      "voice": "mark",
+      "sentence": 1,
+      "gen_s": 0.052,
+      "audio_s": 5.75
+    },
+    {
+      "file": "mark-2.wav",
+      "voice": "mark",
+      "sentence": 2,
+      "gen_s": 0.056,
+      "audio_s": 7.17
+    },
+    {
+      "file": "mark-3.wav",
+      "voice": "mark",
+      "sentence": 3,
+      "gen_s": 0.048,
+      "audio_s": 4.67
+    },
+    {
+      "file": "mark-4.wav",
+      "voice": "mark",
+      "sentence": 4,
+      "gen_s": 0.056,
+      "audio_s": 7.15
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}
