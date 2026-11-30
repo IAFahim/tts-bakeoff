@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+here="$(dirname "$(readlink -f "$0")")"
+[ -f "$here/.env" ] && . "$here/.env"
+box="${TTS_BOX:?put TTS_BOX=user@host in $here/.env}"
+url=http://localhost:8997
+ctl="${XDG_RUNTIME_DIR:-/tmp}/tts-tunnel.sock"
+lab="$(ssh "$box" 'echo $HOME')/tts-lab" || { echo "Cannot reach the box."; exit 1; }
+
+if [[ "${1:-}" == o* ]]; then
+  ssh -S "$ctl" -O exit "$box" 2>/dev/null
+  ssh "$box" "$lab/app/lab.sh down"
+  exit
+fi
+
+ssh "$box" "$lab/app/lab.sh up" || { echo "Cannot reach the box."; exit 1; }
+curl -sf -m 3 "$url/models" >/dev/null || {
+  ssh -S "$ctl" -O exit "$box" 2>/dev/null
+  ssh -fNM -S "$ctl" -o ExitOnForwardFailure=yes -L "127.0.0.1:8997:$lab/run/web.sock" "$box" || exit 1
+  sleep 1
+}
+echo "Open: $url"
+echo "To stop: tts off"
+xdg-open "$url" >/dev/null 2>&1 &

@@ -1,0 +1,17 @@
+import ptts
+
+from . import wav_bytes
+
+ROOT = "/lab/models/phonon31"
+VOICE_FILES = {"Zoey": "NbpkqMVS3CJeq2j8", "Easton": "LMDIYE0Oa377Qh6Z"}
+
+
+def load():
+    model = ptts.TTS(ROOT, lang="en", quant="q8")
+    for name, voice_id in VOICE_FILES.items():
+        model.add_voice(name, f"{ROOT}/catalog/voices/{voice_id}.safetensors")
+
+    def synth(text, voice):
+        return wav_bytes(model.synth(text, voice=voice), model.sample_rate)
+
+    return synth

@@ -1,0 +1,39 @@
+import os
+import re
+
+import numpy as np
+import onnxruntime as ort
+
+from . import wav_bytes
+
+ROOT = "/lab/models/tinyvoca"
+os.environ["DIZIONE_DATA"] = f"{ROOT}/phonemizer"
+VOICE_IDS = {"F2": 0, "M2": 1}
+
+
+def load():
+    import dizione
+
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 4
+    session = ort.InferenceSession(f"{ROOT}/onnx/model.onnx", options, providers=["CPUExecutionProvider"])
+    one = lambda value: np.array([value], dtype=np.float32)
+
+    def sentence(text, voice):
+        phones = dizione.phonemize(text)
+        audio = session.run(None, {
+            "tokens": np.array([phones.ids], dtype=np.int64),
+            "stress": np.array([phones.stress], dtype=np.int64),
+            "voice": np.array([VOICE_IDS[voice]], dtype=np.int64),
+            "speed": one(1.0),
+            "pitch_shift": one(0.0),
+            "pitch_range": one(1.0),
+        })[0]
+        audio = np.asarray(audio).reshape(-1)
+        return audio * min(1.0, 0.99 / max(float(np.abs(audio).max()), 1e-9))
+
+    def synth(text, voice):
+        parts = [part if part[-1] in ".!?" else part + "." for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part]
+        return wav_bytes(np.concatenate([sentence(part, voice) for part in parts]), 24000)
+
+    return synth

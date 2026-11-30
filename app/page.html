@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTS compare</title>
+<style>
+  body { font: 20px/1.6 Verdana, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; background: #fbf7ee; color: #222; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; }
+  button { font: inherit; padding: 10px 16px; margin: 4px; border: 2px solid #555; border-radius: 8px; background: #fff; color: #222; cursor: pointer; }
+  button.on { background: #1d5c9e; color: #fff; border-color: #1d5c9e; }
+  button:disabled { opacity: .45; cursor: default; }
+  section { margin: 24px 0; }
+  audio { width: 100%; }
+  .clip { display: flex; align-items: center; gap: 12px; margin: 6px 0; flex-wrap: wrap; }
+  .clip span { min-width: 190px; }
+  .clip audio { flex: 1; min-width: 240px; }
+  #status { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>TTS compare</h1>
+<p>1. Type. 2. Pick a model. 3. Press SAY IT.</p>
+<textarea id="text" rows="3" maxlength="500"></textarea>
+<div id="models"></div>
+<div id="voices"></div>
+<p><button id="go">SAY IT (Ctrl + Enter)</button> <button id="all">SAY IT WITH EVERY MODEL</button></p>
+<p id="status"></p>
+<div id="results"></div>
+<h2>Ready-made samples</h2>
+<div id="samples"></div>
+<script>
+const $ = id => document.getElementById(id);
+let data, model, voice;
+
+function button(label, on, click) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  if (on) b.className = "on";
+  b.onclick = click;
+  return b;
+}
+
+function element(tag, text) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  return e;
+}
+
+function player(src) {
+  const a = document.createElement("audio");
+  a.controls = true;
+  a.preload = "none";
+  a.src = src;
+  return a;
+}
+
+function usable() {
+  return data.models.filter(m => !m.skipped && (!m.result || m.result.works));
+}
+
+function pick(next) {
+  model = next;
+  voice = model.voices[0];
+  draw();
+}
+
+function draw() {
+  $("models").replaceChildren(...data.models.map(m => {
+    const b = button(m.title, m === model, () => pick(m));
+    b.disabled = !usable().includes(m);
+    return b;
+  }));
+  $("voices").replaceChildren(element("span", "Voice: "), ...model.voices.map(v => button(v, v === voice, () => { voice = v; draw(); })));
+}
+
+async function say(target, which) {
+  $("status").textContent = "Working: " + target.title + " ...";
+  const reply = await fetch("/say", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: target.id, voice: which, text: $("text").value }) });
+  const box = document.createElement("section");
+  if (reply.ok) {
+    const r = await reply.json();
+    box.append(element("div", `${target.title}, ${which}: ${r.gen_s} s to make ${r.audio_s} s of speech` + (r.load_s ? `, plus ${r.load_s} s to load` : "")), player(r.url));
+    $("results").prepend(box);
+    return box.querySelector("audio");
+  }
+  box.append(element("div", `${target.title} failed: ${await reply.text()}`));
+  $("results").prepend(box);
+}
+
+async function run(list) {
+  $("go").disabled = $("all").disabled = true;
+  try {
+    for (const [target, which] of list) {
+      const audio = await say(target, which);
+      if (audio && list.length === 1) audio.play();
+    }
+    $("status").textContent = "Done.";
+  } catch (error) {
+    $("status").textContent = "Cannot reach the box. Run: tts";
+  }
+  $("go").disabled = $("all").disabled = false;
+}
+
+function showSamples() {
+  data.sentences.forEach((sentence, index) => {
+    const box = document.createElement("section");
+    box.append(element("h3", `${index + 1}. ${sentence}`));
+    for (const m of data.models) {
+      for (const clip of (m.result?.clips ?? []).filter(c => c.sentence === index + 1)) {
+        const row = element("div", "");
+        row.className = "clip";
+        row.append(element("span", `${m.title}, ${clip.voice}`), player(`/samples/${m.id}/${clip.file}`));
+        box.append(row);
+      }
+    }
+    $("samples").append(box);
+  });
+  const missing = data.models.filter(m => m.skipped || (m.result && !m.result.works));
+  for (const m of missing) $("samples").append(element("p", `${m.title}: ${m.skipped || "did not work"}`));
+}
+
+fetch("/models").then(r => r.json()).then(d => {
+  data = d;
+  $("text").value = data.sentences[0];
+  pick(usable()[0]);
+  showSamples();
+});
+$("go").onclick = () => run([[model, voice]]);
+$("all").onclick = () => run(usable().map(m => [m, m.voices[0]]));
+$("text").onkeydown = e => { if (e.key === "Enter" && e.ctrlKey) run([[model, voice]]); };
+</script>
+</body>
+</html>
