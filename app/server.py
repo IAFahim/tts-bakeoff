@@ -123,6 +123,8 @@ class Handler(BaseHTTPRequestHandler):
             target.write(self.rfile.read(size))
         try:
             return hear(path)
+        except Exception:
+            raise ValueError("I cannot read that sound file. Try WAV or MP3.")
         finally:
             os.remove(path)
 
@@ -142,7 +144,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("type a sentence first")
             self.reply(200, json.dumps(say(ask["model"], ask["voice"], text)).encode(), "application/json")
         except Exception as error:
-            self.reply(500, str(error)[-600:].encode(), "text/plain")
+            last = str(error).strip().splitlines()[-1].removeprefix("RuntimeError: ")
+            self.reply(500, last[:300].encode(), "text/plain")
 
     def log_message(self, *args):
         pass

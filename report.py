@@ -80,7 +80,7 @@ for listener in CONFIG["listeners"]:
     if data is None:
         continue
     name = f"[{listener['title']}](https://huggingface.co/{listener['repo']})"
-    emotion_text += f"\n## Emotion listener\n\n{name} does not speak. It hears a clip and names an emotion. `{listener['also']}`. License: {listener['license']}.\n"
+    emotion_text += f"\n## Emotion listener\n\n{name} does not speak. It hears a clip and names an emotion. Same model as {listener['also']}. License: {listener['license']}.\n"
     if not data["works"]:
         emotion_text += f"\nDoes not work: {error_line(data['error'])}\n"
         continue
@@ -144,6 +144,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 ## Live page
 
 Put `TTS_BOX=user@host` in `.env`, then run `./tts`. It opens http://localhost:8997 through an SSH tunnel. `./tts off` stops it.
+Nothing starts by itself: no model runs on the box until you ask, and nothing comes back after a reboot.
+Audio8 is a separate service and is off by default, so its button works only while you have started it.
 
 ## On the box
 

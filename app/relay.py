@@ -1,6 +1,7 @@
 import json
 import os
 import socketserver
+import urllib.error
 import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler
@@ -39,6 +40,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("only /synth")
             ask = json.loads(self.rfile.read(min(int(self.headers["Content-Length"]), 20000)))
             status, body, kind = 200, synthesize(str(ask["text"])[:500], int(ask["seed"])), "audio/wav"
+        except urllib.error.URLError:
+            status, body, kind = 503, b"Audio8 is off on the box. Its ready-made samples still play.", "text/plain"
         except Exception as error:
             status, body, kind = 502, str(error).encode(), "text/plain"
         self.send_response(status)

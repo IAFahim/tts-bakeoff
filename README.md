@@ -61,7 +61,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 
 ## Emotion listener
 
-[emotion2vec+ large](https://huggingface.co/emotion2vec/emotion2vec_plus_large) does not speak. It hears a clip and names an emotion. `iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256`. License: FunASR Model License 1.1 (ModelScope page says Apache-2.0).
+[emotion2vec+ large](https://huggingface.co/emotion2vec/emotion2vec_plus_large) does not speak. It hears a clip and names an emotion. Same model as iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256. License: FunASR Model License 1.1 (ModelScope page says Apache-2.0).
 
 Runs on GPU. Time to hear a 5.15 s clip: GPU 0.028 s, CPU 0.509 s. Memory: 802 MB VRAM. Loads in 14.8 s. Weights: 1945.9 MB.
 On its own example file it says: angry.
@@ -165,6 +165,8 @@ None.
 ## Live page
 
 Put `TTS_BOX=user@host` in `.env`, then run `./tts`. It opens http://localhost:8997 through an SSH tunnel. `./tts off` stops it.
+Nothing starts by itself: no model runs on the box until you ask, and nothing comes back after a reboot.
+Audio8 is a separate service and is off by default, so its button works only while you have started it.
 
 ## On the box
 

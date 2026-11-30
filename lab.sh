@@ -27,7 +27,7 @@ running() { [ "$(docker inspect -f '{{.State.Running}}' "$1" 2>/dev/null || echo
 relay_up() {
   running tts-relay && return
   docker rm -f tts-relay >/dev/null 2>&1 || true
-  docker run -d --name tts-relay --restart unless-stopped --network host \
+  docker run -d --name tts-relay --network host \
     --cpus 1 --memory 512m --cap-drop ALL --security-opt no-new-privileges --user 1000:100 \
     -v "$LAB/app:/lab/app:ro" -v "$LAB/run:/lab/run" "$IMAGE" python3 /lab/app/relay.py >/dev/null
 }
@@ -50,7 +50,7 @@ case "${1:-}" in
     relay_up
     if ! running tts-web; then
       docker rm -f tts-web >/dev/null 2>&1 || true
-      docker run -d --name tts-web --restart unless-stopped "${LIMITS[@]}" "${GPU[@]}" "${SEALED[@]}" \
+      docker run -d --name tts-web "${LIMITS[@]}" "${GPU[@]}" "${SEALED[@]}" \
         "$IMAGE" python3 /lab/app/server.py >/dev/null
     fi
     echo up ;;
