@@ -30,7 +30,10 @@
      "fetch": [{"repo": "gradium/phonon-31m-en", "revision": "8f7a37c94a4c58b04c8287300c53f11d2e208eae", "dir": "phonon31", "allow": ["*.json", "tokenizer.model", "model.q8.gguf", "default-voice.safetensors", "LICENSE"]},
                {"repo": "gradium/phonon-voices", "revision": "0ee17205f254b5abc43b266c8a0f215565c352f7", "dir": "phonon31/catalog", "allow": ["voices/NbpkqMVS3CJeq2j8.safetensors", "voices/LMDIYE0Oa377Qh6Z.safetensors"]}]},
     {"id": "inflect_mini", "title": "Inflect Mini v3", "repo": "owensong/Inflect-Mini-v3", "license": "Apache-2.0", "devices": ["cuda", "cpu"], "python": "/lab/venvs/inflect_mini/bin/python", "voices": ["cassidy", "mark"],
-     "fetch": [{"repo": "owensong/Inflect-Mini-v3", "revision": "fdefa06ed090ba0f3e1c5e455c492d2a0b9512e6", "dir": "inflect_mini"}]}
+     "fetch": [{"repo": "owensong/Inflect-Mini-v3", "revision": "fdefa06ed090ba0f3e1c5e455c492d2a0b9512e6", "dir": "inflect_mini"}]},
+    {"id": "reverb", "title": "Reverb-TTS 297M", "repo": "software-mansion/Reverb-TTS", "license": "CC-BY-NC-4.0, no commercial use (code Apache-2.0)", "devices": ["cuda", "cpu"], "python": "/lab/venvs/reverb/bin/python", "voices": ["en_female_narrator", "en_male_narrator_1"],
+     "fetch": [{"repo": "software-mansion/Reverb-TTS", "revision": "d0dd065f2a7147ba6509007409200c802fe720b3", "dir": "reverb/hub", "cache": true, "allow": ["config.json", "model/*.json", "model/chat_template.jinja", "model/safetensors/fp32/*", "voices/en_female_narrator.json", "voices/en_male_narrator_1.json"]},
+      {"repo": "eustlb/higgs-audio-v2-tokenizer", "revision": "0e3a9177c2991016b8e5e17d23aa474ee665bef2", "dir": "reverb/hub", "cache": true, "allow": ["config.json", "model.safetensors", "preprocessor_config.json"]}]}
   ],
   "listeners": [
     {"id": "emotion2vec", "title": "emotion2vec+ large", "repo": "emotion2vec/emotion2vec_plus_large", "also": "iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256", "license": "FunASR Model License 1.1 (ModelScope page says Apache-2.0)", "devices": ["cuda", "cpu"], "python": "/lab/venvs/emotion2vec/bin/python", "bench_input": "/lab/out/samples/kokoro/af_heart-1.wav",

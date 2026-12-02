@@ -2,7 +2,7 @@
 
 The same four sentences spoken by each small text-to-speech model, on one Linux box with an RTX 3060 12 GB.
 Nobody has judged the sound yet: listen and decide.
-Phonon 40M is for non-commercial use only (CC-BY-NC-4.0), including its samples.
+Phonon 40M and Reverb-TTS are for non-commercial use only (CC-BY-NC-4.0), including their samples.
 Pocket TTS may not be used to copy or fake a real person's voice without consent, or to deceive.
 Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service already running on the box.
 
@@ -32,6 +32,7 @@ The first request after a model loads is slower than these warm times. Each run 
 | [nano-edge-tts standalone](https://huggingface.co/drmhse/nano-edge-tts-standalone) | works | GPU | 0.012 s | 0.039 s | 5.17 s | 214 MB VRAM, loads in 1.92 s | 52.1 MB | Apache-2.0 | 134 of 134 |
 | [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | works | CPU | not tried | 0.268 s | 5.04 s | 405 MB RAM, loads in 0.12 s | 65.9 MB | Apache-2.0 | 134 of 134 |
 | [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | works | GPU | 0.073 s | 1.146 s | 5.58 s | 516 MB VRAM, loads in 9.18 s | 258.7 MB | Apache-2.0 | 134 of 134 |
+| [Reverb-TTS 297M](https://huggingface.co/software-mansion/Reverb-TTS) | works | GPU | 0.17 s | 5.141 s | 5.1 s | 1740 MB VRAM, loads in 7.57 s | 1996.9 MB | CC-BY-NC-4.0, no commercial use (code Apache-2.0) | 134 of 134 |
 
 ## Many requests at once
 
@@ -61,6 +62,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Phonon 31M | CPU | 1 | 18.36x | 0.276 s / 0.282 s | 415 MB RAM | 1: 18.36x, 2: 13.32x, 4: 9.56x, 8: 9.69x | more at once stopped adding speed |
 | Inflect Mini v3 | GPU | 1 | 74.05x | 0.075 s / 0.078 s | 516 MB VRAM | 1: 74.05x, 2: 76.69x, 4: 80.63x | next step would pass the lab's 12 GB RAM limit |
 | Inflect Mini v3 | CPU | 1 | 7.37x | 0.746 s / 0.783 s | 1215 MB RAM | 1: 7.37x, 2: 6.77x, 4: 6.33x, 8: 6.89x | more at once stopped adding speed |
+| Reverb-TTS 297M | GPU | 1 | 30.19x | 0.171 s / 0.171 s | 1740 MB VRAM | 1: 30.19x, 2: 28.52x | next step would pass the lab's 12 GB RAM limit |
+| Reverb-TTS 297M | CPU | 1 | 1.72x | 2.987 s / 2.996 s | 2969 MB RAM | 1: 1.72x, 2: 1.46x | next step would pass the lab's 12 GB RAM limit |
 
 
 ## Emotion listener
@@ -183,6 +186,13 @@ None.
 |---|---|---|---|---|
 | cassidy | [play](samples/inflect_mini/cassidy-1.wav) | [play](samples/inflect_mini/cassidy-2.wav) | [play](samples/inflect_mini/cassidy-3.wav) | [play](samples/inflect_mini/cassidy-4.wav) |
 | mark | [play](samples/inflect_mini/mark-1.wav) | [play](samples/inflect_mini/mark-2.wav) | [play](samples/inflect_mini/mark-3.wav) | [play](samples/inflect_mini/mark-4.wav) |
+
+### Reverb-TTS 297M
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| en_female_narrator | [play](samples/reverb/en_female_narrator-1.wav) | [play](samples/reverb/en_female_narrator-2.wav) | [play](samples/reverb/en_female_narrator-3.wav) | [play](samples/reverb/en_female_narrator-4.wav) |
+| en_male_narrator_1 | [play](samples/reverb/en_male_narrator_1-1.wav) | [play](samples/reverb/en_male_narrator_1-2.wav) | [play](samples/reverb/en_male_narrator_1-3.wav) | [play](samples/reverb/en_male_narrator_1-4.wav) |
 
 ## Live page
 

@@ -1,0 +1,85 @@
+{
+  "id": "reverb",
+  "ci_job_running": false,
+  "weights_mb": 1996.9,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 7.57,
+      "first_s": 1.192,
+      "gen_s": 0.17,
+      "audio_s": 5.1,
+      "vram_mb": 1740,
+      "ram_mb": 2968
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 6.98,
+      "first_s": 5.355,
+      "gen_s": 5.141,
+      "audio_s": 5.19,
+      "vram_mb": null,
+      "ram_mb": 2969
+    }
+  },
+  "clips": [
+    {
+      "file": "en_female_narrator-1.wav",
+      "voice": "en_female_narrator",
+      "sentence": 1,
+      "gen_s": 0.586,
+      "audio_s": 5.15
+    },
+    {
+      "file": "en_female_narrator-2.wav",
+      "voice": "en_female_narrator",
+      "sentence": 2,
+      "gen_s": 0.18,
+      "audio_s": 6.6
+    },
+    {
+      "file": "en_female_narrator-3.wav",
+      "voice": "en_female_narrator",
+      "sentence": 3,
+      "gen_s": 0.162,
+      "audio_s": 4.45
+    },
+    {
+      "file": "en_female_narrator-4.wav",
+      "voice": "en_female_narrator",
+      "sentence": 4,
+      "gen_s": 0.178,
+      "audio_s": 6.65
+    },
+    {
+      "file": "en_male_narrator_1-1.wav",
+      "voice": "en_male_narrator_1",
+      "sentence": 1,
+      "gen_s": 0.156,
+      "audio_s": 5.18
+    },
+    {
+      "file": "en_male_narrator_1-2.wav",
+      "voice": "en_male_narrator_1",
+      "sentence": 2,
+      "gen_s": 0.161,
+      "audio_s": 6.84
+    },
+    {
+      "file": "en_male_narrator_1-3.wav",
+      "voice": "en_male_narrator_1",
+      "sentence": 3,
+      "gen_s": 0.153,
+      "audio_s": 4.68
+    },
+    {
+      "file": "en_male_narrator_1-4.wav",
+      "voice": "en_male_narrator_1",
+      "sentence": 4,
+      "gen_s": 0.161,
+      "audio_s": 6.92
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}
