@@ -35,7 +35,12 @@
      "fetch": [{"repo": "software-mansion/Reverb-TTS", "revision": "d0dd065f2a7147ba6509007409200c802fe720b3", "dir": "reverb/hub", "cache": true, "allow": ["config.json", "model/*.json", "model/chat_template.jinja", "model/safetensors/fp32/*", "voices/en_female_narrator.json", "voices/en_male_narrator_1.json"]},
       {"repo": "eustlb/higgs-audio-v2-tokenizer", "revision": "0e3a9177c2991016b8e5e17d23aa474ee665bef2", "dir": "reverb/hub", "cache": true, "allow": ["config.json", "model.safetensors", "preprocessor_config.json"]}]},
     {"id": "s2pro", "title": "Fish Audio S2 Pro 5B (Q8_0 GGUF)", "repo": "fishaudio/s2-pro", "also": "ggml-org/s2-pro-GGUF, run with llama.cpp", "license": "Fish Audio Research License, non-commercial", "devices": ["cuda", "cpu"], "python": "/lab/venvs/tools/bin/python", "voices": ["speaker_0", "speaker_1"],
-     "fetch": [{"repo": "ggml-org/s2-pro-GGUF", "revision": "9328989ae2daa49da5ae2da76d63c75a06f26c25", "dir": "s2pro", "allow": ["s2-pro-Q8_0.gguf", "mmproj-s2-pro-BF16.gguf"]}]}
+     "fetch": [{"repo": "ggml-org/s2-pro-GGUF", "revision": "9328989ae2daa49da5ae2da76d63c75a06f26c25", "dir": "s2pro", "allow": ["s2-pro-Q8_0.gguf", "mmproj-s2-pro-BF16.gguf"]}]},
+    {"id": "veena", "title": "Veena 3B", "repo": "maya-research/Veena", "license": "Apache-2.0", "devices": ["cuda"], "python": "/lab/venvs/veena/bin/python", "voices": ["kavya", "agastya"],
+     "fetch": [
+       {"repo": "maya-research/Veena", "revision": "8b770f9e69e6b35ef320d4cd70a99a4ab6dd022f", "dir": "veena/model", "allow": ["config.json", "generation_config.json", "model.safetensors.index.json", "model-*-of-*.safetensors", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "chat_template.jinja"]},
+       {"repo": "hubertsiuzdak/snac_24khz", "revision": "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec", "dir": "veena/snac", "allow": ["config.json", "pytorch_model.bin"]}
+     ]}
   ],
   "listeners": [
     {"id": "emotion2vec", "title": "emotion2vec+ large", "repo": "emotion2vec/emotion2vec_plus_large", "also": "iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256", "license": "FunASR Model License 1.1 (ModelScope page says Apache-2.0)", "devices": ["cuda", "cpu"], "python": "/lab/venvs/emotion2vec/bin/python", "bench_input": "/lab/out/samples/kokoro/af_heart-1.wav",

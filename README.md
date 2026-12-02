@@ -35,6 +35,7 @@ The first request after a model loads is slower than these warm times. Each run 
 | [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | works | GPU | 0.073 s | 1.146 s | 5.58 s | 516 MB VRAM, loads in 9.18 s | 258.7 MB | Apache-2.0 | 134 of 134 |
 | [Reverb-TTS 297M](https://huggingface.co/software-mansion/Reverb-TTS) | works | GPU | 0.17 s | 5.141 s | 5.1 s | 1740 MB VRAM, loads in 7.57 s | 1996.9 MB | CC-BY-NC-4.0, no commercial use (code Apache-2.0) | 134 of 134 |
 | [Fish Audio S2 Pro 5B (Q8_0 GGUF)](https://huggingface.co/fishaudio/s2-pro) | works | GPU | 4.863 s | 25.91 s | 5.29 s | 8078 MB VRAM, loads in 6.04 s | 6336.8 MB | Fish Audio Research License, non-commercial | 134 of 134 |
+| [Veena 3B](https://huggingface.co/maya-research/Veena) | works | GPU | 9.069 s | not tried | 4.52 s | 7440 MB VRAM, loads in 8.2 s | 7673.9 MB | Apache-2.0 | 134 of 134 |
 
 ## Many requests at once
 
@@ -68,6 +69,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Reverb-TTS 297M | CPU | 1 | 1.72x | 2.987 s / 2.996 s | 2969 MB RAM | 1: 1.72x, 2: 1.46x | next step would pass the lab's 12 GB RAM limit |
 | Fish Audio S2 Pro 5B (Q8_0 GGUF) | GPU | 1 | 1.09x | 4.863 s / 4.865 s | 8078 MB VRAM | 1: 1.09x | next step would not fit in VRAM beside audio8 |
 | Fish Audio S2 Pro 5B (Q8_0 GGUF) | CPU | 1 | 0.2x | 24.414 s / 24.501 s | 7891 MB RAM | 1: 0.2x | next step would pass the lab's 12 GB RAM limit |
+| Veena 3B | GPU | 1 | 0.5x | 9.08 s / 9.082 s | 7440 MB VRAM | 1: 0.5x | next step would not fit in VRAM beside audio8 |
 
 
 ## Emotion listener
@@ -204,6 +206,13 @@ None.
 |---|---|---|---|---|
 | speaker_0 | [play](samples/s2pro/speaker_0-1.wav) | [play](samples/s2pro/speaker_0-2.wav) | [play](samples/s2pro/speaker_0-3.wav) | [play](samples/s2pro/speaker_0-4.wav) |
 | speaker_1 | [play](samples/s2pro/speaker_1-1.wav) | [play](samples/s2pro/speaker_1-2.wav) | [play](samples/s2pro/speaker_1-3.wav) | [play](samples/s2pro/speaker_1-4.wav) |
+
+### Veena 3B
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| kavya | [play](samples/veena/kavya-1.wav) | [play](samples/veena/kavya-2.wav) | [play](samples/veena/kavya-3.wav) | [play](samples/veena/kavya-4.wav) |
+| agastya | [play](samples/veena/agastya-1.wav) | [play](samples/veena/agastya-2.wav) | [play](samples/veena/agastya-3.wav) | [play](samples/veena/agastya-4.wav) |
 
 ## Live page
 

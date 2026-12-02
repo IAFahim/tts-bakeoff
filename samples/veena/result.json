@@ -1,0 +1,76 @@
+{
+  "id": "veena",
+  "ci_job_running": false,
+  "weights_mb": 7673.9,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 8.2,
+      "first_s": 9.689,
+      "gen_s": 9.069,
+      "audio_s": 4.52,
+      "vram_mb": 7440,
+      "ram_mb": 5644
+    }
+  },
+  "clips": [
+    {
+      "file": "kavya-1.wav",
+      "voice": "kavya",
+      "sentence": 1,
+      "gen_s": 9.701,
+      "audio_s": 4.52
+    },
+    {
+      "file": "kavya-2.wav",
+      "voice": "kavya",
+      "sentence": 2,
+      "gen_s": 10.882,
+      "audio_s": 5.38
+    },
+    {
+      "file": "kavya-3.wav",
+      "voice": "kavya",
+      "sentence": 3,
+      "gen_s": 8.199,
+      "audio_s": 4.1
+    },
+    {
+      "file": "kavya-4.wav",
+      "voice": "kavya",
+      "sentence": 4,
+      "gen_s": 10.669,
+      "audio_s": 5.29
+    },
+    {
+      "file": "agastya-1.wav",
+      "voice": "agastya",
+      "sentence": 1,
+      "gen_s": 9.43,
+      "audio_s": 4.69
+    },
+    {
+      "file": "agastya-2.wav",
+      "voice": "agastya",
+      "sentence": 2,
+      "gen_s": 11.559,
+      "audio_s": 5.72
+    },
+    {
+      "file": "agastya-3.wav",
+      "voice": "agastya",
+      "sentence": 3,
+      "gen_s": 8.196,
+      "audio_s": 4.1
+    },
+    {
+      "file": "agastya-4.wav",
+      "voice": "agastya",
+      "sentence": 4,
+      "gen_s": 11.734,
+      "audio_s": 5.8
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}

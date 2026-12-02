@@ -1,0 +1,21 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 0.5,
+          "wait_median_s": 9.08,
+          "wait_worst_s": 9.082,
+          "audio_s": 4.52,
+          "vram_mb": 7440,
+          "vram_free_mb": 4471,
+          "ram_mb": 5635
+        }
+      ],
+      "stopped": "next step would not fit in VRAM beside audio8"
+    }
+  }
+}
