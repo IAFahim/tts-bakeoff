@@ -19,7 +19,30 @@ def send(message):
 
 
 def memory():
-    return {"ram_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)}
+    total = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    children, hwm = {}, {}
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
+            continue
+        try:
+            text = open(f"/proc/{entry}/status").read()
+        except OSError:
+            continue
+        ppid = kb = 0
+        for line in text.splitlines():
+            if line.startswith("PPid:"):
+                ppid = int(line.split()[1])
+            elif line.startswith("VmHWM:"):
+                kb = int(line.split()[1])
+        pid = int(entry)
+        children.setdefault(ppid, []).append(pid)
+        hwm[pid] = kb
+    stack = list(children.get(os.getpid(), ()))
+    while stack:
+        pid = stack.pop()
+        total += hwm.get(pid, 0)
+        stack.extend(children.get(pid, ()))
+    return {"ram_mb": round(total / 1024)}
 
 
 try:

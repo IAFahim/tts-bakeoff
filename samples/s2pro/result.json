@@ -1,0 +1,85 @@
+{
+  "id": "s2pro",
+  "ci_job_running": false,
+  "weights_mb": 6336.8,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 6.04,
+      "first_s": 5.113,
+      "gen_s": 4.863,
+      "audio_s": 5.29,
+      "vram_mb": 8078,
+      "ram_mb": 4440
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 2.03,
+      "first_s": 26.125,
+      "gen_s": 25.91,
+      "audio_s": 4.92,
+      "vram_mb": null,
+      "ram_mb": 7891
+    }
+  },
+  "clips": [
+    {
+      "file": "speaker_0-1.wav",
+      "voice": "speaker_0",
+      "sentence": 1,
+      "gen_s": 5.029,
+      "audio_s": 5.29
+    },
+    {
+      "file": "speaker_0-2.wav",
+      "voice": "speaker_0",
+      "sentence": 2,
+      "gen_s": 5.707,
+      "audio_s": 6.18
+    },
+    {
+      "file": "speaker_0-3.wav",
+      "voice": "speaker_0",
+      "sentence": 3,
+      "gen_s": 4.607,
+      "audio_s": 5.02
+    },
+    {
+      "file": "speaker_0-4.wav",
+      "voice": "speaker_0",
+      "sentence": 4,
+      "gen_s": 7.103,
+      "audio_s": 7.76
+    },
+    {
+      "file": "speaker_1-1.wav",
+      "voice": "speaker_1",
+      "sentence": 1,
+      "gen_s": 4.437,
+      "audio_s": 4.83
+    },
+    {
+      "file": "speaker_1-2.wav",
+      "voice": "speaker_1",
+      "sentence": 2,
+      "gen_s": 6.228,
+      "audio_s": 6.78
+    },
+    {
+      "file": "speaker_1-3.wav",
+      "voice": "speaker_1",
+      "sentence": 3,
+      "gen_s": 4.774,
+      "audio_s": 5.2
+    },
+    {
+      "file": "speaker_1-4.wav",
+      "voice": "speaker_1",
+      "sentence": 4,
+      "gen_s": 6.183,
+      "audio_s": 6.73
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}

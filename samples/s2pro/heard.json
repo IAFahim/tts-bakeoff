@@ -1,0 +1,42 @@
+{
+ "speaker_0-1.wav": {
+  "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+  "errors": 0,
+  "words": 17
+ },
+ "speaker_0-2.wav": {
+  "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+  "errors": 0,
+  "words": 17
+ },
+ "speaker_0-3.wav": {
+  "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+  "errors": 0,
+  "words": 12
+ },
+ "speaker_0-4.wav": {
+  "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+  "errors": 0,
+  "words": 21
+ },
+ "speaker_1-1.wav": {
+  "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+  "errors": 0,
+  "words": 17
+ },
+ "speaker_1-2.wav": {
+  "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+  "errors": 0,
+  "words": 17
+ },
+ "speaker_1-3.wav": {
+  "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+  "errors": 0,
+  "words": 12
+ },
+ "speaker_1-4.wav": {
+  "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+  "errors": 0,
+  "words": 21
+ }
+}

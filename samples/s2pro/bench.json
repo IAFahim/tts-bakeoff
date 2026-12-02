@@ -1,0 +1,36 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 1.09,
+          "wait_median_s": 4.863,
+          "wait_worst_s": 4.865,
+          "audio_s": 5.29,
+          "vram_mb": 8078,
+          "vram_free_mb": 3833,
+          "ram_mb": 4441
+        }
+      ],
+      "stopped": "next step would not fit in VRAM beside audio8"
+    },
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 0.2,
+          "wait_median_s": 24.414,
+          "wait_worst_s": 24.501,
+          "audio_s": 4.92,
+          "vram_mb": null,
+          "vram_free_mb": 11911,
+          "ram_mb": 7891
+        }
+      ],
+      "stopped": "next step would pass the lab's 12 GB RAM limit"
+    }
+  }
+}

@@ -4,6 +4,7 @@ The same four sentences spoken by each small text-to-speech model, on one Linux 
 Nobody has judged the sound yet: listen and decide.
 Phonon 40M and Reverb-TTS are for non-commercial use only (CC-BY-NC-4.0), including their samples.
 Pocket TTS may not be used to copy or fake a real person's voice without consent, or to deceive.
+Fish Audio S2 Pro is for research and non-commercial use only (Fish Audio Research License).
 Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service already running on the box.
 
 ## Sentences
@@ -33,6 +34,7 @@ The first request after a model loads is slower than these warm times. Each run 
 | [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | works | CPU | not tried | 0.268 s | 5.04 s | 405 MB RAM, loads in 0.12 s | 65.9 MB | Apache-2.0 | 134 of 134 |
 | [Inflect Mini v3](https://huggingface.co/owensong/Inflect-Mini-v3) | works | GPU | 0.073 s | 1.146 s | 5.58 s | 516 MB VRAM, loads in 9.18 s | 258.7 MB | Apache-2.0 | 134 of 134 |
 | [Reverb-TTS 297M](https://huggingface.co/software-mansion/Reverb-TTS) | works | GPU | 0.17 s | 5.141 s | 5.1 s | 1740 MB VRAM, loads in 7.57 s | 1996.9 MB | CC-BY-NC-4.0, no commercial use (code Apache-2.0) | 134 of 134 |
+| [Fish Audio S2 Pro 5B (Q8_0 GGUF)](https://huggingface.co/fishaudio/s2-pro) | works | GPU | 4.863 s | 25.91 s | 5.29 s | 8078 MB VRAM, loads in 6.04 s | 6336.8 MB | Fish Audio Research License, non-commercial | 134 of 134 |
 
 ## Many requests at once
 
@@ -64,6 +66,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Inflect Mini v3 | CPU | 1 | 7.37x | 0.746 s / 0.783 s | 1215 MB RAM | 1: 7.37x, 2: 6.77x, 4: 6.33x, 8: 6.89x | more at once stopped adding speed |
 | Reverb-TTS 297M | GPU | 1 | 30.19x | 0.171 s / 0.171 s | 1740 MB VRAM | 1: 30.19x, 2: 28.52x | next step would pass the lab's 12 GB RAM limit |
 | Reverb-TTS 297M | CPU | 1 | 1.72x | 2.987 s / 2.996 s | 2969 MB RAM | 1: 1.72x, 2: 1.46x | next step would pass the lab's 12 GB RAM limit |
+| Fish Audio S2 Pro 5B (Q8_0 GGUF) | GPU | 1 | 1.09x | 4.863 s / 4.865 s | 8078 MB VRAM | 1: 1.09x | next step would not fit in VRAM beside audio8 |
+| Fish Audio S2 Pro 5B (Q8_0 GGUF) | CPU | 1 | 0.2x | 24.414 s / 24.501 s | 7891 MB RAM | 1: 0.2x | next step would pass the lab's 12 GB RAM limit |
 
 
 ## Emotion listener
@@ -193,6 +197,13 @@ None.
 |---|---|---|---|---|
 | en_female_narrator | [play](samples/reverb/en_female_narrator-1.wav) | [play](samples/reverb/en_female_narrator-2.wav) | [play](samples/reverb/en_female_narrator-3.wav) | [play](samples/reverb/en_female_narrator-4.wav) |
 | en_male_narrator_1 | [play](samples/reverb/en_male_narrator_1-1.wav) | [play](samples/reverb/en_male_narrator_1-2.wav) | [play](samples/reverb/en_male_narrator_1-3.wav) | [play](samples/reverb/en_male_narrator_1-4.wav) |
+
+### Fish Audio S2 Pro 5B (Q8_0 GGUF)
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| speaker_0 | [play](samples/s2pro/speaker_0-1.wav) | [play](samples/s2pro/speaker_0-2.wav) | [play](samples/s2pro/speaker_0-3.wav) | [play](samples/s2pro/speaker_0-4.wav) |
+| speaker_1 | [play](samples/s2pro/speaker_1-1.wav) | [play](samples/s2pro/speaker_1-2.wav) | [play](samples/s2pro/speaker_1-3.wav) | [play](samples/s2pro/speaker_1-4.wav) |
 
 ## Live page
 

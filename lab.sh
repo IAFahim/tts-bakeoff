@@ -46,6 +46,15 @@ case "${1:-}" in
       -v "$LAB/app:/lab/app:ro" -v "$LAB/venvs:/lab/venvs:ro" -v "$LAB/python:/lab/python:ro" -v "$TOKEN_DIR:/hf" -e HF_HOME=/hf \
       "$IMAGE" /lab/venvs/tools/bin/python /lab/app/login.py ;;
   logout) rm -f "$TOKEN_DIR/token" "$TOKEN_DIR/stored_tokens"; echo "token removed from the box" ;;
+  llama)
+    docker pull ghcr.io/ggml-org/llama.cpp:server-cuda
+    rm -rf "$LAB/src/llamacpp"; mkdir -p "$LAB/src/llamacpp"
+    id=$(docker create ghcr.io/ggml-org/llama.cpp:server-cuda)
+    docker cp "$id:/app/." "$LAB/src/llamacpp/"
+    for lib in $(docker run --rm --entrypoint sh ghcr.io/ggml-org/llama.cpp:server-cuda -c 'for f in $(ldd /app/libggml-cuda.so | grep -E "cudart|cublas|nccl" | cut -d" " -f3); do readlink -f "$f"; done'); do
+      docker cp "$id:$lib" "$LAB/src/llamacpp/$(basename "$lib" | sed -E 's/(\.so\.[0-9]+)\..*/\1/')"
+    done
+    docker rm "$id" >/dev/null ;;
   env) online sh "/lab/app/setup/$2.sh" ;;
   sample|bench|listen)
     relay_up
@@ -64,5 +73,5 @@ case "${1:-}" in
     fi
     echo up ;;
   down) docker rm -f tts-web tts-relay >/dev/null 2>&1 || true; echo down ;;
-  *) echo "lab.sh build | login | logout | fetch ID | env ID | sample ID | bench ID | listen ID | heard | up | down"; exit 2 ;;
+  *) echo "lab.sh build | llama | login | logout | fetch ID | env ID | sample ID | bench ID | listen ID | heard | up | down"; exit 2 ;;
 esac
