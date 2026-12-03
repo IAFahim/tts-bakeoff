@@ -1,0 +1,85 @@
+{
+  "id": "libra",
+  "ci_job_running": false,
+  "weights_mb": 2741.4,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 3.69,
+      "first_s": 1.711,
+      "gen_s": 0.909,
+      "audio_s": 5.52,
+      "vram_mb": 1834,
+      "ram_mb": 2128
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 2.2,
+      "first_s": 5.657,
+      "gen_s": 5.59,
+      "audio_s": 5.52,
+      "vram_mb": null,
+      "ram_mb": 2214
+    }
+  },
+  "clips": [
+    {
+      "file": "nina-1.wav",
+      "voice": "nina",
+      "sentence": 1,
+      "gen_s": 1.323,
+      "audio_s": 5.52
+    },
+    {
+      "file": "nina-2.wav",
+      "voice": "nina",
+      "sentence": 2,
+      "gen_s": 1.09,
+      "audio_s": 6.64
+    },
+    {
+      "file": "nina-3.wav",
+      "voice": "nina",
+      "sentence": 3,
+      "gen_s": 0.847,
+      "audio_s": 5.04
+    },
+    {
+      "file": "nina-4.wav",
+      "voice": "nina",
+      "sentence": 4,
+      "gen_s": 1.183,
+      "audio_s": 7.2
+    },
+    {
+      "file": "bob-1.wav",
+      "voice": "bob",
+      "sentence": 1,
+      "gen_s": 0.938,
+      "audio_s": 5.68
+    },
+    {
+      "file": "bob-2.wav",
+      "voice": "bob",
+      "sentence": 2,
+      "gen_s": 1.196,
+      "audio_s": 7.28
+    },
+    {
+      "file": "bob-3.wav",
+      "voice": "bob",
+      "sentence": 3,
+      "gen_s": 0.862,
+      "audio_s": 5.2
+    },
+    {
+      "file": "bob-4.wav",
+      "voice": "bob",
+      "sentence": 4,
+      "gen_s": 1.361,
+      "audio_s": 8.24
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}

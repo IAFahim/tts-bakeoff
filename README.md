@@ -36,6 +36,7 @@ The first request after a model loads is slower than these warm times. Each run 
 | [Reverb-TTS 297M](https://huggingface.co/software-mansion/Reverb-TTS) | works | GPU | 0.17 s | 5.141 s | 5.1 s | 1740 MB VRAM, loads in 7.57 s | 1996.9 MB | CC-BY-NC-4.0, no commercial use (code Apache-2.0) | 134 of 134 |
 | [Fish Audio S2 Pro 5B (Q8_0 GGUF)](https://huggingface.co/fishaudio/s2-pro) | works | GPU | 4.863 s | 25.91 s | 5.29 s | 8078 MB VRAM, loads in 6.04 s | 6336.8 MB | Fish Audio Research License, non-commercial | 134 of 134 |
 | [Veena 3B](https://huggingface.co/maya-research/Veena) | works | GPU | 9.069 s | not tried | 4.52 s | 7440 MB VRAM, loads in 8.2 s | 7673.9 MB | Apache-2.0 | 134 of 134 |
+| [Libra TTS 0.3B](https://huggingface.co/Ekam/Libra-TTS) | works | GPU | 0.909 s | 5.59 s | 5.52 s | 1834 MB VRAM, loads in 3.69 s | 2741.4 MB | Apache-2.0 | 134 of 134 |
 
 ## Many requests at once
 
@@ -70,6 +71,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Fish Audio S2 Pro 5B (Q8_0 GGUF) | GPU | 1 | 1.09x | 4.863 s / 4.865 s | 8078 MB VRAM | 1: 1.09x | next step would not fit in VRAM beside audio8 |
 | Fish Audio S2 Pro 5B (Q8_0 GGUF) | CPU | 1 | 0.2x | 24.414 s / 24.501 s | 7891 MB RAM | 1: 0.2x | next step would pass the lab's 12 GB RAM limit |
 | Veena 3B | GPU | 1 | 0.5x | 9.08 s / 9.082 s | 7440 MB VRAM | 1: 0.5x | next step would not fit in VRAM beside audio8 |
+| Libra TTS 0.3B | GPU | 1 | 6.05x | 0.913 s / 0.915 s | 1834 MB VRAM | 1: 6.05x, 2: 5.72x, 4: 5.72x | next step would not fit in VRAM beside audio8 |
+| Libra TTS 0.3B | CPU | 2 | 1.31x | 8.332 s / 8.531 s | 4414 MB RAM | 1: 1.01x, 2: 1.31x, 4: 1.39x | next step would pass the lab's 12 GB RAM limit |
 
 
 ## Emotion listener
@@ -213,6 +216,13 @@ None.
 |---|---|---|---|---|
 | kavya | [play](samples/veena/kavya-1.wav) | [play](samples/veena/kavya-2.wav) | [play](samples/veena/kavya-3.wav) | [play](samples/veena/kavya-4.wav) |
 | agastya | [play](samples/veena/agastya-1.wav) | [play](samples/veena/agastya-2.wav) | [play](samples/veena/agastya-3.wav) | [play](samples/veena/agastya-4.wav) |
+
+### Libra TTS 0.3B
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| nina | [play](samples/libra/nina-1.wav) | [play](samples/libra/nina-2.wav) | [play](samples/libra/nina-3.wav) | [play](samples/libra/nina-4.wav) |
+| bob | [play](samples/libra/bob-1.wav) | [play](samples/libra/bob-2.wav) | [play](samples/libra/bob-3.wav) | [play](samples/libra/bob-4.wav) |
 
 ## Live page
 

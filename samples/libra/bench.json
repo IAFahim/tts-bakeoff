@@ -1,0 +1,76 @@
+{
+  "ci_job_running": false,
+  "cores": 6,
+  "devices": {
+    "cuda": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 6.05,
+          "wait_median_s": 0.913,
+          "wait_worst_s": 0.915,
+          "audio_s": 5.52,
+          "vram_mb": 1834,
+          "vram_free_mb": 10077,
+          "ram_mb": 2134
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 5.72,
+          "wait_median_s": 1.928,
+          "wait_worst_s": 1.938,
+          "audio_s": 5.52,
+          "vram_mb": 3666,
+          "vram_free_mb": 8246,
+          "ram_mb": 4267
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 5.72,
+          "wait_median_s": 3.861,
+          "wait_worst_s": 3.865,
+          "audio_s": 5.52,
+          "vram_mb": 7330,
+          "vram_free_mb": 4582,
+          "ram_mb": 8534
+        }
+      ],
+      "stopped": "next step would not fit in VRAM beside audio8"
+    },
+    "cpu": {
+      "rows": [
+        {
+          "at_once": 1,
+          "speech_s_per_s": 1.01,
+          "wait_median_s": 5.467,
+          "wait_worst_s": 5.512,
+          "audio_s": 5.52,
+          "vram_mb": null,
+          "vram_free_mb": 11911,
+          "ram_mb": 2209
+        },
+        {
+          "at_once": 2,
+          "speech_s_per_s": 1.31,
+          "wait_median_s": 8.332,
+          "wait_worst_s": 8.531,
+          "audio_s": 5.52,
+          "vram_mb": null,
+          "vram_free_mb": 11911,
+          "ram_mb": 4414
+        },
+        {
+          "at_once": 4,
+          "speech_s_per_s": 1.39,
+          "wait_median_s": 15.079,
+          "wait_worst_s": 17.277,
+          "audio_s": 5.52,
+          "vram_mb": null,
+          "vram_free_mb": 11911,
+          "ram_mb": 8778
+        }
+      ],
+      "stopped": "next step would pass the lab's 12 GB RAM limit"
+    }
+  }
+}

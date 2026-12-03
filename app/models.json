@@ -40,7 +40,9 @@
      "fetch": [
        {"repo": "maya-research/Veena", "revision": "8b770f9e69e6b35ef320d4cd70a99a4ab6dd022f", "dir": "veena/model", "allow": ["config.json", "generation_config.json", "model.safetensors.index.json", "model-*-of-*.safetensors", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "chat_template.jinja"]},
        {"repo": "hubertsiuzdak/snac_24khz", "revision": "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec", "dir": "veena/snac", "allow": ["config.json", "pytorch_model.bin"]}
-     ]}
+     ]},
+    {"id": "libra", "title": "Libra TTS 0.3B", "repo": "Ekam/Libra-TTS", "license": "Apache-2.0", "devices": ["cuda", "cpu"], "python": "/lab/venvs/libra/bin/python", "voices": ["nina", "bob"],
+     "fetch": [{"repo": "Ekam/Libra-TTS", "revision": "a29b9e64155bffd08966f180502ca412cb358c92", "dir": "libra", "allow": ["config.json", "tokenizer.json", "model.safetensors", "codec.safetensors", "frontend/*", "onnx/*"]}]}
   ],
   "listeners": [
     {"id": "emotion2vec", "title": "emotion2vec+ large", "repo": "emotion2vec/emotion2vec_plus_large", "also": "iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256", "license": "FunASR Model License 1.1 (ModelScope page says Apache-2.0)", "devices": ["cuda", "cpu"], "python": "/lab/venvs/emotion2vec/bin/python", "bench_input": "/lab/out/samples/kokoro/af_heart-1.wav",
