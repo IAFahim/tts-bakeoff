@@ -1,0 +1,114 @@
+{
+  "model": "RightNowAI/duplex-v0",
+  "tests": {
+    "test_streaming": {
+      "returncode": 0,
+      "stdout": "ok  transformer: max difference 7.15e-07\nok  student encoder: max difference 7.15e-07\nok  controller: max difference 4.77e-07\nok  labels: 200 synthetic dialogues obey the label definitions",
+      "stderr": ""
+    },
+    "test_listen_think": {
+      "returncode": 0,
+      "stdout": "ok  Thought: carry, cut back to finished sentences, ready only when closed and nothing new, short additions dropped\nok  listen and carry: 2 requests while listening, 4 reasoning requests, 20 sentences once each in the spoken reply's reasoning\nok  ready: reasoning closed while listening, the reply spoke without a reasoning request\nok  flags off is the old path; interrupted reply kept: 22 of 30 words\nok  lead-in: first audio after 76 ms, the answer after 517 ms, 120 frames played\nok  lead-in gate: nothing played in a 1.1 s pause, the reply was withdrawn unheard, then played after 1.2 s of quiet",
+      "stderr": ""
+    }
+  },
+  "bench_controller": {
+    "cuda": {
+      "returncode": 0,
+      "stdout": "controller step over 550 frames: mean 9.14 ms, p50 9.13 ms, p99 9.28 ms; first 400 frames mean 9.14 ms, last 100 mean 9.13 ms\none thread could carry about 8.8 sessions",
+      "stderr": ""
+    },
+    "cpu": {
+      "returncode": 0,
+      "stdout": "controller step over 150 frames: mean 26.54 ms, p50 26.44 ms, p99 27.80 ms; first 400 frames mean 26.54 ms, last 100 mean 26.52 ms\none thread could carry about 3.0 sessions",
+      "stderr": ""
+    }
+  },
+  "controller_runtime": {
+    "load_s": 1.32,
+    "vram_mb": 970,
+    "ram_mb": 1305,
+    "labels": [
+      "WAIT",
+      "START",
+      "STOP",
+      "BACKCHANNEL"
+    ],
+    "scenario_end_of_turn": {
+      "during_speech_mid": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      },
+      "at_speech_end": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      },
+      "after_400ms_silence": {
+        "WAIT": 0.999,
+        "START": 0.001,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      },
+      "after_800ms_silence": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      },
+      "after_1200ms_silence": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      },
+      "after_1600ms_silence": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      },
+      "after_2000ms_silence": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      }
+    },
+    "scenario_barge_in": {
+      "agent_alone_2.0s": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      },
+      "overlap_400ms": {
+        "WAIT": 0.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 1.0
+      },
+      "overlap_800ms": {
+        "WAIT": 0.0,
+        "START": 0.0,
+        "STOP": 1.0,
+        "BACKCHANNEL": 0.0
+      },
+      "overlap_1600ms": {
+        "WAIT": 0.953,
+        "START": 0.0,
+        "STOP": 0.035,
+        "BACKCHANNEL": 0.011
+      },
+      "overlap_2400ms": {
+        "WAIT": 1.0,
+        "START": 0.0,
+        "STOP": 0.0,
+        "BACKCHANNEL": 0.0
+      }
+    }
+  }
+}

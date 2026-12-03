@@ -1,0 +1,175 @@
+{
+  "host": "llm (192.168.68.104)",
+  "gpu": "NVIDIA GeForce RTX 3060 12 GB (11911 MiB usable, driver 595.71.05)",
+  "runtime": {
+    "repo": "PrismML-Eng/llama.cpp",
+    "release": "prism-b12232-f702476",
+    "version": "0.7.0-dev (build 12232, commit f70247610)",
+    "cuda_toolkit": "12.8"
+  },
+  "model": {
+    "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "file": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "size_bytes": 6232818944,
+    "sha256": "e0fc5f3d47b9c926d52677d303b19df356a2376614b3e1cb9973865fc04ca431"
+  },
+  "server_config": {
+    "ctx": 65536,
+    "kv_cache": "q8_0",
+    "flash_attn": "on",
+    "np": 1,
+    "ngl": 99,
+    "sampling": {
+      "temp": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0
+    },
+    "mtp_args": [
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-min",
+      0,
+      "--spec-draft-n-max",
+      3,
+      "--spec-draft-p-min",
+      0
+    ]
+  },
+  "mtp_on": {
+    "startup_s": 3.49,
+    "vram_idle_mib": 9187,
+    "vram_free_idle_mib": 2725,
+    "ram_idle_mib": 682.5,
+    "cuda0_breakdown_mib": {
+      "model": 5668,
+      "context": 2774,
+      "compute": 216,
+      "predicted_self": 8659
+    },
+    "tests": {
+      "test_a_coding_lru_warmup": {
+        "prompt_n": 108,
+        "prompt_per_second": 115.56,
+        "predicted_n": 1408,
+        "predicted_per_second": 77.27,
+        "draft_n": 1425,
+        "draft_n_accepted": 932,
+        "draft_accept_pct": 65.4,
+        "vram_used_mib": 9221,
+        "vram_free_mib": 2691,
+        "pass": true
+      },
+      "test_a_coding_lru_warm": {
+        "prompt_n": 4,
+        "cache_n": 104,
+        "prompt_per_second": 24.01,
+        "predicted_n": 1408,
+        "predicted_per_second": 75.72,
+        "draft_n": 1422,
+        "draft_n_accepted": 933,
+        "draft_accept_pct": 65.6,
+        "vram_used_mib": 9221,
+        "vram_free_mib": 2691,
+        "unit_tests": "PASS"
+      },
+      "test_b_snail_math": {
+        "prompt_n": 62,
+        "cache_n": 42,
+        "prompt_per_second": 141.58,
+        "predicted_n": 309,
+        "predicted_per_second": 63.1,
+        "draft_n": 381,
+        "draft_n_accepted": 181,
+        "draft_accept_pct": 47.5,
+        "vram_used_mib": 9221,
+        "vram_free_mib": 2691,
+        "answer": "28",
+        "pass": true
+      },
+      "test_c_tool_call": {
+        "prompt_n": 418,
+        "prompt_per_second": 387.45,
+        "predicted_n": 80,
+        "predicted_per_second": 100.14,
+        "draft_n": 63,
+        "draft_n_accepted": 58,
+        "draft_accept_pct": 92.1,
+        "vram_used_mib": 9227,
+        "vram_free_mib": 2685,
+        "tool_call": "get_server_metrics(host='llm-box', metric='gpu_temp')",
+        "pass": true
+      },
+      "test_d_23k_needle": {
+        "prompt_n": 23212,
+        "prompt_per_second": 540.29,
+        "predicted_n": 124,
+        "predicted_per_second": 78.75,
+        "draft_n": 111,
+        "draft_n_accepted": 87,
+        "draft_accept_pct": 78.4,
+        "vram_used_mib": 9231,
+        "vram_free_mib": 2681,
+        "answer": "Cobalt-Falcon-492",
+        "pass": true
+      },
+      "test_d_8k_needle": {
+        "prompt_n": 8045,
+        "cache_n": 42,
+        "prompt_per_second": 577.28,
+        "predicted_n": 188,
+        "predicted_per_second": 77.83,
+        "draft_n": 186,
+        "draft_n_accepted": 126,
+        "draft_accept_pct": 67.7,
+        "vram_used_mib": 9231,
+        "vram_free_mib": 2681,
+        "answer": "Cobalt-Falcon-492",
+        "pass": true
+      }
+    }
+  },
+  "mtp_off": {
+    "startup_s": 4.0,
+    "vram_idle_mib": 8133,
+    "vram_free_idle_mib": 3779,
+    "ram_idle_mib": 457.8,
+    "tests": {
+      "test_a_coding_lru_warmup": {
+        "prompt_n": 108,
+        "prompt_per_second": 271.41,
+        "predicted_n": 1357,
+        "predicted_per_second": 46.88,
+        "vram_used_mib": 8147,
+        "vram_free_mib": 3765
+      },
+      "test_a_coding_lru_warm": {
+        "prompt_n": 4,
+        "cache_n": 104,
+        "prompt_per_second": 27.69,
+        "predicted_n": 1357,
+        "predicted_per_second": 46.87,
+        "vram_used_mib": 8147,
+        "vram_free_mib": 3765
+      },
+      "test_d_8k_needle": {
+        "prompt_n": 8045,
+        "cache_n": 42,
+        "prompt_per_second": 595.74,
+        "predicted_n": 258,
+        "predicted_per_second": 41.66,
+        "vram_used_mib": 8153,
+        "vram_free_mib": 3759,
+        "answer": "Cobalt-Falcon-492",
+        "pass": true
+      }
+    }
+  },
+  "speedup_summary": {
+    "coding_lru_warm_ratio": 1.62,
+    "coding_lru_warmup_ratio": 1.65,
+    "8k_decode_ratio": 1.87,
+    "8k_prefill_ratio": 0.97
+  }
+}

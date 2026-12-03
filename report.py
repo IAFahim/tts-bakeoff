@@ -37,6 +37,36 @@ def error_line(text):
     return text.strip().splitlines()[-1][:140].replace("|", "/")
 
 
+def other_models_section():
+    summary_path = ROOT / "other-models" / "summary.json"
+    if not summary_path.exists():
+        return ""
+    summary = json.loads(summary_path.read_text())
+    groups = [
+        ("llms", "LLMs"),
+        ("stt", "Speech-to-Text (STT / ASR)"),
+        ("embeddings", "Embeddings"),
+        ("duplex", "Full-Duplex Audio Control"),
+    ]
+    out = ["\n## Other models on the same box\n\nBenchmarked standalone on the same RTX 3060 12 GB + Ryzen 5 8500G machine (no servers left running).\n"]
+    for key, heading in groups:
+        entries = summary.get(key) or []
+        if not entries:
+            continue
+        out.append(f"### {heading}\n")
+        out.append("| Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |")
+        out.append("|---|---|---|---|---|---|---|")
+        for item in entries:
+            link = f"[{item['name']}](https://huggingface.co/{item['repo']})"
+            data_link = f"[json]({item['file']})"
+            out.append(
+                f"| {link} | {item['quant_or_scope']} | {item['speed']} | {item['memory']} "
+                f"| {item['quality']} | {item['license']} | {data_link} |"
+            )
+        out.append("")
+    return "\n".join(out)
+
+
 rows, load_rows, listen, failures = [], [], [], []
 for model in CONFIG["models"]:
     name = f"[{model['title']}](https://huggingface.co/{model['repo']})"
@@ -142,7 +172,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 
 ## Listen
 {newline.join(listen)}
-
+{other_models_section()}
 ## Live page
 
 Put `TTS_BOX=user@host` in `.env`, then run `./tts`. It opens http://localhost:8997 through an SSH tunnel. `./tts off` stops it.

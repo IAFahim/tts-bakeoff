@@ -1,0 +1,85 @@
+{
+  "id": "omnivoice",
+  "ci_job_running": false,
+  "weights_mb": 3267.5,
+  "timings": {
+    "cuda": {
+      "works": true,
+      "load_s": 7.85,
+      "first_s": 1.117,
+      "gen_s": 0.711,
+      "audio_s": 4.96,
+      "vram_mb": 2242,
+      "ram_mb": 3547
+    },
+    "cpu": {
+      "works": true,
+      "load_s": 8.32,
+      "first_s": 37.268,
+      "gen_s": 36.293,
+      "audio_s": 4.96,
+      "vram_mb": null,
+      "ram_mb": 2964
+    }
+  },
+  "clips": [
+    {
+      "file": "american_female-1.wav",
+      "voice": "american_female",
+      "sentence": 1,
+      "gen_s": 1.342,
+      "audio_s": 4.96
+    },
+    {
+      "file": "american_female-2.wav",
+      "voice": "american_female",
+      "sentence": 2,
+      "gen_s": 0.836,
+      "audio_s": 4.9
+    },
+    {
+      "file": "american_female-3.wav",
+      "voice": "american_female",
+      "sentence": 3,
+      "gen_s": 0.667,
+      "audio_s": 4.04
+    },
+    {
+      "file": "american_female-4.wav",
+      "voice": "american_female",
+      "sentence": 4,
+      "gen_s": 0.957,
+      "audio_s": 5.78
+    },
+    {
+      "file": "american_male-1.wav",
+      "voice": "american_male",
+      "sentence": 1,
+      "gen_s": 0.712,
+      "audio_s": 4.53
+    },
+    {
+      "file": "american_male-2.wav",
+      "voice": "american_male",
+      "sentence": 2,
+      "gen_s": 0.834,
+      "audio_s": 5.22
+    },
+    {
+      "file": "american_male-3.wav",
+      "voice": "american_male",
+      "sentence": 3,
+      "gen_s": 0.666,
+      "audio_s": 3.73
+    },
+    {
+      "file": "american_male-4.wav",
+      "voice": "american_male",
+      "sentence": 4,
+      "gen_s": 0.944,
+      "audio_s": 5.06
+    }
+  ],
+  "runs_on": "cuda",
+  "works": true
+}

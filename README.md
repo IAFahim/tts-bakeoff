@@ -37,6 +37,7 @@ The first request after a model loads is slower than these warm times. Each run 
 | [Fish Audio S2 Pro 5B (Q8_0 GGUF)](https://huggingface.co/fishaudio/s2-pro) | works | GPU | 4.863 s | 25.91 s | 5.29 s | 8078 MB VRAM, loads in 6.04 s | 6336.8 MB | Fish Audio Research License, non-commercial | 134 of 134 |
 | [Veena 3B](https://huggingface.co/maya-research/Veena) | works | GPU | 9.069 s | not tried | 4.52 s | 7440 MB VRAM, loads in 8.2 s | 7673.9 MB | Apache-2.0 | 134 of 134 |
 | [Libra TTS 0.3B](https://huggingface.co/Ekam/Libra-TTS) | works | GPU | 0.909 s | 5.59 s | 5.52 s | 1834 MB VRAM, loads in 3.69 s | 2741.4 MB | Apache-2.0 | 134 of 134 |
+| [OmniVoice 0.6B](https://huggingface.co/k2-fsa/OmniVoice) | works | GPU | 0.711 s | 36.293 s | 4.96 s | 2242 MB VRAM, loads in 7.85 s | 3267.5 MB | Apache-2.0 | 134 of 134 |
 
 ## Many requests at once
 
@@ -73,6 +74,8 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Veena 3B | GPU | 1 | 0.5x | 9.08 s / 9.082 s | 7440 MB VRAM | 1: 0.5x | next step would not fit in VRAM beside audio8 |
 | Libra TTS 0.3B | GPU | 1 | 6.05x | 0.913 s / 0.915 s | 1834 MB VRAM | 1: 6.05x, 2: 5.72x, 4: 5.72x | next step would not fit in VRAM beside audio8 |
 | Libra TTS 0.3B | CPU | 2 | 1.31x | 8.332 s / 8.531 s | 4414 MB RAM | 1: 1.01x, 2: 1.31x, 4: 1.39x | next step would pass the lab's 12 GB RAM limit |
+| OmniVoice 0.6B | GPU | 1 | 6.93x | 0.716 s / 0.717 s | 2242 MB VRAM | 1: 6.93x, 2: 6.62x | next step would pass the lab's 12 GB RAM limit |
+| OmniVoice 0.6B | CPU | 1 | 0.25x | 20.167 s / 20.294 s | 2949 MB RAM | 1: 0.25x, 2: 0.2x | next step would pass the lab's 12 GB RAM limit |
 
 
 ## Emotion listener
@@ -223,6 +226,43 @@ None.
 |---|---|---|---|---|
 | nina | [play](samples/libra/nina-1.wav) | [play](samples/libra/nina-2.wav) | [play](samples/libra/nina-3.wav) | [play](samples/libra/nina-4.wav) |
 | bob | [play](samples/libra/bob-1.wav) | [play](samples/libra/bob-2.wav) | [play](samples/libra/bob-3.wav) | [play](samples/libra/bob-4.wav) |
+
+### OmniVoice 0.6B
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| american_female | [play](samples/omnivoice/american_female-1.wav) | [play](samples/omnivoice/american_female-2.wav) | [play](samples/omnivoice/american_female-3.wav) | [play](samples/omnivoice/american_female-4.wav) |
+| american_male | [play](samples/omnivoice/american_male-1.wav) | [play](samples/omnivoice/american_male-2.wav) | [play](samples/omnivoice/american_male-3.wav) | [play](samples/omnivoice/american_male-4.wav) |
+
+## Other models on the same box
+
+Benchmarked standalone on the same RTX 3060 12 GB + Ryzen 5 8500G machine (no servers left running).
+
+### LLMs
+
+| Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |
+|---|---|---|---|---|---|---|
+| [Ternary-Bonsai-2.5-27B (PTQ1_0 + MTP)](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) | PTQ1_0 5.8 GB + MTP, 64K ctx (q8_0 KV) | MTP OFF 41.7-46.9 tok/s; MTP ON 75.7-77.8 tok/s (1.62-1.87x; 100.1 tok/s tool call) | 9,231 MiB peak VRAM; 683 MiB RAM | Passes LRU coding test, math (28), tool call, 8K & 23K needle (Cobalt-Falcon-492) | Apache-2.0 | [json](other-models/bonsai.json) |
+| [LFM3-1.7B-Looped (Q8_0 + DSpark)](https://huggingface.co/vaultpls/LFM3-1.7B-Looped) | Q8_0 (2.11 GB) + DSpark Q8_0 (0.35 GB), 128K ctx | DSpark OFF 125.0-134.7 tok/s; n-max 4: 186.7 prose (+38.6%), 379.0 JSON (+182.0%), 361.6 arith (+168.6%); n-max 6: 400.1 JSON (+197.7%) | 5,313 MiB peak VRAM (4,133 MiB OFF); 622 MiB RAM | Base checkpoint; passes 8K needle (Cobalt-Falcon-492) & arithmetic (41+37=78); missed 5-shot ARC gravity | LFM 1.0 (other) | [json](other-models/lfm3-loop.json) |
+| [KLM-1.6-Chat (99M)](https://huggingface.co/MinimaLabs/KLM-1.6-Chat) | 99M PyTorch GPU & CPU (4t) | GPU 32.0-47.0 tok/s (no-think 26.1-37.6); CPU 23.2 tok/s | 2,616 MiB peak VRAM (500 MiB loaded); 1,447 MiB RAM | Failed 7-turn tele-sales roleplay (repeats Turn-1 intro, hallucinates $20-$50 battery); valid tool JSON | Apache-2.0 | [json](other-models/klm.json) |
+
+### Speech-to-Text (STT / ASR)
+
+| Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |
+|---|---|---|---|---|---|---|
+| [GigaAM-v4 (238M RNN-T)](https://huggingface.co/ai-sage/GigaAM-v4) | 238M RNN-T, GPU & CPU (4t), EN ASR + punctuation | GPU 69.6x RTFx single (42.9x across 112 clips; 185-233x longform); CPU 18.8x RTFx | 1,114 MiB VRAM single (2,026 MiB peak longform); 2,142 MiB GPU RAM / 2,594 MiB CPU RAM | 0.21% e2e WER (4/1,876 errors across 112 TTS clips); accurate tele-sales transcripts | MIT | [json](other-models/gigaam.json) |
+
+### Embeddings
+
+| Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |
+|---|---|---|---|---|---|---|
+| [all-MiniLM-L6-v2 (22.7M)](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | 384-dim, GPU fp32/fp16 + CPU PyTorch & ONNX fp32/int8 (AVX512-VNNI) | CPU ONNX int8 0.98 ms b1 (1,022/s) / 1,195/s b32; GPU fp16 1.47 ms med b1 / 11,263/s b128 | 249 MiB VRAM (GPU fp16); 884 MiB RAM (ONNX int8) | 9/10 Top-1 retrieval (0.9333 MRR fp32, 0.9200 int8); 0.9928 mean cos vs fp32 (10/10 agreement) | Apache-2.0 | [json](other-models/minilm.json) |
+
+### Full-Duplex Audio Control
+
+| Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |
+|---|---|---|---|---|---|---|
+| [duplex-v0 (38.7M enc + 89M ctrl)](https://huggingface.co/RightNowAI/duplex-v0) | Controller + student encoder only (full agent needs external 67 GB Step-Audio-R1.1) | GPU 9.14 ms/frame (8.8 sessions); CPU 26.54 ms/frame (3.0 sessions) | 970 MiB VRAM; 1,305 MiB RAM | Passed test_streaming & test_listen_think; caught barge-in STOP=1.0 at 800 ms; silent WAIT=1.0 | Apache-2.0 | [json](other-models/duplex-v0.json) |
 
 ## Live page
 

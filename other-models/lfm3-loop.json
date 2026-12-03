@@ -1,0 +1,237 @@
+{
+  "model": "vaultpls/LFM3-1.7B-Looped",
+  "revision": "898081572c621e7490f9bbc215bad16113a59fe0",
+  "runtime": "llama.cpp build 12921 (commit 08dc1cea9), CUDA 12.8",
+  "files": {
+    "target": {
+      "name": "LFM3-1.7B-loop-8-11-Q8_0.gguf",
+      "size_gb": 2.105,
+      "sha256": "b5b7783b12548603f914ffca98573937f71eae58da4f44150cc2a050fcab1953"
+    },
+    "drafter": {
+      "name": "LFM3-1.7B-DSpark-loop-taps-Q8_0.gguf",
+      "size_gb": 0.345,
+      "sha256": "f43cde9486fdb842ae1c47bfe1a53c00c6b51ae17b885ec4deefbe483c66517a"
+    }
+  },
+  "ctx": 131072,
+  "baseline_dspark_off": {
+    "load_ms": 2326,
+    "vram_idle_mib": 4129,
+    "vram_peak_mib": 4133,
+    "ram_idle_mib": 588.9,
+    "results": {
+      "warmup": {
+        "prompt_n": 5,
+        "prompt_per_second": 145.11,
+        "predicted_n": 24,
+        "predicted_per_second": 131.81,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "draft_accept_pct": null,
+        "cache_n": 0,
+        "vram": "4129 MiB, 7783 MiB",
+        "finish_reason": "length",
+        "text_preview": " Paris, and the capital of the United States is Washington, D.C. The capital of Canada is Ottawa, and the",
+        "reasoning_preview": ""
+      },
+      "prose": {
+        "prompt_n": 24,
+        "prompt_per_second": 681.2,
+        "predicted_n": 160,
+        "predicted_per_second": 134.67,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "draft_accept_pct": null,
+        "cache_n": 0,
+        "vram": "4129 MiB, 7783 MiB",
+        "finish_reason": "length",
+        "text_preview": " people traveled and connected distant communities. This period saw the rise of new cities, the growth of industries, and the establishment of national identities tied to railway networks. However, the expansion also led to significant challenges, including environmental degradation, displacement of",
+        "reasoning_preview": ""
+      },
+      "json": {
+        "prompt_n": 138,
+        "prompt_per_second": 2418.55,
+        "predicted_n": 160,
+        "predicted_per_second": 134.4,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "draft_accept_pct": null,
+        "cache_n": 0,
+        "vram": "4131 MiB, 7781 MiB",
+        "finish_reason": "length",
+        "text_preview": " \"host\": \"node-04\", \"role\": \"web\", \"cpu_cores\": 8, \"ram_gb\": 16, \"status\": \"standby\"},\n  {\"id\": 5, \"host\": \"node-05\", \"role\": \"db\", \"cpu_cores\": 16, \"ram_gb\": 64, \"status\": \"active\"},\n  {\"id\": 6, \"host\": \"node-06\", \"role\": \"cache\", \"cpu_cores\": 4, \"ram_gb\": 8, \"status\": \"standby\"},\n  {\"id\": 7, \"host",
+        "reasoning_preview": ""
+      },
+      "arithmetic": {
+        "prompt_n": 37,
+        "prompt_per_second": 1424.67,
+        "predicted_n": 160,
+        "predicted_per_second": 134.64,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "draft_accept_pct": null,
+        "cache_n": 0,
+        "vram": "4131 MiB, 7781 MiB",
+        "finish_reason": "length",
+        "text_preview": " 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 =",
+        "reasoning_preview": ""
+      },
+      "arc_5shot": {
+        "prompt_n": 207,
+        "prompt_per_second": 5165.83,
+        "predicted_n": 16,
+        "predicted_per_second": 129.83,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "draft_accept_pct": null,
+        "cache_n": 0,
+        "vram": "4131 MiB, 7781 MiB",
+        "finish_reason": "length",
+        "text_preview": " (B)\n\nQuestion: Which force pulls objects toward the center of the Earth?",
+        "reasoning_preview": ""
+      },
+      "needle_8k": {
+        "prompt_n": 9719,
+        "prompt_per_second": 7702.07,
+        "predicted_n": 32,
+        "predicted_per_second": 124.98,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "draft_accept_pct": null,
+        "cache_n": 0,
+        "vram": "4133 MiB, 7779 MiB",
+        "finish_reason": "length",
+        "text_preview": " Cobalt-Falcon-492. [2026-12-03T10:03:35Z] node-12 worker-6 queue=te",
+        "reasoning_preview": ""
+      },
+      "chat_check": {
+        "prompt_n": 26,
+        "prompt_per_second": 911.86,
+        "predicted_n": 51,
+        "predicted_per_second": 133.93,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "draft_accept_pct": null,
+        "cache_n": 0,
+        "vram": "4133 MiB, 7779 MiB",
+        "finish_reason": "stop",
+        "text_preview": "A KV cache stores the key-value pairs from previous tokens in a model's computation, allowing the LLM to reuse these values during inference without recomputing them. This speeds up generation by avoiding redundant calculations and enabling efficient handling of long sequences.",
+        "reasoning_preview": ""
+      }
+    }
+  },
+  "dspark_n4": {
+    "load_ms": 2632,
+    "vram_idle_mib": 5287,
+    "vram_peak_mib": 5313,
+    "ram_idle_mib": 621.9,
+    "nmax": 4,
+    "results": {
+      "warmup": {
+        "prompt_n": 5,
+        "prompt_per_second": 51.76,
+        "predicted_n": 24,
+        "predicted_per_second": 181.22,
+        "draft_n": 34,
+        "draft_n_accepted": 14,
+        "draft_accept_pct": 41.2,
+        "cache_n": 0,
+        "vram": "5303 MiB, 6609 MiB",
+        "finish_reason": "length",
+        "text_preview": " Paris, and the capital of the United States is Washington, D.C. The capital of Canada is Ottawa, and the",
+        "reasoning_preview": ""
+      },
+      "prose": {
+        "prompt_n": 24,
+        "prompt_per_second": 986.56,
+        "predicted_n": 160,
+        "predicted_per_second": 186.65,
+        "draft_n": 301,
+        "draft_n_accepted": 83,
+        "draft_accept_pct": 27.6,
+        "cache_n": 0,
+        "vram": "5303 MiB, 6609 MiB",
+        "finish_reason": "length",
+        "text_preview": " people traveled and connected distant communities. This period saw the rise of new cities, the growth of industries, and the establishment of national identities tied to railway networks. However, the expansion also led to significant challenges, including environmental degradation, displacement of",
+        "reasoning_preview": ""
+      },
+      "json": {
+        "prompt_n": 138,
+        "prompt_per_second": 3417.11,
+        "predicted_n": 160,
+        "predicted_per_second": 378.97,
+        "draft_n": 142,
+        "draft_n_accepted": 123,
+        "draft_accept_pct": 86.6,
+        "cache_n": 0,
+        "vram": "5307 MiB, 6605 MiB",
+        "finish_reason": "length",
+        "text_preview": " \"host\": \"node-04\", \"role\": \"web\", \"cpu_cores\": 8, \"ram_gb\": 16, \"status\": \"standby\"},\n  {\"id\": 5, \"host\": \"node-05\", \"role\": \"db\", \"cpu_cores\": 16, \"ram_gb\": 64, \"status\": \"active\"},\n  {\"id\": 6, \"host\": \"node-06\", \"role\": \"cache\", \"cpu_cores\": 4, \"ram_gb\": 8, \"status\": \"standby\"},\n  {\"id\": 7, \"host",
+        "reasoning_preview": ""
+      },
+      "arithmetic": {
+        "prompt_n": 37,
+        "prompt_per_second": 1650.24,
+        "predicted_n": 160,
+        "predicted_per_second": 361.64,
+        "draft_n": 155,
+        "draft_n_accepted": 120,
+        "draft_accept_pct": 77.4,
+        "cache_n": 0,
+        "vram": "5307 MiB, 6605 MiB",
+        "finish_reason": "length",
+        "text_preview": " 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 = 78\n27 + 18 = 45\n53 + 29 = 82\n64 + 19 = 83\n41 + 37 =",
+        "reasoning_preview": ""
+      },
+      "needle_8k": {
+        "prompt_n": 9719,
+        "prompt_per_second": 7468.57,
+        "predicted_n": 32,
+        "predicted_per_second": 173.98,
+        "draft_n": 58,
+        "draft_n_accepted": 16,
+        "draft_accept_pct": 27.6,
+        "cache_n": 0,
+        "vram": "5313 MiB, 6599 MiB",
+        "finish_reason": "length",
+        "text_preview": " Cobalt-Falcon-492. [2026-12-03T10:03:35Z] node-12 worker-6 queue=te",
+        "reasoning_preview": ""
+      }
+    }
+  },
+  "dspark_n6": {
+    "load_ms": 2717,
+    "vram_idle_mib": 5289,
+    "vram_peak_mib": 5309,
+    "nmax": 6,
+    "results": {
+      "json": {
+        "prompt_n": 138,
+        "prompt_per_second": 3214.01,
+        "predicted_n": 160,
+        "predicted_per_second": 400.11,
+        "draft_n": 190,
+        "draft_n_accepted": 127,
+        "draft_accept_pct": 66.8,
+        "cache_n": 0,
+        "vram": "5309 MiB, 6603 MiB",
+        "finish_reason": "length",
+        "text_preview": " \"host\": \"node-04\", \"role\": \"web\", \"cpu_cores\": 8, \"ram_gb\": 16, \"status\": \"standby\"},\n  {\"id\": 5, \"host\": \"node-05\", \"role\": \"db\", \"cpu_cores\": 16, \"ram_gb\": 64, \"status\": \"active\"},\n  {\"id\": 6, \"host\": \"node-06\", \"role\": \"cache\", \"cpu_cores\": 4, \"ram_gb\": 8, \"status\": \"standby\"},\n  {\"id\": 7, \"host",
+        "reasoning_preview": ""
+      }
+    }
+  },
+  "speedups_vs_baseline": {
+    "prose_n4_ratio": 1.39,
+    "prose_n4_pct": 38.6,
+    "json_n4_ratio": 2.82,
+    "json_n4_pct": 182.0,
+    "json_n6_ratio": 2.98,
+    "json_n6_pct": 197.7,
+    "arithmetic_n4_ratio": 2.69,
+    "arithmetic_n4_pct": 168.6,
+    "needle_8k_n4_ratio": 1.39,
+    "needle_8k_n4_pct": 39.2
+  }
+}

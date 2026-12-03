@@ -1,0 +1,204 @@
+{
+  "model": "ai-sage/GigaAM-v4 (rnnt)",
+  "sample_clip": "/lab/out/samples/kokoro/af_heart-1.wav",
+  "gpu_single": {
+    "load_s": 1.01,
+    "first_s": 0.972,
+    "gen_s": 0.074,
+    "audio_s": 5.15,
+    "rtfx": 69.6,
+    "vram_loaded_mb": 1086,
+    "vram_after_single_mb": 1114,
+    "ram_mb": 2142,
+    "e2e_text": "Hello, this is a test of a small speech model running on our own machine at home.",
+    "raw_text": "hello this is a test of a small speech model running on our own machine at home"
+  },
+  "gpu_streaming": {
+    "160ms": {
+      "chunks": 33,
+      "wall_s": 0.681,
+      "rtfx": 7.6,
+      "e2e_text": "He ll o , this  is  a t est of  a  small  speech  mod el  running  on  our  own  mach ine  at  home."
+    },
+    "640ms": {
+      "chunks": 9,
+      "wall_s": 0.27,
+      "rtfx": 19.1,
+      "e2e_text": "He llo, this  is a test of  a small  speech model  running on  our own machine  at home ."
+    }
+  },
+  "tts_112_wer": {
+    "clips": 112,
+    "total_audio_s": 620.5,
+    "wall_s": 14.46,
+    "rtfx": 42.9,
+    "total_words": 1876,
+    "e2e_errors": 4,
+    "e2e_wer_pct": 0.21,
+    "raw_errors": 184,
+    "raw_wer_pct": 9.81,
+    "per_model": {
+      "kokoro": {
+        "words": 134,
+        "e2e_errors": 3,
+        "raw_errors": 12
+      },
+      "paradee": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      },
+      "ming": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      },
+      "pocket": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      },
+      "phonon40": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      },
+      "audio8": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 10
+      },
+      "tinyvoca": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 12
+      },
+      "inflect_micro": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      },
+      "nano": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      },
+      "phonon31": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      },
+      "inflect_mini": {
+        "words": 134,
+        "e2e_errors": 1,
+        "raw_errors": 16
+      },
+      "reverb": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 12
+      },
+      "s2pro": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 10
+      },
+      "veena": {
+        "words": 134,
+        "e2e_errors": 0,
+        "raw_errors": 14
+      }
+    },
+    "sample_mismatches": [
+      {
+        "clip": "kokoro/af_heart-2.wav",
+        "errors_e2e": 1,
+        "expected": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+        "got_e2e": "The meeting moved to three 30 p.m. on March 14, so we have about 45 minutes left.",
+        "got_raw": "the meeting moved to three thirty pm on march fourteenth so we have about forty five minutes left"
+      },
+      {
+        "clip": "kokoro/am_michael-2.wav",
+        "errors_e2e": 2,
+        "expected": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+        "got_e2e": "The meeting moved to three thirty p.m. on March 14, so we have about 45 minutes left.",
+        "got_raw": "the meeting moved to three thirty p m on march fourteenth so we have about forty five minutes left"
+      },
+      {
+        "clip": "inflect_mini/cassidy-2.wav",
+        "errors_e2e": 1,
+        "expected": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+        "got_e2e": "The meeting moved to three: 30 p.m. on March 14, so we have about 45 minutes left.",
+        "got_raw": "the meeting moved to three thirty p m on march fourteenth so we have about forty five minutes left"
+      }
+    ]
+  },
+  "talk_ai_longform": {
+    "Chintamani Lonkar 1.mp3": {
+      "audio_s": 504.9,
+      "wall_s": 2.45,
+      "rtfx": 206.1,
+      "segments": 49,
+      "peak_vram_mb": 1836,
+      "gigaam_word_count": 1263,
+      "whisperx_word_count": 1297,
+      "preview_lines": [
+        "[00:02 - 00:03] Hello?",
+        "[00:06 - 00:07] Hello Mr. Lunkar.",
+        "[00:08 - 00:09] Yes, speaking who's calling?",
+        "[00:10 - 00:15] This is Emily Hansen, Mr. Lunkar. I'm calling with the REA Renewable Energy Association.",
+        "[00:16 - 00:29] This is a courtesy call regarding a state sponsored presentation for homeowners paying a high electricity bill to PGNE and it's program in conjunction with PGNE you're still with PGNE, that's correct, Mr. Lankar?",
+        "[00:30 - 00:35] Sorry, what is the full form? Renewable energy association.",
+        "[00:37 - 00:43] Okay and sure wanted to just to clarify, you are still with CDNE?",
+        "[00:44 - 00:51] Yes. And are you paying an electric bill that's 150 dollars upwards? Or is it less than that?"
+      ]
+    },
+    "Eliot Miranda.mp3": {
+      "audio_s": 233.5,
+      "wall_s": 1.26,
+      "rtfx": 185.3,
+      "segments": 26,
+      "peak_vram_mb": 1836,
+      "gigaam_word_count": 550,
+      "whisperx_word_count": 581,
+      "preview_lines": [
+        "[00:04 - 00:07] Hello is this?",
+        "[00:09 - 00:12] Can you repeat that? You're breaking up.",
+        "[00:12 - 00:13] Sorry is.",
+        "[00:14 - 00:15] Thank you.",
+        "[00:16 - 00:17] Mr. Miranda, yes.",
+        "[00:18 - 00:19] This is Mr. Miranda.",
+        "[00:20 - 00:28] ",
+        "[00:29 - 00:33] Mr. Miranda, we're calling about your renewable what?"
+      ]
+    },
+    "Rui Camacho.mp3": {
+      "audio_s": 340.4,
+      "wall_s": 1.46,
+      "rtfx": 233.2,
+      "segments": 24,
+      "peak_vram_mb": 2026,
+      "gigaam_word_count": 887,
+      "whisperx_word_count": 918,
+      "preview_lines": [
+        "[00:00 - 00:03] Hello. Hello, Mr. Kamacho.",
+        "[00:03 - 00:04] Yes.",
+        "[00:05 - 00:23] Hi Ms. Kamachu, this is Aiden with the Renewable Energy Association we were actually calling with regard to the neighborhood here at Sierra Woodland where we were providing the entirely free state sponsored solar presentation to homeowners sir we wanted to ask you Mr Kamachu, you are still with PG&E, correct?",
+        "[00:24 - 00:27] No, we have solar, we have enthase.",
+        "[00:27 - 00:48] And so we've had solar for a while, but you know what I am looking for a battery very good because we are offering the same batteries the Tesla Powerwall backup battery to the government subsidy. It allows us to provide homeowners with backup batteries with a 35% to 40% discount. We would love to provide you with a code so that you can see what you feel about it.",
+        "[00:48 - 00:59] We wanted to ask you, however, Mr. Kamachu, there are certain incentives provided to homeowners who perhaps have EVs or charge them at home. Do you perhaps have an EV sir for the property?",
+        "[01:00 - 01:09] I do. Yes. That's why we got the solar. Very good. And would you be in need of any additional panels as well, sir? Or the panels currently are sufficient?",
+        "[01:10 - 01:40] The panels are sufficient. They provide plenty of energy. The drawback is that we didn't purchase the battery when we purchased the system. And so basically all the additional energy we store we can't use because we need a battery to charge it. And technically we're still dependent on PGNE for our night energy and so that's why I would be interested in"
+      ]
+    }
+  },
+  "cpu_single": {
+    "load_s": 0.48,
+    "first_s": 0.352,
+    "gen_s": 0.274,
+    "audio_s": 5.15,
+    "rtfx": 18.8,
+    "ram_mb": 2594,
+    "e2e_text": "Hello, this is a test of a small speech model running on our own machine at home."
+  }
+}

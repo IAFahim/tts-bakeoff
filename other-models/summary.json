@@ -1,0 +1,70 @@
+{
+  "llms": [
+    {
+      "name": "Ternary-Bonsai-2.5-27B (PTQ1_0 + MTP)",
+      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "license": "Apache-2.0",
+      "quant_or_scope": "PTQ1_0 5.8 GB + MTP, 64K ctx (q8_0 KV)",
+      "speed": "MTP OFF 41.7-46.9 tok/s; MTP ON 75.7-77.8 tok/s (1.62-1.87x; 100.1 tok/s tool call)",
+      "memory": "9,231 MiB peak VRAM; 683 MiB RAM",
+      "quality": "Passes LRU coding test, math (28), tool call, 8K & 23K needle (Cobalt-Falcon-492)",
+      "file": "other-models/bonsai.json"
+    },
+    {
+      "name": "LFM3-1.7B-Looped (Q8_0 + DSpark)",
+      "repo": "vaultpls/LFM3-1.7B-Looped",
+      "license": "LFM 1.0 (other)",
+      "quant_or_scope": "Q8_0 (2.11 GB) + DSpark Q8_0 (0.35 GB), 128K ctx",
+      "speed": "DSpark OFF 125.0-134.7 tok/s; n-max 4: 186.7 prose (+38.6%), 379.0 JSON (+182.0%), 361.6 arith (+168.6%); n-max 6: 400.1 JSON (+197.7%)",
+      "memory": "5,313 MiB peak VRAM (4,133 MiB OFF); 622 MiB RAM",
+      "quality": "Base checkpoint; passes 8K needle (Cobalt-Falcon-492) & arithmetic (41+37=78); missed 5-shot ARC gravity",
+      "file": "other-models/lfm3-loop.json"
+    },
+    {
+      "name": "KLM-1.6-Chat (99M)",
+      "repo": "MinimaLabs/KLM-1.6-Chat",
+      "license": "Apache-2.0",
+      "quant_or_scope": "99M PyTorch GPU & CPU (4t)",
+      "speed": "GPU 32.0-47.0 tok/s (no-think 26.1-37.6); CPU 23.2 tok/s",
+      "memory": "2,616 MiB peak VRAM (500 MiB loaded); 1,447 MiB RAM",
+      "quality": "Failed 7-turn tele-sales roleplay (repeats Turn-1 intro, hallucinates $20-$50 battery); valid tool JSON",
+      "file": "other-models/klm.json"
+    }
+  ],
+  "stt": [
+    {
+      "name": "GigaAM-v4 (238M RNN-T)",
+      "repo": "ai-sage/GigaAM-v4",
+      "license": "MIT",
+      "quant_or_scope": "238M RNN-T, GPU & CPU (4t), EN ASR + punctuation",
+      "speed": "GPU 69.6x RTFx single (42.9x across 112 clips; 185-233x longform); CPU 18.8x RTFx",
+      "memory": "1,114 MiB VRAM single (2,026 MiB peak longform); 2,142 MiB GPU RAM / 2,594 MiB CPU RAM",
+      "quality": "0.21% e2e WER (4/1,876 errors across 112 TTS clips); accurate tele-sales transcripts",
+      "file": "other-models/gigaam.json"
+    }
+  ],
+  "embeddings": [
+    {
+      "name": "all-MiniLM-L6-v2 (22.7M)",
+      "repo": "sentence-transformers/all-MiniLM-L6-v2",
+      "license": "Apache-2.0",
+      "quant_or_scope": "384-dim, GPU fp32/fp16 + CPU PyTorch & ONNX fp32/int8 (AVX512-VNNI)",
+      "speed": "CPU ONNX int8 0.98 ms b1 (1,022/s) / 1,195/s b32; GPU fp16 1.47 ms med b1 / 11,263/s b128",
+      "memory": "249 MiB VRAM (GPU fp16); 884 MiB RAM (ONNX int8)",
+      "quality": "9/10 Top-1 retrieval (0.9333 MRR fp32, 0.9200 int8); 0.9928 mean cos vs fp32 (10/10 agreement)",
+      "file": "other-models/minilm.json"
+    }
+  ],
+  "duplex": [
+    {
+      "name": "duplex-v0 (38.7M enc + 89M ctrl)",
+      "repo": "RightNowAI/duplex-v0",
+      "license": "Apache-2.0",
+      "quant_or_scope": "Controller + student encoder only (full agent needs external 67 GB Step-Audio-R1.1)",
+      "speed": "GPU 9.14 ms/frame (8.8 sessions); CPU 26.54 ms/frame (3.0 sessions)",
+      "memory": "970 MiB VRAM; 1,305 MiB RAM",
+      "quality": "Passed test_streaming & test_listen_think; caught barge-in STOP=1.0 at 800 ms; silent WAIT=1.0",
+      "file": "other-models/duplex-v0.json"
+    }
+  ]
+}
