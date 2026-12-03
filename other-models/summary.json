@@ -11,6 +11,16 @@
       "file": "other-models/bonsai.json"
     },
     {
+      "name": "MiniCPM5-15B-A2.5B (Q4_K_M + DSpark)",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "license": "Apache-2.0",
+      "quant_or_scope": "Q4_K_M (8.5 GiB) + DSpark BF16 (823 MiB), 32K ctx (q8_0 KV)",
+      "speed": "OFF 121.7-129.4 tok/s (9.5K needle 77.7); n-max 3: 171.4 code (+38.3%), 181.1 JSON (+39.9%), 141.6 math (+11.5%); n-max 7: 189.0 code (+52.4%), 215.7 JSON (+66.6%)",
+      "memory": "10,981 MiB peak VRAM (9,363 MiB OFF); 410 MiB RAM",
+      "quality": "Passes TTL LRU code, JSON, thinking Diophantine math, tool call, 3-turn tele-sales, 9.5K needle (Cobalt-Falcon-492)",
+      "file": "other-models/minicpm5.json"
+    },
+    {
       "name": "LFM3-1.7B-Looped (Q8_0 + DSpark)",
       "repo": "vaultpls/LFM3-1.7B-Looped",
       "license": "LFM 1.0 (other)",
