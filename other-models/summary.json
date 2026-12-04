@@ -1,6 +1,16 @@
 {
   "llms": [
     {
+      "name": "Qwen4-35B-A3B (UD-IQ4_XS + MoE Cache + MTP)",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "license": "Apache-2.0",
+      "quant_or_scope": "UD-IQ4_XS (20.5 GB model+MTP + 11.5 GB SSD engram), 32K ctx (q8_0 KV, ncmoe=40)",
+      "speed": "No-cache 37.5-39.5 tok/s; 7.5G cache 45.7-54.2 tok/s; 7G cache+MTP n1 53.5 code (+35.7%), 59.0 JSON (+56.5%), 63.5 math (+69.2%), 64.1 sales, 46.5 needle; n2 65.1 math (+73.4%)",
+      "memory": "2,955 MiB VRAM (no-cache) / 10,719 MiB (7.5G cache) / 11,029 MiB peak (7G+MTP); ~18.3 GiB mmap container (27 GiB free)",
+      "quality": "Passes TTLCache, strict JSON, Simon factoring math, get_repair_quote tool, 3-turn sales ($228 sum), 11.9K needle (Cobalt-Falcon-492)",
+      "file": "other-models/qwen4-35b-a3b.json"
+    },
+    {
       "name": "Ternary-Bonsai-2.5-27B (PTQ1_0 + MTP)",
       "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "license": "Apache-2.0",
