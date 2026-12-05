@@ -77,6 +77,26 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | OmniVoice 0.6B | GPU | 1 | 6.93x | 0.716 s / 0.717 s | 2242 MB VRAM | 1: 6.93x, 2: 6.62x | next step would pass the lab's 12 GB RAM limit |
 | OmniVoice 0.6B | CPU | 1 | 0.25x | 20.167 s / 20.294 s | 2949 MB RAM | 1: 0.25x, 2: 0.2x | next step would pass the lab's 12 GB RAM limit |
 
+## Fish Audio Drama 3
+
+This standalone run used llama.cpp on the RTX 3060 12 GB and Ryzen 5 8500G. The Q4_K_M backbone and BF16 audio projector total 23.50 GB on disk. The server used a 4,096-token context, six CPU threads, and CPU MoE offload. [GGUF weights](https://huggingface.co/ggml-org/drama-3-GGUF)
+
+| GPU expert cache | Server ready | Best warm sentence 1 | Speech per second across 8 clips | Highest sampled VRAM | Words heard |
+|---|---|---|---|---|---|
+| 0 MiB | 5.41 s | 5.546 s | 1.09x | 6,683 MiB | 134 of 134 |
+| 4,096 MiB | 6.86 s | 6.669 s | 0.79x | 10,781 MiB | 134 of 134 |
+
+Word counts use normalized Whisper small transcripts, with a retry at pauses for clips with mismatches. The voice-cloning request returned HTTP 400 because this GGUF build lacks a voice encoder. [Raw results](other-models/drama-3.json) · [Model card](https://huggingface.co/fishaudio/drama-3) · [Model license](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE)
+
+The 44.1 kHz mono samples below use `--moe-cache-mib 0`.
+
+| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |
+|---|---|---|---|---|
+| speaker_0 | [play](samples/drama3/speaker_0-1.wav) | [play](samples/drama3/speaker_0-2.wav) | [play](samples/drama3/speaker_0-3.wav) | [play](samples/drama3/speaker_0-4.wav) |
+| speaker_1 | [play](samples/drama3/speaker_1-1.wav) | [play](samples/drama3/speaker_1-2.wav) | [play](samples/drama3/speaker_1-3.wav) | [play](samples/drama3/speaker_1-4.wav) |
+
+[Play the two-speaker dialogue with sigh and laugh tags](samples/drama3/multi_tags.wav)
+
 
 ## Emotion listener
 

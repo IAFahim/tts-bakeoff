@@ -1,0 +1,634 @@
+{
+  "model": "fishaudio/drama-3",
+  "model_card": "https://huggingface.co/fishaudio/drama-3",
+  "license_url": "https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE",
+  "weights": {
+    "repo": "ggml-org/drama-3-GGUF",
+    "revision": "b11e7887a6cca16f1aa06a2555ece8ad38dad37f",
+    "files": {
+      "drama-3-Q4_K_M.gguf": {
+        "bytes": 20556053760,
+        "sha256": "5b727d669a7a555713403b7f6d744402dafd6fd37154f0fe834a5310548a8b34"
+      },
+      "mmproj-drama-3-BF16.gguf": {
+        "bytes": 2942644160,
+        "sha256": "c29b9c90cf180cf81da39f31f023ba33641d54d7898e5e9be032c4d111ecbced"
+      }
+    }
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 12 GB",
+    "cpu": "AMD Ryzen 5 8500G",
+    "ram_gib_installed": 32
+  },
+  "runtime": {
+    "image": "ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:aeea46f3c9140f5d63c15a17a3386499980b60ad993b683a562a48417b037085",
+    "revision": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+    "flags": "-ngl 99 -ncmoe 40 -t 6 -fa on -np 1 -c 4096 --load-mode mmap -fit off",
+    "endpoint": "/tts"
+  },
+  "intelligibility_check": {
+    "model": "openai/whisper-small",
+    "method": "English transcription, followed by a retry at pauses for clips with mismatches. Score uses the transcript with the fewest normalized word edits."
+  },
+  "multi_speaker_prompt": "<|speaker:0|> [sighs] Fine. Did you remember to buy the bread? <|speaker:1|> [laughs] Of course I did, it is right on the kitchen table.",
+  "published_samples": {
+    "run": "nocache_full",
+    "directory": "samples/drama3",
+    "dialogue": "multi_tags.wav"
+  },
+  "runs": {
+    "nocache_full": {
+      "moe_cache_mib": 0,
+      "server_ready_ms": 5409,
+      "docker_ram_after_gib": 1.032,
+      "generation": {
+        "mode": "full",
+        "tag": "nocache_full",
+        "props": {
+          "model_alias": "drama-3",
+          "voices": null,
+          "default_generation_settings": 4096
+        },
+        "first_s1": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "bytes": 487468,
+          "audio_s": 5.53,
+          "peak_norm": 0.8723,
+          "rms_norm": 0.1329,
+          "ok": true,
+          "gen_s": 5.576,
+          "rtfx": 0.99,
+          "vram": "6649 MiB, 5263 MiB"
+        },
+        "warm_s1_runs": [
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 536620,
+            "audio_s": 6.08,
+            "peak_norm": 0.5088,
+            "rms_norm": 0.0827,
+            "ok": true,
+            "gen_s": 5.8,
+            "rtfx": 1.05,
+            "vram": "6653 MiB, 5259 MiB"
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 507948,
+            "audio_s": 5.76,
+            "peak_norm": 0.8156,
+            "rms_norm": 0.1135,
+            "ok": true,
+            "gen_s": 5.546,
+            "rtfx": 1.04,
+            "vram": "6681 MiB, 5231 MiB"
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 589868,
+            "audio_s": 6.69,
+            "peak_norm": 0.486,
+            "rms_norm": 0.0554,
+            "ok": true,
+            "gen_s": 6.227,
+            "rtfx": 1.07,
+            "vram": "6681 MiB, 5231 MiB"
+          }
+        ],
+        "warm_s1_best": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "bytes": 507948,
+          "audio_s": 5.76,
+          "peak_norm": 0.8156,
+          "rms_norm": 0.1135,
+          "ok": true,
+          "gen_s": 5.546,
+          "rtfx": 1.04,
+          "vram": "6681 MiB, 5231 MiB"
+        },
+        "clips": [
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 487468,
+            "audio_s": 5.53,
+            "peak_norm": 0.8723,
+            "rms_norm": 0.1329,
+            "ok": true,
+            "gen_s": 5.368,
+            "rtfx": 1.03,
+            "vram": "6681 MiB, 5231 MiB",
+            "file": "speaker_0-1.wav",
+            "voice": "speaker_0",
+            "sentence": 1
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 651308,
+            "audio_s": 7.38,
+            "peak_norm": 0.8769,
+            "rms_norm": 0.148,
+            "ok": true,
+            "gen_s": 6.873,
+            "rtfx": 1.07,
+            "vram": "6681 MiB, 5231 MiB",
+            "file": "speaker_0-2.wav",
+            "voice": "speaker_0",
+            "sentence": 2
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 520236,
+            "audio_s": 5.9,
+            "peak_norm": 0.898,
+            "rms_norm": 0.1088,
+            "ok": true,
+            "gen_s": 5.556,
+            "rtfx": 1.06,
+            "vram": "6681 MiB, 5231 MiB",
+            "file": "speaker_0-3.wav",
+            "voice": "speaker_0",
+            "sentence": 3
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 839724,
+            "audio_s": 9.52,
+            "peak_norm": 0.3213,
+            "rms_norm": 0.0658,
+            "ok": true,
+            "gen_s": 8.336,
+            "rtfx": 1.14,
+            "vram": "6681 MiB, 5231 MiB",
+            "file": "speaker_0-4.wav",
+            "voice": "speaker_0",
+            "sentence": 4
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 503852,
+            "audio_s": 5.71,
+            "peak_norm": 0.4041,
+            "rms_norm": 0.0625,
+            "ok": true,
+            "gen_s": 5.511,
+            "rtfx": 1.04,
+            "vram": "6681 MiB, 5231 MiB",
+            "file": "speaker_1-1.wav",
+            "voice": "speaker_1",
+            "sentence": 1
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 557100,
+            "audio_s": 6.32,
+            "peak_norm": 0.1823,
+            "rms_norm": 0.0248,
+            "ok": true,
+            "gen_s": 6.101,
+            "rtfx": 1.04,
+            "vram": "6681 MiB, 5231 MiB",
+            "file": "speaker_1-2.wav",
+            "voice": "speaker_1",
+            "sentence": 2
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 536620,
+            "audio_s": 6.08,
+            "peak_norm": 0.8496,
+            "rms_norm": 0.2047,
+            "ok": true,
+            "gen_s": 5.702,
+            "rtfx": 1.07,
+            "vram": "6681 MiB, 5231 MiB",
+            "file": "speaker_1-3.wav",
+            "voice": "speaker_1",
+            "sentence": 3
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 958508,
+            "audio_s": 10.87,
+            "peak_norm": 0.8399,
+            "rms_norm": 0.1295,
+            "ok": true,
+            "gen_s": 9.309,
+            "rtfx": 1.17,
+            "vram": "6683 MiB, 5229 MiB",
+            "file": "speaker_1-4.wav",
+            "voice": "speaker_1",
+            "sentence": 4
+          }
+        ],
+        "multi_speaker_tags": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "bytes": 925740,
+          "audio_s": 10.5,
+          "peak_norm": 0.8083,
+          "rms_norm": 0.0924,
+          "ok": true,
+          "gen_s": 9.294,
+          "rtfx": 1.13,
+          "vram": "6683 MiB, 5229 MiB"
+        },
+        "voice_clone": {
+          "ok": false,
+          "status": 400,
+          "error": "{\"error\":{\"code\":400,\"message\":\"this model has no voice encoder, \\\"speaker_ref\\\" cannot be used\",\"type\":\"invalid_request_error\"}}",
+          "gen_s": 0.005
+        }
+      },
+      "transcription": {
+        "correct": 134,
+        "total": 134,
+        "errors": 0,
+        "clips": {
+          "speaker_0-1.wav": {
+            "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_0-2.wav": {
+            "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_0-3.wav": {
+            "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+            "errors": 0,
+            "words": 12
+          },
+          "speaker_0-4.wav": {
+            "text": "The rain stopped just before sunrise and for a long while nobody in the old house wanted to say a word.",
+            "errors": 0,
+            "words": 21
+          },
+          "speaker_1-1.wav": {
+            "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_1-2.wav": {
+            "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_1-3.wav": {
+            "text": "Wait! Are you serious? I really thought you had forgotten my birthday!",
+            "errors": 0,
+            "words": 12
+          },
+          "speaker_1-4.wav": {
+            "text": "The rain stopped just before sunrise, and for a long while, nobody in the old house wanted to say a word.",
+            "errors": 0,
+            "words": 21
+          }
+        },
+        "multi_tags_transcript": "Fine. Did you remember to buy the bread? Of course I did. It is right on the kitchen table."
+      }
+    },
+    "cache4096": {
+      "moe_cache_mib": 4096,
+      "server_ready_ms": 6863,
+      "docker_ram_after_gib": 1.557,
+      "generation": {
+        "mode": "full",
+        "tag": "cache4096",
+        "props": {
+          "model_alias": "drama-3",
+          "voices": null,
+          "default_generation_settings": 4096
+        },
+        "first_s1": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "bytes": 495660,
+          "audio_s": 5.62,
+          "peak_norm": 0.9286,
+          "rms_norm": 0.2417,
+          "ok": true,
+          "gen_s": 8.622,
+          "rtfx": 0.65,
+          "vram": "10765 MiB, 1147 MiB"
+        },
+        "warm_s1_runs": [
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 462892,
+            "audio_s": 5.25,
+            "peak_norm": 0.595,
+            "rms_norm": 0.12,
+            "ok": true,
+            "gen_s": 6.669,
+            "rtfx": 0.79,
+            "vram": "10765 MiB, 1147 MiB"
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 561196,
+            "audio_s": 6.36,
+            "peak_norm": 0.513,
+            "rms_norm": 0.0847,
+            "ok": true,
+            "gen_s": 7.845,
+            "rtfx": 0.81,
+            "vram": "10779 MiB, 1133 MiB"
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 544812,
+            "audio_s": 6.18,
+            "peak_norm": 0.603,
+            "rms_norm": 0.0832,
+            "ok": true,
+            "gen_s": 7.881,
+            "rtfx": 0.78,
+            "vram": "10779 MiB, 1133 MiB"
+          }
+        ],
+        "warm_s1_best": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "bytes": 462892,
+          "audio_s": 5.25,
+          "peak_norm": 0.595,
+          "rms_norm": 0.12,
+          "ok": true,
+          "gen_s": 6.669,
+          "rtfx": 0.79,
+          "vram": "10765 MiB, 1147 MiB"
+        },
+        "clips": [
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 495660,
+            "audio_s": 5.62,
+            "peak_norm": 0.9286,
+            "rms_norm": 0.2417,
+            "ok": true,
+            "gen_s": 7.216,
+            "rtfx": 0.78,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_0-1.wav",
+            "voice": "speaker_0",
+            "sentence": 1
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 581676,
+            "audio_s": 6.59,
+            "peak_norm": 0.6079,
+            "rms_norm": 0.0999,
+            "ok": true,
+            "gen_s": 8.576,
+            "rtfx": 0.77,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_0-2.wav",
+            "voice": "speaker_0",
+            "sentence": 2
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 503852,
+            "audio_s": 5.71,
+            "peak_norm": 0.9492,
+            "rms_norm": 0.2237,
+            "ok": true,
+            "gen_s": 7.331,
+            "rtfx": 0.78,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_0-3.wav",
+            "voice": "speaker_0",
+            "sentence": 3
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 725036,
+            "audio_s": 8.22,
+            "peak_norm": 0.4297,
+            "rms_norm": 0.0707,
+            "ok": true,
+            "gen_s": 10.1,
+            "rtfx": 0.81,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_0-4.wav",
+            "voice": "speaker_0",
+            "sentence": 4
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 413740,
+            "audio_s": 4.69,
+            "peak_norm": 0.3154,
+            "rms_norm": 0.0643,
+            "ok": true,
+            "gen_s": 6.252,
+            "rtfx": 0.75,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_1-1.wav",
+            "voice": "speaker_1",
+            "sentence": 1
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 634924,
+            "audio_s": 7.2,
+            "peak_norm": 0.1426,
+            "rms_norm": 0.0245,
+            "ok": true,
+            "gen_s": 9.036,
+            "rtfx": 0.8,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_1-2.wav",
+            "voice": "speaker_1",
+            "sentence": 2
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 491564,
+            "audio_s": 5.57,
+            "peak_norm": 0.9462,
+            "rms_norm": 0.2317,
+            "ok": true,
+            "gen_s": 7.133,
+            "rtfx": 0.78,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_1-3.wav",
+            "voice": "speaker_1",
+            "sentence": 3
+          },
+          {
+            "sample_rate": 44100,
+            "channels": 1,
+            "bytes": 839724,
+            "audio_s": 9.52,
+            "peak_norm": 0.2578,
+            "rms_norm": 0.0334,
+            "ok": true,
+            "gen_s": 11.464,
+            "rtfx": 0.83,
+            "vram": "10779 MiB, 1133 MiB",
+            "file": "speaker_1-4.wav",
+            "voice": "speaker_1",
+            "sentence": 4
+          }
+        ],
+        "multi_speaker_tags": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "bytes": 827436,
+          "audio_s": 9.38,
+          "peak_norm": 0.9547,
+          "rms_norm": 0.2135,
+          "ok": true,
+          "gen_s": 11.301,
+          "rtfx": 0.83,
+          "vram": "10781 MiB, 1131 MiB"
+        },
+        "voice_clone": {
+          "ok": false,
+          "status": 400,
+          "error": "{\"error\":{\"code\":400,\"message\":\"this model has no voice encoder, \\\"speaker_ref\\\" cannot be used\",\"type\":\"invalid_request_error\"}}",
+          "gen_s": 0.005
+        }
+      },
+      "transcription": {
+        "correct": 134,
+        "total": 134,
+        "errors": 0,
+        "clips": {
+          "speaker_0-1.wav": {
+            "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_0-2.wav": {
+            "text": "The meeting moved to 3.30 p.m. on March 14th, so we have about 45 minutes left.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_0-3.wav": {
+            "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+            "errors": 0,
+            "words": 12
+          },
+          "speaker_0-4.wav": {
+            "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+            "errors": 0,
+            "words": 21
+          },
+          "speaker_1-1.wav": {
+            "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_1-2.wav": {
+            "text": "The meeting moved to 3.30 p.m. on March 14th, so we have about 45 minutes left.",
+            "errors": 0,
+            "words": 17
+          },
+          "speaker_1-3.wav": {
+            "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+            "errors": 0,
+            "words": 12
+          },
+          "speaker_1-4.wav": {
+            "text": "The rain stopped just before sunrise and for a long while nobody in the old house wanted to say a word.",
+            "errors": 0,
+            "words": 21
+          }
+        },
+        "multi_tags_transcript": "Fine. Did you remember to buy the bread? Of course I did. It is right on the kitchen table."
+      }
+    }
+  },
+  "speed_smoke_test": {
+    "moe_cache_mib": 0,
+    "server_ready_ms": 5364,
+    "docker_ram_after_mib": 1018,
+    "generation": {
+      "mode": "speed_only",
+      "tag": "nocache",
+      "props": {
+        "model_alias": "drama-3",
+        "voices": null,
+        "default_generation_settings": 4096
+      },
+      "first_s1": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bytes": 487468,
+        "audio_s": 5.53,
+        "peak_norm": 0.8723,
+        "rms_norm": 0.1329,
+        "ok": true,
+        "gen_s": 5.588,
+        "rtfx": 0.99,
+        "vram": "6649 MiB, 5263 MiB"
+      },
+      "warm_s1_runs": [
+        {
+          "sample_rate": 44100,
+          "channels": 1,
+          "bytes": 536620,
+          "audio_s": 6.08,
+          "peak_norm": 0.5088,
+          "rms_norm": 0.0827,
+          "ok": true,
+          "gen_s": 5.815,
+          "rtfx": 1.05,
+          "vram": "6653 MiB, 5259 MiB"
+        }
+      ],
+      "warm_s1_best": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bytes": 536620,
+        "audio_s": 6.08,
+        "peak_norm": 0.5088,
+        "rms_norm": 0.0827,
+        "ok": true,
+        "gen_s": 5.815,
+        "rtfx": 1.05,
+        "vram": "6653 MiB, 5259 MiB"
+      },
+      "s2": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bytes": 651308,
+        "audio_s": 7.38,
+        "peak_norm": 0.8769,
+        "rms_norm": 0.148,
+        "ok": true,
+        "gen_s": 6.886,
+        "rtfx": 1.07,
+        "vram": "6653 MiB, 5259 MiB"
+      }
+    }
+  }
+}

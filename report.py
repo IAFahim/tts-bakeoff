@@ -37,6 +37,50 @@ def error_line(text):
     return text.strip().splitlines()[-1][:140].replace("|", "/")
 
 
+def drama3_section():
+    path = ROOT / "other-models" / "drama-3.json"
+    if not path.exists():
+        return ""
+    data = json.loads(path.read_text())
+    samples = data["published_samples"]
+    published = data["runs"][samples["run"]]["generation"]
+    size_gb = sum(item["bytes"] for item in data["weights"]["files"].values()) / 1e9
+    out = [
+        "\n## Fish Audio Drama 3\n",
+        "This standalone run used llama.cpp on the RTX 3060 12 GB and Ryzen 5 8500G. "
+        f"The Q4_K_M backbone and BF16 audio projector total {size_gb:.2f} GB on disk. "
+        "The server used a 4,096-token context, six CPU threads, and CPU MoE offload. "
+        f"[GGUF weights](https://huggingface.co/{data['weights']['repo']})\n",
+        "| GPU expert cache | Server ready | Best warm sentence 1 | Speech per second across 8 clips | Highest sampled VRAM | Words heard |",
+        "|---|---|---|---|---|---|",
+    ]
+    for run in data["runs"].values():
+        metrics = run["generation"]
+        clips = metrics["clips"]
+        rate = sum(clip["audio_s"] for clip in clips) / sum(clip["gen_s"] for clip in clips)
+        requests = clips + metrics["warm_s1_runs"] + [metrics["first_s1"], metrics["multi_speaker_tags"]]
+        vram_mib = max(int(request["vram"].split()[0]) for request in requests)
+        heard = run["transcription"]
+        out.append(
+            f"| {run['moe_cache_mib']:,} MiB | {run['server_ready_ms'] / 1000:.2f} s "
+            f"| {metrics['warm_s1_best']['gen_s']:.3f} s | {rate:.2f}x | {vram_mib:,} MiB "
+            f"| {heard['correct']} of {heard['total']} |"
+        )
+    out.extend([
+        "\nWord counts use normalized Whisper small transcripts, with a retry at pauses for clips with mismatches. "
+        "The voice-cloning request returned HTTP 400 because this GGUF build lacks a voice encoder. "
+        f"[Raw results](other-models/drama-3.json) · [Model card]({data['model_card']}) · [Model license]({data['license_url']})\n",
+        "The 44.1 kHz mono samples below use `--moe-cache-mib 0`.\n",
+        "| Voice | Sentence 1 | Sentence 2 | Sentence 3 | Sentence 4 |",
+        "|---|---|---|---|---|",
+    ])
+    for voice in dict.fromkeys(clip["voice"] for clip in published["clips"]):
+        cells = [f"[play]({samples['directory']}/{clip['file']})" for clip in published["clips"] if clip["voice"] == voice]
+        out.append(f"| {voice} | " + " | ".join(cells) + " |")
+    out.append(f"\n[Play the two-speaker dialogue with sigh and laugh tags]({samples['directory']}/{samples['dialogue']})\n")
+    return "\n".join(out)
+
+
 def other_models_section():
     summary_path = ROOT / "other-models" / "summary.json"
     if not summary_path.exists():
@@ -164,7 +208,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 | Model | On | Best N | Speech per second | Wait, middle / worst | Memory at best | All steps | Why it stopped |
 |---|---|---|---|---|---|---|---|
 {newline.join(load_rows)}
-
+{drama3_section()}
 {emotion_text}
 ## Failures
 
