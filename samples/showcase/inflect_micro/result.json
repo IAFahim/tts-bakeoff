@@ -1,0 +1,167 @@
+{
+  "id": "inflect_micro",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "cassidy"
+      },
+      "audio_s": 4.525,
+      "sample_rate": 24000,
+      "gen_s": 1.058,
+      "vram_mib": 359,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it, the whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.003,
+          "disgusted": 0.001,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.993,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.003
+        },
+        "rms": 0.0547
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "mark"
+      },
+      "audio_s": 6.25,
+      "sample_rate": 24000,
+      "gen_s": 0.054,
+      "vram_mib": 473,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark, then, through the fog, someone rang the bell, three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 1.0,
+          "unk": 0.0
+        },
+        "rms": 0.039
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "cassidy"
+      },
+      "audio_s": 4.8,
+      "sample_rate": 24000,
+      "gen_s": 0.074,
+      "vram_mib": 473,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait the doors close in 10 seconds. Take my hand. We can still make it",
+          "errors": 1,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0543
+      }
+    },
+    "announcement": {
+      "input": {
+        "id": "announcement",
+        "label": "Numbers and formatting",
+        "text": "Room 214. The balance is $19.50, and checkout is at 11:30 a.m.",
+        "voice": "cassidy"
+      },
+      "audio_s": 7.775,
+      "sample_rate": 24000,
+      "gen_s": 1.096,
+      "vram_mib": 411,
+      "file": "announcement.wav",
+      "check": {
+        "whisper": {
+          "text": "Room 214. The balance is $19.50 and checkout is at 11.30 am.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0541
+      }
+    },
+    "monologue": {
+      "input": {
+        "id": "monologue",
+        "label": "Narration with pauses",
+        "text": "When the music stopped, no one moved. A single candle burned by the window, and the letter on the table was still sealed.",
+        "voice": "mark"
+      },
+      "audio_s": 8.65,
+      "sample_rate": 24000,
+      "gen_s": 0.063,
+      "vram_mib": 569,
+      "file": "monologue.wav",
+      "check": {
+        "whisper": {
+          "text": "When the music stopped, no one moved. A single candle burned by the window, and the letter on the table was still sealed.",
+          "errors": 0,
+          "words": 23
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.001,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.992,
+          "other": 0.0,
+          "sad": 0.002,
+          "surprised": 0.005,
+          "unk": 0.0
+        },
+        "rms": 0.0395
+      }
+    }
+  },
+  "device": "cuda",
+  "load_s": 7.77
+}

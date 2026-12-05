@@ -23,15 +23,18 @@ def load():
     )
     model.eval()
 
-    def synth(text, voice):
-        torch.manual_seed(42)
+    def synth(text, voice, language="en", instruct=None, speed=None, ref_audio=None, ref_text=None, seed=42):
+        torch.manual_seed(seed)
         if DEVICE == "cuda":
-            torch.cuda.manual_seed_all(42)
+            torch.cuda.manual_seed_all(seed)
         with torch.inference_mode():
             audios = model.generate(
                 text=text,
-                language="en",
-                instruct=VOICES[voice],
+                language=language,
+                instruct=(instruct or VOICES[voice]) if ref_audio is None else None,
+                ref_audio=ref_audio,
+                ref_text=ref_text,
+                speed=speed,
                 normalize_text=False,
             )
         audio = audios[0]

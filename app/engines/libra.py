@@ -11,8 +11,8 @@ def load():
         compile=False,
     )
 
-    def synth(text, voice):
-        audio = tts.synthesize(text, voice=voice, lang="en", seed=0)
+    def synth(text, voice, lang="en", style=None, pace=None):
+        audio = tts.synthesize(text, voice=voice, lang=lang, style=style, pace=pace, seed=0)
         return wav_bytes(audio, tts.sample_rate)
 
     return synth

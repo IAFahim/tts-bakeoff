@@ -37,6 +37,63 @@ def error_line(text):
     return text.strip().splitlines()[-1][:140].replace("|", "/")
 
 
+def showcase_section():
+    showcase = json.loads((ROOT / "app/showcase.json").read_text())
+    titles = {model["id"]: model["title"].removesuffix(" (the running service)") for model in CONFIG["models"]}
+    titles["drama3"] = "Fish Audio Drama 3"
+    scene_count = len(showcase["scenes"])
+    lines = [
+        "## Expressive showcase\n",
+        "Three shared scenes test delight, suspense and urgency through the wording. "
+        "The feature demos use each model's available controls, including matched lines for comparing direction and settings. "
+        "Each result file records the prompt, voice, settings and measurements. [Exact scene texts](app/showcase.json)\n",
+        "Drama 3's whisper had about 3% of the plain take's RMS amplitude on the same words. "
+        "[Plain delivery](samples/showcase/drama3/plain.wav) · [Whisper](samples/showcase/drama3/whispers.wav) · "
+        "[Three-character scene](samples/showcase/drama3/station-scene.wav)\n",
+        "Libra read the same line in 5.04 seconds with the excited preset and fast pace, and 7.92 seconds with the sad preset and slow pace. "
+        "[Excited](samples/showcase/libra/excited.wav) · [Sad](samples/showcase/libra/sad.wav)\n",
+        "| Model | Recommended starting settings | Delight | Suspense | Urgency | Feature demos and results |",
+        "|---|---|---|---|---|---|",
+    ]
+    for model_id, spec in showcase["models"].items():
+        folder = f"samples/showcase/{model_id}"
+        results = load(f"showcase/{model_id}", "result.json")
+        if results is None:
+            continue
+        links = []
+        for index, clip in enumerate(showcase["scenes"] + spec.get("clips", [])):
+            result = results["clips"].get(clip["id"], {})
+            if "file" in result:
+                label = "play" if index < scene_count else clip["label"]
+                link = f"[{label}]({folder}/{result['file']})"
+                scores = result.get("check", {}).get("emotion2vec", {})
+                if index < scene_count and scores:
+                    emotion = max(scores, key=scores.get)
+                    if emotion == "unk":
+                        emotion = "unknown"
+                    link += f" · {emotion}"
+                links.append(link)
+            else:
+                links.append(result.get("status", "Render failed"))
+        scenes = " | ".join(links[:scene_count])
+        features = " · ".join(links[scene_count:] + [f"[Results]({folder}/result.json)"])
+        lines.append(f"| {titles[model_id]} | {NAMES[results['device']]}. {spec['note']} | {scenes} | {features} |")
+    lines.extend([
+        "\nWhisper small checks the words. Emotion2vec+ large labels the shared scenes and records its scores for every clip. "
+        "Listen to judge the delivery and use the classifier labels as a second opinion. "
+        "Reference-based demos use the [synthetic Kokoro suspense clip](samples/showcase/kokoro/suspense.wav).\n",
+        "<details>",
+        "<summary>Reproduce the showcase</summary>\n",
+        "On the lab host, use the checked-in app files in `~/tts-lab/app`. Run `./lab.sh showcase kokoro` to generate the synthetic reference first. "
+        "Pass model IDs to `./lab.sh showcase` and run `./lab.sh showcase --check` to transcribe and score the saved WAVs. "
+        "The runner writes to `~/tts-lab/out/showcase`.\n",
+        "Audio8 and Drama 3 use their existing local servers. Set `AUDIO8_URL` or `DRAMA3_URL` to the respective loopback URL on the box "
+        "when running those IDs. For Drama 3 the tested server flags and weight hashes are in the [benchmark results](other-models/drama-3.json).\n",
+        "</details>\n",
+    ])
+    return "\n".join(lines)
+
+
 def drama3_section():
     path = ROOT / "other-models" / "drama-3.json"
     if not path.exists():
@@ -177,13 +234,13 @@ sentences = "\n".join(f"{number}. {text}" for number, text in enumerate(CONFIG["
 newline = "\n"
 (ROOT / "README.md").write_text(f"""# TTS bake-off
 
-The same four sentences spoken by each small text-to-speech model, on one Linux box with an RTX 3060 12 GB.
-Nobody has judged the sound yet: listen and decide.
+Text-to-speech models compared on one Linux box with an RTX 3060 12 GB. Listen to the expressive demos and the four shared benchmark sentences.
 Phonon 40M and Reverb-TTS are for non-commercial use only (CC-BY-NC-4.0), including their samples.
 Pocket TTS may not be used to copy or fake a real person's voice without consent, or to deceive.
 Fish Audio S2 Pro is for research and non-commercial use only (Fish Audio Research License).
-Audio8 "Realistic 0.6b" now redirects to "Realistic Air", which is the service already running on the box.
+Audio8 "Realistic 0.6b" now redirects to "Realistic Air", the version used by the lab service.
 
+{showcase_section()}
 ## Sentences
 
 {sentences}

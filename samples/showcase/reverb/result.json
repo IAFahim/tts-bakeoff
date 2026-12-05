@@ -1,0 +1,247 @@
+{
+  "id": "reverb",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "en_female_narrator"
+      },
+      "audio_s": 4.81,
+      "sample_rate": 24000,
+      "gen_s": 1.173,
+      "vram_mib": 1733,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.005,
+          "disgusted": 0.001,
+          "fearful": 0.199,
+          "happy": 0.19,
+          "neutral": 0.001,
+          "other": 0.0,
+          "sad": 0.003,
+          "surprised": 0.591,
+          "unk": 0.01
+        },
+        "rms": 0.1047
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "en_male_narrator_1"
+      },
+      "audio_s": 5.64,
+      "sample_rate": 24000,
+      "gen_s": 0.169,
+      "vram_mib": 1775,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "the lighthouse went dark. Then through the fog, someone rang the bell three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.001,
+          "fearful": 0.002,
+          "happy": 0.2,
+          "neutral": 0.008,
+          "other": 0.0,
+          "sad": 0.001,
+          "surprised": 0.787,
+          "unk": 0.001
+        },
+        "rms": 0.1027
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "en_female_narrator"
+      },
+      "audio_s": 4.61,
+      "sample_rate": 24000,
+      "gen_s": 0.164,
+      "vram_mib": 1777,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait! The doors close in 10 seconds. Take my hand. We can still make it.",
+          "errors": 1,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.998,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.001,
+          "unk": 0.0
+        },
+        "rms": 0.0832
+      }
+    },
+    "stock": {
+      "input": {
+        "id": "stock",
+        "label": "Preset voice comparison",
+        "text": "The kettle is on. Come in and tell me everything.",
+        "voice": "en_male_narrator_1",
+        "options": {
+          "seed": 42
+        }
+      },
+      "audio_s": 3.12,
+      "sample_rate": 24000,
+      "gen_s": 1.179,
+      "vram_mib": 1649,
+      "file": "stock.wav",
+      "check": {
+        "whisper": {
+          "text": "the kettle is on. Come in and tell me everything.",
+          "errors": 0,
+          "words": 10
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.001,
+          "fearful": 0.0,
+          "happy": 0.001,
+          "neutral": 0.972,
+          "other": 0.011,
+          "sad": 0.003,
+          "surprised": 0.0,
+          "unk": 0.012
+        },
+        "rms": 0.0945
+      }
+    },
+    "reference": {
+      "input": {
+        "id": "reference",
+        "label": "Synthetic reference voice",
+        "text": "The kettle is on. Come in and tell me everything.",
+        "voice": "en_male_narrator_1",
+        "options": {
+          "seed": 42,
+          "ref_audio": "/lab/out/showcase/kokoro/suspense.wav",
+          "ref_text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times."
+        }
+      },
+      "audio_s": 2.65,
+      "sample_rate": 24000,
+      "gen_s": 0.288,
+      "vram_mib": 1885,
+      "file": "reference.wav",
+      "check": {
+        "whisper": {
+          "text": "The kettle is on. Come in and tell me everything.",
+          "errors": 0,
+          "words": 10
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.003,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.961,
+          "other": 0.012,
+          "sad": 0.022,
+          "surprised": 0.0,
+          "unk": 0.001
+        },
+        "rms": 0.0372
+      }
+    },
+    "slow": {
+      "input": {
+        "id": "slow",
+        "label": "Slower preset delivery",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "en_male_narrator_1",
+        "options": {
+          "speed": 0.84,
+          "seed": 42
+        }
+      },
+      "audio_s": 6.76,
+      "sample_rate": 24000,
+      "gen_s": 0.173,
+      "vram_mib": 1895,
+      "file": "slow.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 1.0,
+          "unk": 0.0
+        },
+        "rms": 0.0975
+      }
+    },
+    "spanish": {
+      "input": {
+        "id": "spanish",
+        "label": "Spanish with the narrator preset",
+        "text": "Cuando se apagó el faro, oímos tres campanadas entre la niebla.",
+        "voice": "en_male_narrator_1",
+        "language": "es",
+        "options": {
+          "language": "es",
+          "seed": 42
+        }
+      },
+      "audio_s": 4.24,
+      "sample_rate": 24000,
+      "gen_s": 0.158,
+      "vram_mib": 1895,
+      "file": "spanish.wav",
+      "check": {
+        "whisper": {
+          "text": "Cuando se apagó el faro oímos tres campanadas entre la niebla.",
+          "language": "es"
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.999,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.1072
+      }
+    }
+  },
+  "device": "cuda",
+  "load_s": 9.42
+}

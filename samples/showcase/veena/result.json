@@ -1,0 +1,205 @@
+{
+  "id": "veena",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "kavya"
+      },
+      "audio_s": 4.352,
+      "sample_rate": 24000,
+      "gen_s": 11.277,
+      "vram_mib": 7441,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.001,
+          "disgusted": 0.0,
+          "fearful": 0.005,
+          "happy": 0.029,
+          "neutral": 0.909,
+          "other": 0.002,
+          "sad": 0.001,
+          "surprised": 0.0,
+          "unk": 0.052
+        },
+        "rms": 0.0766
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "agastya"
+      },
+      "audio_s": 5.291,
+      "sample_rate": 24000,
+      "gen_s": 10.67,
+      "vram_mib": 7441,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.232,
+          "neutral": 0.002,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.765,
+          "unk": 0.0
+        },
+        "rms": 0.0731
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "kavya"
+      },
+      "audio_s": 4.779,
+      "sample_rate": 24000,
+      "gen_s": 9.606,
+      "vram_mib": 7441,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait, the doors close in 10 seconds. Take my hand. We can still make it.",
+          "errors": 1,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.005,
+          "happy": 0.003,
+          "neutral": 0.901,
+          "other": 0.008,
+          "sad": 0.002,
+          "surprised": 0.0,
+          "unk": 0.081
+        },
+        "rms": 0.0714
+      }
+    },
+    "hindi": {
+      "input": {
+        "id": "hindi",
+        "label": "Hindi storyteller",
+        "text": "आज रात जब बत्ती चली गई, तो बच्चों ने खिड़की से आसमान देखा। इतने सारे तारे उन्होंने पहले कभी नहीं देखे थे।",
+        "voice": "kavya",
+        "language": "hi"
+      },
+      "audio_s": 6.997,
+      "sample_rate": 24000,
+      "gen_s": 15.069,
+      "vram_mib": 7443,
+      "file": "hindi.wav",
+      "check": {
+        "whisper": {
+          "text": "आज राद जब बत्ती चली गए, तो बच्छों ले खिडकी से आस्मान देखा, इतने सारे तारे उनो ने पहले कभी नहीं देखे थे.",
+          "language": "hi"
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 1.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0889
+      }
+    },
+    "code-mix": {
+      "input": {
+        "id": "code-mix",
+        "label": "Hindi and English, temperature 0.4",
+        "text": "सुनो, the last train is about to leave. जल्दी करो, we still have time!",
+        "voice": "agastya",
+        "language": "hi",
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "audio_s": 4.523,
+      "sample_rate": 24000,
+      "gen_s": 9.095,
+      "vram_mib": 7443,
+      "file": "code-mix.wav",
+      "check": {
+        "whisper": {
+          "text": "तो बज़ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ाँ बद़्ा",
+          "language": "hi"
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 1.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0851
+      }
+    },
+    "code-mix-warm": {
+      "input": {
+        "id": "code-mix-warm",
+        "label": "Hindi and English, temperature 0.65",
+        "text": "सुनो, the last train is about to leave. जल्दी करो, we still have time!",
+        "voice": "agastya",
+        "language": "hi",
+        "options": {
+          "temperature": 0.65
+        }
+      },
+      "audio_s": 4.523,
+      "sample_rate": 24000,
+      "gen_s": 9.088,
+      "vram_mib": 7443,
+      "file": "code-mix-warm.wav",
+      "check": {
+        "whisper": {
+          "text": "ज़ल्दी करो वी श्टिल हैं",
+          "language": "hi"
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 1.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0738
+      }
+    }
+  },
+  "device": "cuda",
+  "load_s": 11.54
+}

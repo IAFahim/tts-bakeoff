@@ -1,0 +1,281 @@
+{
+  "id": "libra",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "nina"
+      },
+      "audio_s": 5.68,
+      "sample_rate": 24000,
+      "gen_s": 1.822,
+      "vram_mib": 1831,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.002,
+          "fearful": 0.001,
+          "happy": 0.002,
+          "neutral": 0.76,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.234
+        },
+        "rms": 0.1686
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "bob"
+      },
+      "audio_s": 6.96,
+      "sample_rate": 24000,
+      "gen_s": 1.143,
+      "vram_mib": 1919,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 1.0,
+          "unk": 0.0
+        },
+        "rms": 0.1235
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "nina"
+      },
+      "audio_s": 5.92,
+      "sample_rate": 24000,
+      "gen_s": 0.979,
+      "vram_mib": 1919,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait, the doors close in ten seconds. Take my hand, we can still make it.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.028,
+          "fearful": 0.006,
+          "happy": 0.412,
+          "neutral": 0.001,
+          "other": 0.0,
+          "sad": 0.001,
+          "surprised": 0.521,
+          "unk": 0.03
+        },
+        "rms": 0.1311
+      }
+    },
+    "excited": {
+      "input": {
+        "id": "excited",
+        "label": "Excited",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "nina",
+        "options": {
+          "style": "excited",
+          "pace": "fast"
+        }
+      },
+      "audio_s": 5.04,
+      "sample_rate": 24000,
+      "gen_s": 1.729,
+      "vram_mib": 1835,
+      "file": "excited.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that! I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.001,
+          "happy": 0.437,
+          "neutral": 0.004,
+          "other": 0.001,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.557
+        },
+        "rms": 0.2055
+      }
+    },
+    "sad": {
+      "input": {
+        "id": "sad",
+        "label": "Sad",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "nina",
+        "options": {
+          "style": "sad",
+          "pace": "slow"
+        }
+      },
+      "audio_s": 7.92,
+      "sample_rate": 24000,
+      "gen_s": 1.302,
+      "vram_mib": 1937,
+      "file": "sad.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 1.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0946
+      }
+    },
+    "whisper": {
+      "input": {
+        "id": "whisper",
+        "label": "Whispering",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "nina",
+        "options": {
+          "style": "whispering"
+        }
+      },
+      "audio_s": 6.88,
+      "sample_rate": 24000,
+      "gen_s": 1.131,
+      "vram_mib": 1937,
+      "file": "whisper.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.013,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.001,
+          "surprised": 0.985,
+          "unk": 0.0
+        },
+        "rms": 0.0392
+      }
+    },
+    "events": {
+      "input": {
+        "id": "events",
+        "label": "Sigh and laugh in context",
+        "text": "<sigh> I thought I had lost the key. <laugh> It was in my other pocket the whole time.",
+        "voice": "bob",
+        "options": {
+          "style": "wry"
+        }
+      },
+      "audio_s": 6.56,
+      "sample_rate": 24000,
+      "gen_s": 1.079,
+      "vram_mib": 1937,
+      "file": "events.wav",
+      "check": {
+        "whisper": {
+          "text": "I thought I had lost the key. It was in my other pocket the whole time.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.993,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.006,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.1287
+      }
+    },
+    "french": {
+      "input": {
+        "id": "french",
+        "label": "French narration",
+        "text": "Quand le phare s’est éteint, nous avons entendu trois coups de cloche dans le brouillard.",
+        "voice": "nina",
+        "language": "fr",
+        "options": {
+          "lang": "fr",
+          "style": "dramatic"
+        }
+      },
+      "audio_s": 6.16,
+      "sample_rate": 24000,
+      "gen_s": 1.014,
+      "vram_mib": 1937,
+      "file": "french.wav",
+      "check": {
+        "whisper": {
+          "text": "Quand le phare s'est éteint, nous avons entendu trois coups de cloche dans le brouillard.",
+          "language": "fr"
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 1.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.1122
+      }
+    }
+  },
+  "device": "cuda",
+  "load_s": 3.35
+}

@@ -16,9 +16,10 @@ def load():
     tts = TTS.from_pretrained(release, variant="fp32", device="cuda" if DEVICE == "cuda" else "cpu")
     voices = {}
 
-    def synth(text, voice):
-        if voice not in voices:
-            voices[voice] = tts.preset_voice(voice)
-        return wav_bytes(tts.generate(text, voices[voice], language="en"), tts.sample_rate)
+    def synth(text, voice, language="en", speed=1.0, seed=None, ref_audio=None, ref_text=None):
+        key = (voice, ref_audio, ref_text)
+        if key not in voices:
+            voices[key] = tts.preset_voice(voice) if ref_audio is None else tts.voice(ref_audio, ref_text, "en")
+        return wav_bytes(tts.generate(text, voices[key], language=language, speed=speed, seed=seed), tts.sample_rate)
 
     return synth

@@ -1,0 +1,173 @@
+{
+  "id": "kokoro",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "af_heart"
+      },
+      "audio_s": 4.4,
+      "sample_rate": 24000,
+      "gen_s": 1.927,
+      "vram_mib": 857,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0497
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "am_michael"
+      },
+      "audio_s": 5.75,
+      "sample_rate": 24000,
+      "gen_s": 0.097,
+      "vram_mib": 935,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark. Then through the fog, someone rang the bell three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.999,
+          "unk": 0.0
+        },
+        "rms": 0.0411
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "af_heart"
+      },
+      "audio_s": 5.05,
+      "sample_rate": 24000,
+      "gen_s": 0.08,
+      "vram_mib": 935,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait the doors close in 10 seconds. Take my hand. We can still make it.",
+          "errors": 1,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.999,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.001
+        },
+        "rms": 0.0492
+      }
+    },
+    "slow": {
+      "input": {
+        "id": "slow",
+        "label": "Slow narrator, same line",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "am_michael",
+        "options": {
+          "speed": 0.82
+        }
+      },
+      "audio_s": 6.95,
+      "sample_rate": 24000,
+      "gen_s": 2.009,
+      "vram_mib": 929,
+      "file": "slow.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark, then through the fog someone rang the bell three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.001,
+          "fearful": 0.001,
+          "happy": 0.001,
+          "neutral": 0.021,
+          "other": 0.0,
+          "sad": 0.001,
+          "surprised": 0.973,
+          "unk": 0.001
+        },
+        "rms": 0.0411
+      }
+    },
+    "fast": {
+      "input": {
+        "id": "fast",
+        "label": "Fast narrator, same line",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "am_michael",
+        "options": {
+          "speed": 1.18
+        }
+      },
+      "audio_s": 5.0,
+      "sample_rate": 24000,
+      "gen_s": 0.08,
+      "vram_mib": 983,
+      "file": "fast.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark, then threw the fog someone rang the bell three times.",
+          "errors": 1,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 1.0,
+          "unk": 0.0
+        },
+        "rms": 0.0404
+      }
+    }
+  },
+  "device": "cuda",
+  "load_s": 7.78
+}

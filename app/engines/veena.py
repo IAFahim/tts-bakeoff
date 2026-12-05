@@ -32,7 +32,7 @@ def load():
         snac_model.load_state_dict(torch.load(f"{SNAC_MODEL}/pytorch_model.bin", map_location="cpu", weights_only=False))
     snac_model = snac_model.to(device).eval()
 
-    def synth(text, voice):
+    def synth(text, voice, temperature=0.4, top_p=0.9):
         torch.manual_seed(42)
         if DEVICE == "cuda":
             torch.cuda.manual_seed_all(42)
@@ -47,8 +47,8 @@ def load():
                 attention_mask=attention_mask,
                 max_new_tokens=max_new_tokens,
                 do_sample=True,
-                temperature=0.4,
-                top_p=0.9,
+                temperature=temperature,
+                top_p=top_p,
                 repetition_penalty=1.05,
                 pad_token_id=tokenizer.pad_token_id,
                 eos_token_id=[END_OF_SPEECH, END_OF_AI],

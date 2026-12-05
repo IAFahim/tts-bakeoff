@@ -18,7 +18,7 @@ def load():
         if "CUDAExecutionProvider" not in model.session.get_providers():
             raise RuntimeError("onnxruntime did not start on the GPU")
 
-    def synth(text, voice):
-        return wav_bytes(model(text, voice=voice), 24000)
+    def synth(text, voice, speed=1.0):
+        return wav_bytes(model(text, voice=voice, speed=speed), 24000)
 
     return synth

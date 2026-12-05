@@ -1,0 +1,280 @@
+{
+  "id": "omnivoice",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "american_female",
+        "options": {
+          "seed": 43
+        }
+      },
+      "audio_s": 4.68,
+      "sample_rate": 24000,
+      "gen_s": 1.09,
+      "vram_mib": 2223,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.007,
+          "disgusted": 0.003,
+          "fearful": 0.001,
+          "happy": 0.945,
+          "neutral": 0.007,
+          "other": 0.002,
+          "sad": 0.001,
+          "surprised": 0.0,
+          "unk": 0.034
+        },
+        "rms": 0.0756
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "american_male"
+      },
+      "audio_s": 4.58,
+      "sample_rate": 24000,
+      "gen_s": 0.75,
+      "vram_mib": 2263,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark, then through the fog someone rang the bell, three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.999,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.001,
+          "unk": 0.0
+        },
+        "rms": 0.0556
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "american_female"
+      },
+      "audio_s": 4.44,
+      "sample_rate": 24000,
+      "gen_s": 0.687,
+      "vram_mib": 2263,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait, the doors close in 10 seconds. Take my hand, we can still make it.",
+          "errors": 1,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0799
+      }
+    },
+    "designed": {
+      "input": {
+        "id": "designed",
+        "label": "Designed British storyteller",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "american_female",
+        "options": {
+          "instruct": "female, middle-aged, low pitch, british accent"
+        }
+      },
+      "audio_s": 4.14,
+      "sample_rate": 24000,
+      "gen_s": 1.62,
+      "vram_mib": 2223,
+      "file": "designed.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that, I never thought we'd see this day, the room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.999,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0849
+      }
+    },
+    "whisper": {
+      "input": {
+        "id": "whisper",
+        "label": "Designed American whisper",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "american_female",
+        "options": {
+          "instruct": "female, young adult, moderate pitch, american accent, whisper"
+        }
+      },
+      "audio_s": 4.48,
+      "sample_rate": 24000,
+      "gen_s": 1.718,
+      "vram_mib": 2223,
+      "file": "whisper.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that, I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.018,
+          "disgusted": 0.002,
+          "fearful": 0.01,
+          "happy": 0.607,
+          "neutral": 0.052,
+          "other": 0.002,
+          "sad": 0.298,
+          "surprised": 0.005,
+          "unk": 0.006
+        },
+        "rms": 0.0519
+      }
+    },
+    "events": {
+      "input": {
+        "id": "events",
+        "label": "Sigh and laughter",
+        "text": "[sigh] I thought I had lost the key. [laughter] It was in my other pocket the whole time.",
+        "voice": "american_male"
+      },
+      "audio_s": 5.32,
+      "sample_rate": 24000,
+      "gen_s": 0.763,
+      "vram_mib": 2261,
+      "file": "events.wav",
+      "check": {
+        "whisper": {
+          "text": "I thought I had lost the key. It was in my other pocket the whole time.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 1.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0712
+      }
+    },
+    "reference": {
+      "input": {
+        "id": "reference",
+        "label": "Synthetic reference voice",
+        "text": "The kettle is on. Come in and tell me everything.",
+        "voice": "american_male",
+        "options": {
+          "ref_audio": "/lab/out/showcase/kokoro/suspense.wav",
+          "ref_text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times."
+        }
+      },
+      "audio_s": 2.91,
+      "sample_rate": 24000,
+      "gen_s": 1.139,
+      "vram_mib": 2495,
+      "file": "reference.wav",
+      "check": {
+        "whisper": {
+          "text": "The kettle is on. Come in and tell me everything.",
+          "errors": 0,
+          "words": 10
+        },
+        "emotion2vec": {
+          "angry": 0.193,
+          "disgusted": 0.175,
+          "fearful": 0.002,
+          "happy": 0.0,
+          "neutral": 0.582,
+          "other": 0.013,
+          "sad": 0.035,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0371
+      }
+    },
+    "spanish": {
+      "input": {
+        "id": "spanish",
+        "label": "Spanish language mode",
+        "text": "Cuando se apagó el faro, oímos tres campanadas entre la niebla.",
+        "voice": "american_female",
+        "language": "es",
+        "options": {
+          "language": "es",
+          "instruct": "female, young adult, moderate pitch"
+        }
+      },
+      "audio_s": 3.96,
+      "sample_rate": 24000,
+      "gen_s": 0.656,
+      "vram_mib": 2495,
+      "file": "spanish.wav",
+      "check": {
+        "whisper": {
+          "text": "Cuando se apagó el faro oímos tres campanadas entre la niebla.",
+          "language": "es"
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0832
+      }
+    }
+  },
+  "device": "cuda",
+  "load_s": 10.14
+}

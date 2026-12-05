@@ -43,8 +43,8 @@ class Worker:
         self.close()
         raise RuntimeError(f"{self.id}: no answer (crashed or timed out)")
 
-    def say(self, text, voice, out):
-        self.process.stdin.write(json.dumps({"text": text, "voice": voice, "out": out}) + "\n")
+    def say(self, text, voice, out, **options):
+        self.process.stdin.write(json.dumps({"text": text, "voice": voice, "out": os.fspath(out), "options": options}) + "\n")
         self.process.stdin.flush()
         reply = self.read(900)
         if not reply.get("ok"):

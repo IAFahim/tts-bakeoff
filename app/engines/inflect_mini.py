@@ -16,12 +16,19 @@ def load():
     sys.modules["inflect_mini_cli"] = release
     spec.loader.exec_module(release)
     release.verify(ROOT)
-    cli, runtime, enhancer = release.load_selected("mini", DEVICE, runtime="cuda-source" if DEVICE == "cuda" else "canonical", root=ROOT)
+    runtime_name = "cuda-source" if DEVICE == "cuda" else "canonical"
+    cli, runtime, _ = release.load_selected("mini", DEVICE, runtime=runtime_name, root=ROOT)
     runtime[3].set_num_threads(THREADS)
     normalize = cli.load_numeric(ROOT / "baseline")
+    enhancer = None
 
-    def synth(text, voice):
-        raw, _ = release.render(cli.prepare_text(text, normalize, "conservative"), voice, runtime, enhancer, 42, "PCM_16")
+    def synth(text, voice, enhance=False):
+        nonlocal enhancer
+        if enhance and enhancer is None:
+            optional = release.load_module(ROOT / "selected_mini.py", "_release_optional_api")
+            enhancer = optional.Native48Enhancer(ROOT, DEVICE)
+        raw, _ = release.render(cli.prepare_text(text, normalize, "conservative"), voice, runtime,
+                                enhancer if enhance else None, 42, "PCM_16")
         samples, rate = soundfile.read(io.BytesIO(raw), dtype="float32")
         return wav_bytes(samples, rate)
 

@@ -1,0 +1,201 @@
+{
+  "id": "phonon31",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "Zoey"
+      },
+      "audio_s": 5.12,
+      "sample_rate": 24000,
+      "gen_s": 0.502,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it. The whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.001,
+          "neutral": 0.98,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.018
+        },
+        "rms": 0.0795
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "Easton"
+      },
+      "audio_s": 5.36,
+      "sample_rate": 24000,
+      "gen_s": 0.303,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.999,
+          "unk": 0.0
+        },
+        "rms": 0.0685
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "Zoey"
+      },
+      "audio_s": 5.84,
+      "sample_rate": 24000,
+      "gen_s": 0.299,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait! The door is close in 10 seconds. Take my hand. We can still make it.",
+          "errors": 3,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.003,
+          "disgusted": 0.011,
+          "fearful": 0.002,
+          "happy": 0.012,
+          "neutral": 0.42,
+          "other": 0.008,
+          "sad": 0.003,
+          "surprised": 0.0,
+          "unk": 0.542
+        },
+        "rms": 0.0595
+      }
+    },
+    "stock": {
+      "input": {
+        "id": "stock",
+        "label": "Default-temperature reassurance",
+        "text": "It is all right. Take your time. I will wait right here until you are ready.",
+        "voice": "Zoey",
+        "options": {
+          "temperature": 0.3,
+          "seed": 42
+        }
+      },
+      "audio_s": 4.88,
+      "sample_rate": 24000,
+      "gen_s": 0.468,
+      "file": "stock.wav",
+      "check": {
+        "whisper": {
+          "text": "It is alright. Take your time. I will wait right here until you are ready.",
+          "errors": 2,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0827
+      }
+    },
+    "variation": {
+      "input": {
+        "id": "variation",
+        "label": "Higher temperature, same line",
+        "text": "It is all right. Take your time. I will wait right here until you are ready.",
+        "voice": "Zoey",
+        "options": {
+          "temperature": 0.65,
+          "seed": 42
+        }
+      },
+      "audio_s": 4.96,
+      "sample_rate": 24000,
+      "gen_s": 0.492,
+      "file": "variation.wav",
+      "check": {
+        "whisper": {
+          "text": "It is alright. Take your time. I will wait right here until you are ready.",
+          "errors": 2,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0828
+      }
+    },
+    "announcement": {
+      "input": {
+        "id": "announcement",
+        "label": "Numbers, units and timing",
+        "text": "Attention, please. Train 8 leaves at 7:35 p.m. The next stop is 12 kilometers away.",
+        "voice": "Easton"
+      },
+      "audio_s": 6.56,
+      "sample_rate": 24000,
+      "gen_s": 0.371,
+      "file": "announcement.wav",
+      "check": {
+        "whisper": {
+          "text": "Attention, please. Train 8 leaves at 7.35pm. The next stop is 12 kilometers away.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.001,
+          "happy": 0.001,
+          "neutral": 0.994,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.003,
+          "unk": 0.001
+        },
+        "rms": 0.0682
+      }
+    }
+  },
+  "device": "cpu",
+  "load_s": 0.16
+}

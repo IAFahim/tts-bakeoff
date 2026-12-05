@@ -24,21 +24,21 @@ def load():
         raise RuntimeError("onnxruntime did not start on the GPU")
     one = lambda value: np.array([value], dtype=np.float32)
 
-    def sentence(text, voice):
+    def sentence(text, voice, speed, pitch_shift, pitch_range):
         phones = dizione.phonemize(text)
         audio = session.run(None, {
             "tokens": np.array([phones.ids], dtype=np.int64),
             "stress": np.array([phones.stress], dtype=np.int64),
             "voice": np.array([VOICE_IDS[voice]], dtype=np.int64),
-            "speed": one(1.0),
-            "pitch_shift": one(0.0),
-            "pitch_range": one(1.0),
+            "speed": one(speed),
+            "pitch_shift": one(pitch_shift),
+            "pitch_range": one(pitch_range),
         })[0]
         audio = np.asarray(audio).reshape(-1)
         return audio * min(1.0, 0.99 / max(float(np.abs(audio).max()), 1e-9))
 
-    def synth(text, voice):
+    def synth(text, voice, speed=1.0, pitch_shift=0.0, pitch_range=1.0):
         parts = [part if part[-1] in ".!?" else part + "." for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part]
-        return wav_bytes(np.concatenate([sentence(part, voice) for part in parts]), 24000)
+        return wav_bytes(np.concatenate([sentence(part, voice, speed, pitch_shift, pitch_range) for part in parts]), 24000)
 
     return synth

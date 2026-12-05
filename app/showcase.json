@@ -1,0 +1,646 @@
+{
+  "scenes": [
+    {
+      "id": "delight",
+      "label": "Delight",
+      "text": "We made it! The whole room is on its feet. Come on, they're calling your name!"
+    },
+    {
+      "id": "suspense",
+      "label": "Suspense",
+      "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times."
+    },
+    {
+      "id": "urgency",
+      "label": "Urgency",
+      "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!"
+    }
+  ],
+  "models": {
+    "kokoro": {
+      "device": "cuda",
+      "note": "Kokoro voices at 1.0× for dialogue. Try 0.82× for a slower read.",
+      "clips": [
+        {
+          "id": "slow",
+          "label": "Slow narrator, same line",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "am_michael",
+          "options": {
+            "speed": 0.82
+          }
+        },
+        {
+          "id": "fast",
+          "label": "Fast narrator, same line",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "am_michael",
+          "options": {
+            "speed": 1.18
+          }
+        }
+      ]
+    },
+    "paradee": {
+      "device": "cpu",
+      "note": "INT8 ONNX at 1.0× on CPU. The French sample uses ff_siwis.",
+      "clips": [
+        {
+          "id": "slow",
+          "label": "Slow narrator, same line",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "am_puck",
+          "options": {
+            "speed": 0.82
+          }
+        },
+        {
+          "id": "fast",
+          "label": "Fast narrator, same line",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "am_puck",
+          "options": {
+            "speed": 1.18
+          }
+        },
+        {
+          "id": "french",
+          "label": "French radio line",
+          "text": "Bonsoir ! La fête commence dans dix minutes. Venez danser avec nous !",
+          "voice": "ff_siwis",
+          "language": "fr"
+        }
+      ]
+    },
+    "ming": {
+      "device": "cuda",
+      "note": "Built-in IP voices for character reads. FREEFORM takes the direction in a separate instruction.",
+      "clips": [
+        {
+          "id": "excited",
+          "label": "Excited direction",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "freeform",
+          "options": {
+            "task": "FREEFORM",
+            "instruction": "Say this with contagious joy, as if you just won a competition. Sound bright and energetic."
+          }
+        },
+        {
+          "id": "sad",
+          "label": "Sad direction",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "freeform",
+          "options": {
+            "task": "FREEFORM",
+            "instruction": "Speak slowly in a subdued, sorrowful voice, as if you are saying goodbye to a place you loved."
+          }
+        },
+        {
+          "id": "whisper",
+          "label": "Whisper direction",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "freeform",
+          "options": {
+            "task": "FREEFORM",
+            "instruction": "Speak in a close, breathy whisper. Keep the volume low and leave a pause between sentences."
+          }
+        },
+        {
+          "id": "events",
+          "label": "Built-in voice with a sigh cue",
+          "text": "I looked everywhere. [Sigh] The key was in my pocket.",
+          "voice": "UK_George",
+          "options": {
+            "max_decode_steps": 280
+          }
+        },
+        {
+          "id": "spanish",
+          "label": "Spanish language mode",
+          "text": "Cuando se apagó el faro, oímos tres campanadas entre la niebla.",
+          "voice": "multilingual",
+          "language": "es",
+          "options": {
+            "task": "MULTILINGUAL",
+            "language_id": "es"
+          }
+        }
+      ]
+    },
+    "pocket": {
+      "device": "cuda",
+      "note": "Cache the Alba and Marius speaker states. Use a short reference WAV for a custom voice.",
+      "clips": [
+        {
+          "id": "stock",
+          "label": "Built-in voice comparison",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "marius"
+        },
+        {
+          "id": "reference",
+          "label": "Synthetic reference voice",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "/lab/out/showcase/kokoro/suspense.wav"
+        }
+      ]
+    },
+    "phonon40": {
+      "device": "cpu",
+      "note": "Q8, temperature 0.30 for the stock take. The 0.65 take explores sampling variation.",
+      "clips": [
+        {
+          "id": "stock",
+          "label": "Default-temperature reassurance",
+          "text": "It is all right. Take your time. I will wait right here until you are ready.",
+          "voice": "Zoey",
+          "options": {
+            "temperature": 0.3,
+            "seed": 42
+          }
+        },
+        {
+          "id": "variation",
+          "label": "Higher temperature, same line",
+          "text": "It is all right. Take your time. I will wait right here until you are ready.",
+          "voice": "Zoey",
+          "options": {
+            "temperature": 0.65,
+            "seed": 42
+          }
+        },
+        {
+          "id": "announcement",
+          "label": "Numbers, units and timing",
+          "text": "Attention, please. Train 8 leaves at 7:35 p.m. The next stop is 12 kilometers away.",
+          "voice": "Easton"
+        }
+      ]
+    },
+    "audio8": {
+      "device": "cuda",
+      "note": "BF16 service. Seed 7, temperature 0.70, top-p 0.90 and top-k 50 for the stock take.",
+      "clips": [
+        {
+          "id": "stock",
+          "label": "Seed 7, temperature 0.7",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "seed-7",
+          "options": {
+            "temperature": 0.7,
+            "top_p": 0.9,
+            "top_k": 50
+          }
+        },
+        {
+          "id": "cool",
+          "label": "Seed 7, temperature 0.5",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "seed-7",
+          "options": {
+            "temperature": 0.5,
+            "top_p": 0.9,
+            "top_k": 50
+          }
+        },
+        {
+          "id": "reference",
+          "label": "Synthetic reference voice",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "seed-7",
+          "options": {
+            "ref_audio": "/lab/out/showcase/kokoro/suspense.wav",
+            "ref_text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times."
+          }
+        }
+      ]
+    },
+    "tinyvoca": {
+      "device": "cpu",
+      "note": "CPU ONNX. Speed 1.0, pitch shift 0 and pitch range 1.0 for ordinary speech.",
+      "clips": [
+        {
+          "id": "restrained",
+          "label": "Lower pitch and narrower range",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "M2",
+          "options": {
+            "speed": 0.9,
+            "pitch_shift": -0.116,
+            "pitch_range": 0.8
+          }
+        },
+        {
+          "id": "animated",
+          "label": "Higher pitch and wider range",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "M2",
+          "options": {
+            "speed": 1.1,
+            "pitch_shift": 0.116,
+            "pitch_range": 1.25
+          }
+        }
+      ]
+    },
+    "inflect_micro": {
+      "device": "cuda",
+      "note": "Micro core, seed 42 and conservative number normalization.",
+      "clips": [
+        {
+          "id": "announcement",
+          "label": "Numbers and formatting",
+          "text": "Room 214. The balance is $19.50, and checkout is at 11:30 a.m.",
+          "voice": "cassidy"
+        },
+        {
+          "id": "monologue",
+          "label": "Narration with pauses",
+          "text": "When the music stopped, no one moved. A single candle burned by the window, and the letter on the table was still sealed.",
+          "voice": "mark"
+        }
+      ]
+    },
+    "nano": {
+      "device": "cuda",
+      "note": "24 kHz English, seed 0 and speed 1.0. Rate samples use the same voice and text.",
+      "clips": [
+        {
+          "id": "slow",
+          "label": "Slow narrator, same line",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "am_michael",
+          "options": {
+            "speed": 0.82
+          }
+        },
+        {
+          "id": "fast",
+          "label": "Fast narrator, same line",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "am_michael",
+          "options": {
+            "speed": 1.18
+          }
+        }
+      ]
+    },
+    "phonon31": {
+      "device": "cpu",
+      "note": "Q8, temperature 0.30 for the stock take. The 0.65 take explores sampling variation.",
+      "clips": [
+        {
+          "id": "stock",
+          "label": "Default-temperature reassurance",
+          "text": "It is all right. Take your time. I will wait right here until you are ready.",
+          "voice": "Zoey",
+          "options": {
+            "temperature": 0.3,
+            "seed": 42
+          }
+        },
+        {
+          "id": "variation",
+          "label": "Higher temperature, same line",
+          "text": "It is all right. Take your time. I will wait right here until you are ready.",
+          "voice": "Zoey",
+          "options": {
+            "temperature": 0.65,
+            "seed": 42
+          }
+        },
+        {
+          "id": "announcement",
+          "label": "Numbers, units and timing",
+          "text": "Attention, please. Train 8 leaves at 7:35 p.m. The next stop is 12 kilometers away.",
+          "voice": "Easton"
+        }
+      ]
+    },
+    "inflect_mini": {
+      "device": "cuda",
+      "note": "Native 24 kHz on CUDA for narration, optional 48 kHz enhancement, and a CPU event renderer.",
+      "clips": [
+        {
+          "id": "announcement",
+          "label": "Numbers and formatting",
+          "text": "Room 214. The balance is $19.50, and checkout is at 11:30 a.m.",
+          "voice": "cassidy"
+        },
+        {
+          "id": "monologue",
+          "label": "Narration with pauses",
+          "text": "When the music stopped, no one moved. A single candle burned by the window, and the letter on the table was still sealed.",
+          "voice": "mark"
+        },
+        {
+          "id": "events",
+          "label": "Cassidy with gasp and laugh",
+          "text": "Wait a second. [gasp] You built this for me? [laugh] I love it!",
+          "voice": "cassidy",
+          "runner": "inflect_events"
+        },
+        {
+          "id": "monologue-48k",
+          "label": "Same narration with 48 kHz enhancement",
+          "text": "When the music stopped, no one moved. A single candle burned by the window, and the letter on the table was still sealed.",
+          "voice": "mark",
+          "options": {
+            "enhance": true
+          }
+        }
+      ]
+    },
+    "reverb": {
+      "device": "cuda",
+      "note": "FP32, speed 1.0 for the preset. The reference supplies the cloned voice and delivery.",
+      "clips": [
+        {
+          "id": "stock",
+          "label": "Preset voice comparison",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "en_male_narrator_1",
+          "options": {
+            "seed": 42
+          }
+        },
+        {
+          "id": "reference",
+          "label": "Synthetic reference voice",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "en_male_narrator_1",
+          "options": {
+            "seed": 42,
+            "ref_audio": "/lab/out/showcase/kokoro/suspense.wav",
+            "ref_text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times."
+          }
+        },
+        {
+          "id": "slow",
+          "label": "Slower preset delivery",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "en_male_narrator_1",
+          "options": {
+            "speed": 0.84,
+            "seed": 42
+          }
+        },
+        {
+          "id": "spanish",
+          "label": "Spanish with the narrator preset",
+          "text": "Cuando se apagó el faro, oímos tres campanadas entre la niebla.",
+          "voice": "en_male_narrator_1",
+          "language": "es",
+          "options": {
+            "language": "es",
+            "seed": 42
+          }
+        }
+      ]
+    },
+    "s2pro": {
+      "device": "cuda",
+      "note": "Q8_0 GGUF, 2,048-token context, seed 1. Inline tags steer delivery and speaker switches.",
+      "clips": [
+        {
+          "id": "plain",
+          "label": "No direction, same line",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "excited",
+          "label": "Excited direction",
+          "text": "[excited] Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "sad",
+          "label": "Sad direction",
+          "text": "[sad] Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "whisper",
+          "label": "Whisper direction",
+          "text": "[whisper] Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "dialogue",
+          "label": "Two speakers with live direction",
+          "text": "<|speaker:0|> [sigh] I left the map on the train. <|speaker:1|> Relax, I made a spare. [laughing] I knew this would happen.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "reference",
+          "label": "Synthetic reference voice",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "speaker_0",
+          "options": {
+            "ref_audio": "/lab/out/showcase/kokoro/suspense.wav",
+            "n_predict": 250,
+            "seed": 42
+          }
+        },
+        {
+          "id": "station-scene",
+          "label": "Three-character station scene",
+          "text": "<|speaker:0|> [whisper] The station is empty. Did you see the lights go out? <|speaker:1|> [nervous] One by one. Then I heard a key turn. <|speaker:2|> [calm] That was me. I came back for the tickets. <|speaker:0|> [laughing] Next time, knock first! We nearly left without you.",
+          "voice": "speaker_0"
+        }
+      ]
+    },
+    "veena": {
+      "device": "cuda",
+      "note": "BF16, temperature 0.40, top-p 0.90, repetition penalty 1.05 and seed 42.",
+      "clips": [
+        {
+          "id": "hindi",
+          "label": "Hindi storyteller",
+          "text": "आज रात जब बत्ती चली गई, तो बच्चों ने खिड़की से आसमान देखा। इतने सारे तारे उन्होंने पहले कभी नहीं देखे थे।",
+          "voice": "kavya",
+          "language": "hi"
+        },
+        {
+          "id": "code-mix",
+          "label": "Hindi and English, temperature 0.4",
+          "text": "सुनो, the last train is about to leave. जल्दी करो, we still have time!",
+          "voice": "agastya",
+          "language": "hi",
+          "options": {
+            "temperature": 0.4
+          }
+        },
+        {
+          "id": "code-mix-warm",
+          "label": "Hindi and English, temperature 0.65",
+          "text": "सुनो, the last train is about to leave. जल्दी करो, we still have time!",
+          "voice": "agastya",
+          "language": "hi",
+          "options": {
+            "temperature": 0.65
+          }
+        }
+      ]
+    },
+    "libra": {
+      "device": "cuda",
+      "note": "CUDA, seed 0. Use named styles with pace and inline sound tags as needed.",
+      "clips": [
+        {
+          "id": "excited",
+          "label": "Excited",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "nina",
+          "options": {
+            "style": "excited",
+            "pace": "fast"
+          }
+        },
+        {
+          "id": "sad",
+          "label": "Sad",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "nina",
+          "options": {
+            "style": "sad",
+            "pace": "slow"
+          }
+        },
+        {
+          "id": "whisper",
+          "label": "Whispering",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "nina",
+          "options": {
+            "style": "whispering"
+          }
+        },
+        {
+          "id": "events",
+          "label": "Sigh and laugh in context",
+          "text": "<sigh> I thought I had lost the key. <laugh> It was in my other pocket the whole time.",
+          "voice": "bob",
+          "options": {
+            "style": "wry"
+          }
+        },
+        {
+          "id": "french",
+          "label": "French narration",
+          "text": "Quand le phare s’est éteint, nous avons entendu trois coups de cloche dans le brouillard.",
+          "voice": "nina",
+          "language": "fr",
+          "options": {
+            "lang": "fr",
+            "style": "dramatic"
+          }
+        }
+      ]
+    },
+    "omnivoice": {
+      "device": "cuda",
+      "note": "FP16 with SDPA and explicit voice attributes or a synthetic reference. The delight take uses seed 43.",
+      "clips": [
+        {
+          "id": "designed",
+          "label": "Designed British storyteller",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "american_female",
+          "options": {
+            "instruct": "female, middle-aged, low pitch, british accent"
+          }
+        },
+        {
+          "id": "whisper",
+          "label": "Designed American whisper",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "american_female",
+          "options": {
+            "instruct": "female, young adult, moderate pitch, american accent, whisper"
+          }
+        },
+        {
+          "id": "events",
+          "label": "Sigh and laughter",
+          "text": "[sigh] I thought I had lost the key. [laughter] It was in my other pocket the whole time.",
+          "voice": "american_male"
+        },
+        {
+          "id": "reference",
+          "label": "Synthetic reference voice",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "american_male",
+          "options": {
+            "ref_audio": "/lab/out/showcase/kokoro/suspense.wav",
+            "ref_text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times."
+          }
+        },
+        {
+          "id": "spanish",
+          "label": "Spanish language mode",
+          "text": "Cuando se apagó el faro, oímos tres campanadas entre la niebla.",
+          "voice": "american_female",
+          "language": "es",
+          "options": {
+            "language": "es",
+            "instruct": "female, young adult, moderate pitch"
+          }
+        }
+      ],
+      "scene_options": {
+        "delight": {
+          "seed": 43
+        }
+      }
+    },
+    "drama3": {
+      "device": "cuda",
+      "voices": [
+        "speaker_0",
+        "speaker_1"
+      ],
+      "note": "Q4_K_M, 4,096-token context, CPU MoE offload, GPU expert cache 0 MiB and seed 1.",
+      "clips": [
+        {
+          "id": "plain",
+          "label": "No direction, same line",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "excited",
+          "label": "Excited direction",
+          "text": "[excited] Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "sad",
+          "label": "Sad direction",
+          "text": "[sad] Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "whispers",
+          "label": "Whisper direction",
+          "text": "[whispers] Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "dialogue",
+          "label": "Two speakers with live direction",
+          "text": "<|speaker:0|> [sighs] Tell me you brought the map. <|speaker:1|> [laughs] Better. I brought the person who drew it.",
+          "voice": "speaker_0"
+        },
+        {
+          "id": "station-scene",
+          "label": "Three-character station scene",
+          "text": "<|speaker:0|> [whispers] The station is empty. Did you see the lights go out? <|speaker:1|> [nervous] One by one. Then I heard a key turn. <|speaker:2|> [calm] That was me. I came back for the tickets. <|speaker:0|> [laughs] Next time, knock first! We nearly left without you.",
+          "voice": "speaker_0"
+        }
+      ]
+    }
+  }
+}

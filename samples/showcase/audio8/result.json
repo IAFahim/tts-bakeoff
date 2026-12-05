@@ -1,0 +1,212 @@
+{
+  "id": "audio8",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "seed-7"
+      },
+      "audio_s": 5.619,
+      "sample_rate": 44100,
+      "gen_s": 8.74,
+      "vram_mib": 1987,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.966,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.032
+        },
+        "rms": 0.1764
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "seed-42"
+      },
+      "audio_s": 8.22,
+      "sample_rate": 44100,
+      "gen_s": 6.64,
+      "vram_mib": 1989,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell, three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.002,
+          "disgusted": 0.012,
+          "fearful": 0.021,
+          "happy": 0.059,
+          "neutral": 0.14,
+          "other": 0.0,
+          "sad": 0.41,
+          "surprised": 0.176,
+          "unk": 0.18
+        },
+        "rms": 0.0821
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "seed-7"
+      },
+      "audio_s": 6.223,
+      "sample_rate": 44100,
+      "gen_s": 5.09,
+      "vram_mib": 1991,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait! The doors close in 10 seconds. Take my hand. We can still make it.",
+          "errors": 1,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.001,
+          "happy": 0.001,
+          "neutral": 0.96,
+          "other": 0.0,
+          "sad": 0.001,
+          "surprised": 0.0,
+          "unk": 0.037
+        },
+        "rms": 0.1486
+      }
+    },
+    "stock": {
+      "input": {
+        "id": "stock",
+        "label": "Seed 7, temperature 0.7",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "seed-7",
+        "options": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "top_k": 50
+        }
+      },
+      "audio_s": 5.805,
+      "sample_rate": 44100,
+      "gen_s": 4.6,
+      "vram_mib": 1991,
+      "file": "stock.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.137,
+          "other": 0.0,
+          "sad": 0.862,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.047
+      }
+    },
+    "cool": {
+      "input": {
+        "id": "cool",
+        "label": "Seed 7, temperature 0.5",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "seed-7",
+        "options": {
+          "temperature": 0.5,
+          "top_p": 0.9,
+          "top_k": 50
+        }
+      },
+      "audio_s": 5.526,
+      "sample_rate": 44100,
+      "gen_s": 4.41,
+      "vram_mib": 1991,
+      "file": "cool.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.008,
+          "other": 0.0,
+          "sad": 0.991,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0823
+      }
+    },
+    "reference": {
+      "input": {
+        "id": "reference",
+        "label": "Synthetic reference voice",
+        "text": "The kettle is on. Come in and tell me everything.",
+        "voice": "seed-7",
+        "options": {
+          "ref_audio": "/lab/out/showcase/kokoro/suspense.wav",
+          "ref_text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times."
+        }
+      },
+      "audio_s": 3.251,
+      "sample_rate": 44100,
+      "gen_s": 3.7,
+      "vram_mib": 1991,
+      "file": "reference.wav",
+      "check": {
+        "whisper": {
+          "text": "The kettle is on. Come in and tell me everything.",
+          "errors": 0,
+          "words": 10
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.006,
+          "fearful": 0.001,
+          "happy": 0.0,
+          "neutral": 0.045,
+          "other": 0.025,
+          "sad": 0.922,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0413
+      }
+    }
+  },
+  "device": "cuda"
+}

@@ -12,11 +12,11 @@ def load():
     torch.set_num_threads(THREADS)
     pipes = {}
 
-    def synth(text, voice):
+    def synth(text, voice, speed=1.0):
         lang = voice[0]
         if lang not in pipes:
             pipes[lang] = KPipeline(lang_code=lang, repo_id=REPO, model=model)
-        parts = [result.audio for result in pipes[lang](text, voice=f"{ROOT}/voices/{voice}.pt")]
+        parts = [result.audio for result in pipes[lang](text, voice=f"{ROOT}/voices/{voice}.pt", speed=speed)]
         return wav_bytes(torch.cat(parts).cpu().numpy(), 24000)
 
     return synth

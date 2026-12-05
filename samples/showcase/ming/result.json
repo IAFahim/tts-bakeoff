@@ -1,0 +1,282 @@
+{
+  "id": "ming",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "US_Emma"
+      },
+      "audio_s": 4.6,
+      "sample_rate": 44100,
+      "gen_s": 3.344,
+      "vram_mib": 3135,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name.",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.001,
+          "neutral": 0.999,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0558
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "UK_George"
+      },
+      "audio_s": 6.3,
+      "sample_rate": 44100,
+      "gen_s": 3.232,
+      "vram_mib": 3135,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell three times.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.002,
+          "neutral": 0.605,
+          "other": 0.0,
+          "sad": 0.001,
+          "surprised": 0.392,
+          "unk": 0.0
+        },
+        "rms": 0.0528
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "US_Emma"
+      },
+      "audio_s": 5.1,
+      "sample_rate": 44100,
+      "gen_s": 2.702,
+      "vram_mib": 3135,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait, the doors close in 10 seconds. Take my hand, we can still make it.",
+          "errors": 1,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0528
+      }
+    },
+    "excited": {
+      "input": {
+        "id": "excited",
+        "label": "Excited direction",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "freeform",
+        "options": {
+          "task": "FREEFORM",
+          "instruction": "Say this with contagious joy, as if you just won a competition. Sound bright and energetic."
+        }
+      },
+      "audio_s": 5.7,
+      "sample_rate": 44100,
+      "gen_s": 3.912,
+      "vram_mib": 3107,
+      "file": "excited.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that! I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.99,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.001,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.008
+        },
+        "rms": 0.0853
+      }
+    },
+    "sad": {
+      "input": {
+        "id": "sad",
+        "label": "Sad direction",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "freeform",
+        "options": {
+          "task": "FREEFORM",
+          "instruction": "Speak slowly in a subdued, sorrowful voice, as if you are saying goodbye to a place you loved."
+        }
+      },
+      "audio_s": 5.6,
+      "sample_rate": 44100,
+      "gen_s": 2.875,
+      "vram_mib": 3107,
+      "file": "sad.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.003,
+          "fearful": 0.001,
+          "happy": 0.013,
+          "neutral": 0.813,
+          "other": 0.001,
+          "sad": 0.048,
+          "surprised": 0.0,
+          "unk": 0.119
+        },
+        "rms": 0.0714
+      }
+    },
+    "whisper": {
+      "input": {
+        "id": "whisper",
+        "label": "Whisper direction",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "freeform",
+        "options": {
+          "task": "FREEFORM",
+          "instruction": "Speak in a close, breathy whisper. Keep the volume low and leave a pause between sentences."
+        }
+      },
+      "audio_s": 5.9,
+      "sample_rate": 44100,
+      "gen_s": 3.09,
+      "vram_mib": 3107,
+      "file": "whisper.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 1.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0629
+      }
+    },
+    "events": {
+      "input": {
+        "id": "events",
+        "label": "Built-in voice with a sigh cue",
+        "text": "I looked everywhere. [Sigh] The key was in my pocket.",
+        "voice": "UK_George",
+        "options": {
+          "max_decode_steps": 280
+        }
+      },
+      "audio_s": 3.3,
+      "sample_rate": 44100,
+      "gen_s": 2.473,
+      "vram_mib": 3133,
+      "file": "events.wav",
+      "check": {
+        "whisper": {
+          "text": "I looked everywhere. A key was in my pocket.",
+          "errors": 1,
+          "words": 9
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.998,
+          "other": 0.0,
+          "sad": 0.002,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0522
+      }
+    },
+    "spanish": {
+      "input": {
+        "id": "spanish",
+        "label": "Spanish language mode",
+        "text": "Cuando se apagó el faro, oímos tres campanadas entre la niebla.",
+        "voice": "multilingual",
+        "language": "es",
+        "options": {
+          "task": "MULTILINGUAL",
+          "language_id": "es"
+        }
+      },
+      "audio_s": 3.9,
+      "sample_rate": 44100,
+      "gen_s": 2.017,
+      "vram_mib": 3225,
+      "file": "spanish.wav",
+      "check": {
+        "whisper": {
+          "text": "Cuando se apagó el faro oímos tres campanadas entre la niebla.",
+          "language": "es"
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 1.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0847
+      }
+    }
+  },
+  "device": "cuda",
+  "load_s": 9.36
+}

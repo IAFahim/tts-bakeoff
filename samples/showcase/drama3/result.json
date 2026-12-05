@@ -1,0 +1,294 @@
+{
+  "id": "drama3",
+  "clips": {
+    "delight": {
+      "input": {
+        "id": "delight",
+        "label": "Delight",
+        "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+        "voice": "speaker_0"
+      },
+      "audio_s": 5.898,
+      "sample_rate": 44100,
+      "gen_s": 6.157,
+      "vram_mib": 6649,
+      "file": "delight.wav",
+      "check": {
+        "whisper": {
+          "text": "We made it! The whole room is on its feet! Come on! They're calling your name!",
+          "errors": 0,
+          "words": 16
+        },
+        "emotion2vec": {
+          "angry": 1.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0816
+      }
+    },
+    "suspense": {
+      "input": {
+        "id": "suspense",
+        "label": "Suspense",
+        "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+        "voice": "speaker_1"
+      },
+      "audio_s": 9.567,
+      "sample_rate": 44100,
+      "gen_s": 8.351,
+      "vram_mib": 6653,
+      "file": "suspense.wav",
+      "check": {
+        "whisper": {
+          "text": "House went dark. Then, through the fog, someone rang the bell... three times.",
+          "errors": 2,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.001,
+          "disgusted": 0.008,
+          "fearful": 0.178,
+          "happy": 0.0,
+          "neutral": 0.014,
+          "other": 0.001,
+          "sad": 0.792,
+          "surprised": 0.004,
+          "unk": 0.001
+        },
+        "rms": 0.0622
+      }
+    },
+    "urgency": {
+      "input": {
+        "id": "urgency",
+        "label": "Urgency",
+        "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+        "voice": "speaker_0"
+      },
+      "audio_s": 5.248,
+      "sample_rate": 44100,
+      "gen_s": 5.188,
+      "vram_mib": 6653,
+      "file": "urgency.wav",
+      "check": {
+        "whisper": {
+          "text": "Wait! The door's closing ten seconds! Take my hand! We can still make it!",
+          "errors": 2,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 1.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0395
+      }
+    },
+    "plain": {
+      "input": {
+        "id": "plain",
+        "label": "No direction, same line",
+        "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "speaker_0"
+      },
+      "audio_s": 6.966,
+      "sample_rate": 44100,
+      "gen_s": 6.466,
+      "vram_mib": 6681,
+      "file": "plain.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that! I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.002,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.998,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.1205
+      }
+    },
+    "excited": {
+      "input": {
+        "id": "excited",
+        "label": "Excited direction",
+        "text": "[excited] Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "speaker_0"
+      },
+      "audio_s": 7.245,
+      "sample_rate": 44100,
+      "gen_s": 6.778,
+      "vram_mib": 6681,
+      "file": "excited.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that! I never thought we'd see this day! The room is finally ours!",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.12,
+          "disgusted": 0.048,
+          "fearful": 0.001,
+          "happy": 0.268,
+          "neutral": 0.001,
+          "other": 0.003,
+          "sad": 0.0,
+          "surprised": 0.001,
+          "unk": 0.557
+        },
+        "rms": 0.1167
+      }
+    },
+    "sad": {
+      "input": {
+        "id": "sad",
+        "label": "Sad direction",
+        "text": "[sad] Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "speaker_0"
+      },
+      "audio_s": 8.545,
+      "sample_rate": 44100,
+      "gen_s": 7.645,
+      "vram_mib": 6681,
+      "file": "sad.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 0.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 1.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0197
+      }
+    },
+    "whispers": {
+      "input": {
+        "id": "whispers",
+        "label": "Whisper direction",
+        "text": "[whispers] Look at that. I never thought we'd see this day. The room is finally ours.",
+        "voice": "speaker_0"
+      },
+      "audio_s": 7.523,
+      "sample_rate": 44100,
+      "gen_s": 6.938,
+      "vram_mib": 6681,
+      "file": "whispers.wav",
+      "check": {
+        "whisper": {
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "errors": 0,
+          "words": 15
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.001,
+          "fearful": 0.001,
+          "happy": 0.002,
+          "neutral": 0.001,
+          "other": 0.002,
+          "sad": 0.993,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0039
+      }
+    },
+    "dialogue": {
+      "input": {
+        "id": "dialogue",
+        "label": "Two speakers with live direction",
+        "text": "<|speaker:0|> [sighs] Tell me you brought the map. <|speaker:1|> [laughs] Better. I brought the person who drew it.",
+        "voice": "speaker_0"
+      },
+      "audio_s": 8.313,
+      "sample_rate": 44100,
+      "gen_s": 7.603,
+      "vram_mib": 6681,
+      "file": "dialogue.wav",
+      "check": {
+        "whisper": {
+          "text": "Tell me you brought the map. Better. I brought the person who drew it.",
+          "errors": 0,
+          "words": 14
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.0,
+          "fearful": 0.0,
+          "happy": 1.0,
+          "neutral": 0.0,
+          "other": 0.0,
+          "sad": 0.0,
+          "surprised": 0.0,
+          "unk": 0.0
+        },
+        "rms": 0.0677
+      }
+    },
+    "station-scene": {
+      "input": {
+        "id": "station-scene",
+        "label": "Three-character station scene",
+        "text": "<|speaker:0|> [whispers] The station is empty. Did you see the lights go out? <|speaker:1|> [nervous] One by one. Then I heard a key turn. <|speaker:2|> [calm] That was me. I came back for the tickets. <|speaker:0|> [laughs] Next time, knock first! We nearly left without you.",
+        "voice": "speaker_0"
+      },
+      "audio_s": 21.13,
+      "sample_rate": 44100,
+      "gen_s": 17.662,
+      "vram_mib": 6683,
+      "file": "station-scene.wav",
+      "check": {
+        "whisper": {
+          "text": "The station is empty. Did you see the lights go out? One by one. Then I heard a key turn. That was me. I came back for the tickets. Next time, knock first. We nearly left without you.",
+          "errors": 0,
+          "words": 38
+        },
+        "emotion2vec": {
+          "angry": 0.0,
+          "disgusted": 0.279,
+          "fearful": 0.045,
+          "happy": 0.376,
+          "neutral": 0.001,
+          "other": 0.014,
+          "sad": 0.269,
+          "surprised": 0.002,
+          "unk": 0.014
+        },
+        "rms": 0.0471
+      }
+    }
+  },
+  "device": "cuda"
+}

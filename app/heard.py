@@ -40,11 +40,25 @@ def pieces(samples, rate=16000):
     return [samples[a:b] for a, b in zip(cuts, cuts[1:] + [len(samples)])]
 
 
-def transcribe(samples):
-    features = processor(samples, sampling_rate=16000, return_tensors="pt").input_features
-    with torch.inference_mode():
-        tokens = model.generate(features.to("cuda", torch.float16), forced_decoder_ids=processor.get_decoder_prompt_ids(language="en", task="transcribe"), max_new_tokens=200)
-    return processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
+class Transcriber:
+    def __init__(self):
+        self.processor = WhisperProcessor.from_pretrained(ROOT)
+        self.model = WhisperForConditionalGeneration.from_pretrained(ROOT, torch_dtype=torch.float16).to("cuda").eval()
+
+    def __call__(self, samples, language="en"):
+        features = self.processor(samples, sampling_rate=16000, return_tensors="pt").input_features
+        prompt = self.processor.get_decoder_prompt_ids(language=language, task="transcribe")
+        with torch.inference_mode():
+            tokens = self.model.generate(features.to("cuda", torch.float16), forced_decoder_ids=prompt, max_new_tokens=200)
+        return self.processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
+
+    def check_english(self, samples, expected_text):
+        expected = words(expected_text)
+        tries = [self(samples)]
+        if errors(expected, words(tries[0])):
+            tries.append(" ".join(self(piece) for piece in pieces(samples)))
+        text = min(tries, key=lambda item: errors(expected, words(item)))
+        return {"text": text, "errors": errors(expected, words(text)), "words": len(expected)}
 
 
 def audio(path):
@@ -55,30 +69,26 @@ def audio(path):
     return torchaudio.functional.resample(torch.from_numpy(data), rate, 16000).numpy()
 
 
-processor = WhisperProcessor.from_pretrained(ROOT)
-model = WhisperForConditionalGeneration.from_pretrained(ROOT, torch_dtype=torch.float16).to("cuda").eval()
+def main():
+    transcribe = Transcriber()
+    for entry in CONFIG["models"]:
+        folder = f"/lab/out/samples/{entry['id']}"
+        try:
+            with open(f"{folder}/result.json") as saved:
+                clips = json.load(saved)["clips"]
+        except OSError:
+            continue
+        heard = {clip["file"]: transcribe.check_english(audio(f"{folder}/{clip['file']}"), CONFIG["sentences"][clip["sentence"] - 1])
+                 for clip in clips}
+        with open(f"{folder}/heard.json", "w") as out:
+            json.dump(heard, out, indent=1)
+        wrong = sum(item["errors"] for item in heard.values())
+        total = sum(item["words"] for item in heard.values())
+        print(entry["id"], f"{wrong}/{total} words differ", flush=True)
+        for name, item in heard.items():
+            if item["errors"] > 2:
+                print("   ", name, "->", item["text"][:150])
 
-for entry in CONFIG["models"]:
-    folder = f"/lab/out/samples/{entry['id']}"
-    try:
-        with open(f"{folder}/result.json") as saved:
-            clips = json.load(saved)["clips"]
-    except OSError:
-        continue
-    heard = {}
-    for clip in clips:
-        samples = audio(f"{folder}/{clip['file']}")
-        expected = words(CONFIG["sentences"][clip["sentence"] - 1])
-        tries = [transcribe(samples)]
-        if errors(expected, words(tries[0])):
-            tries.append(" ".join(transcribe(piece) for piece in pieces(samples)))
-        text = min(tries, key=lambda item: errors(expected, words(item)))
-        heard[clip["file"]] = {"text": text, "errors": errors(expected, words(text)), "words": len(expected)}
-    with open(f"{folder}/heard.json", "w") as out:
-        json.dump(heard, out, indent=1)
-    wrong = sum(item["errors"] for item in heard.values())
-    total = sum(item["words"] for item in heard.values())
-    print(entry["id"], f"{wrong}/{total} words differ", flush=True)
-    for name, item in heard.items():
-        if item["errors"] > 2:
-            print("   ", name, "->", item["text"][:150])
+
+if __name__ == "__main__":
+    main()

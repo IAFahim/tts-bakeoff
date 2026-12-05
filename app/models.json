@@ -43,7 +43,7 @@
      ]},
     {"id": "libra", "title": "Libra TTS 0.3B", "repo": "Ekam/Libra-TTS", "license": "Apache-2.0", "devices": ["cuda", "cpu"], "python": "/lab/venvs/libra/bin/python", "voices": ["nina", "bob"],
      "fetch": [{"repo": "Ekam/Libra-TTS", "revision": "a29b9e64155bffd08966f180502ca412cb358c92", "dir": "libra", "allow": ["config.json", "tokenizer.json", "model.safetensors", "codec.safetensors", "frontend/*", "onnx/*"]}]},
-    {"id": "omnivoice", "title": "OmniVoice 0.6B", "repo": "k2-fsa/OmniVoice", "license": "Apache-2.0", "devices": ["cuda", "cpu"], "python": "/lab/venvs/omnivoice/bin/python", "voices": ["american_female", "american_male"],
+    {"id": "omnivoice", "title": "OmniVoice 0.6B", "repo": "k2-fsa/OmniVoice", "license": "CC-BY-NC weights, Apache-2.0 code", "devices": ["cuda", "cpu"], "python": "/lab/venvs/omnivoice/bin/python", "voices": ["american_female", "american_male"],
      "fetch": [{"repo": "k2-fsa/OmniVoice", "revision": "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1", "dir": "omnivoice", "allow": ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "chat_template.jinja", "audio_tokenizer/*"]}]}
   ],
   "listeners": [

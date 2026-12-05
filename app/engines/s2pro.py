@@ -1,10 +1,12 @@
 import atexit
+import base64
 import ctypes
 import subprocess
 import time
 import urllib.request
 import json
 import os
+from pathlib import Path
 
 from . import DEVICE, THREADS
 
@@ -40,8 +42,16 @@ def load():
     else:
         raise RuntimeError("llama-server did not start")
 
-    def synth(text, voice):
-        body = json.dumps({"input": f"<|speaker:{voice.split('_')[-1]}|>{text}", "n_predict": 1000, "seed": 1}).encode()
+    def synth(text, voice, seed=1, n_predict=1000, ref_audio=None, ref_text=None):
+        prompt = text
+        if ref_audio is None and not text.startswith("<|speaker:"):
+            prompt = f"<|speaker:{voice.split('_')[-1]}|>{text}"
+        payload = {"input": prompt, "n_predict": n_predict, "seed": seed}
+        if ref_audio is not None:
+            payload["speaker_ref_b64"] = base64.b64encode(Path(ref_audio).read_bytes()).decode("ascii")
+            if ref_text is not None:
+                payload["speaker_ref_text"] = ref_text
+        body = json.dumps(payload).encode()
         request = urllib.request.Request(BASE + "/tts", body, {"Content-Type": "application/json"})
         return urllib.request.urlopen(request, timeout=600).read()
 

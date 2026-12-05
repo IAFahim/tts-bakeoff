@@ -11,7 +11,7 @@ def load():
     for name, voice_id in VOICE_FILES.items():
         model.add_voice(name, f"{ROOT}/catalog/voices/{voice_id}.safetensors")
 
-    def synth(text, voice):
-        return wav_bytes(model.synth(text, voice=voice), model.sample_rate)
+    def synth(text, voice, temperature=None, seed=None):
+        return wav_bytes(model.synth(text, voice=voice, temperature=temperature, seed=seed), model.sample_rate)
 
     return synth

@@ -57,7 +57,7 @@ for line in sys.stdin:
     ask = json.loads(line)
     try:
         started = time.perf_counter()
-        audio = synth(ask["text"], ask["voice"])
+        audio = synth(ask["text"], ask["voice"], **ask.get("options", {}))
         took = time.perf_counter() - started
         if isinstance(audio, dict):
             send({"ok": True, "gen_s": round(took, 3), **audio, **memory()})
