@@ -138,6 +138,44 @@ def drama3_section():
     return "\n".join(out)
 
 
+def velvetvoice_section():
+    path = ROOT / "other-models" / "velvetvoice.json"
+    if not path.exists():
+        return ""
+    data = json.loads(path.read_text())
+    lines = [
+        "\n## VelvetVoice\n",
+        f"VelvetVoice by {data['author']} uses CC BY 4.0 model weights and Apache-2.0 code. [Source and license]({data['source']})\n",
+        f"{data['recommendation']} [Model card]({data['model_card']}) · [Raw results](other-models/velvetvoice.json)\n",
+        "Warm timing is the median of three batch-one runs of sentence 1. Streaming is measured separately at 24 kHz. "
+        "Peak GPU memory is PyTorch reserved memory during the full run, including batches of up to eight.\n",
+        "| Bundle | Device | Output | Warm time | Speech per second | First stream chunk | Peak GPU memory | Word edits across 8 clips |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for config in data["configurations"]:
+        checks = [clip["check"]["whisper"] for clip in config["clips"]]
+        edits = sum(check["errors"] for check in checks)
+        words = sum(check["words"] for check in checks)
+        vram = f"{config['peak_vram_mib']:,} MiB" if "peak_vram_mib" in config else "—"
+        lines.append(
+            f"| {config['bundle'].title()} | {NAMES[config['device']]} | {config['sample_rate'] // 1000} kHz "
+            f"| {config['warm_median_s']:.4f} s | {config['rtfx']:.2f}x "
+            f"| {config['stream']['first_chunk_s'] * 1000:.0f} ms | {vram} | {edits} / {words} |"
+        )
+    lines.append("\nThe three voice-design takes use identical text. The math demo's word count includes differences in how Whisper formats numerals.\n")
+    lines.append("| Demo | Play | Whisper word edits | Emotion2vec label |")
+    lines.append("|---|---|---|---|")
+    for clip in data["showcase"]["clips"].values():
+        check = clip["check"]
+        score = check["emotion2vec"]
+        emotion = max(score, key=score.get).replace("unk", "unknown")
+        label = clip["input"]["label"]
+        path = f"samples/velvetvoice/{clip['file']}"
+        lines.append(f"| {label} | [play]({path}) | {check['whisper']['errors']} | {emotion} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def other_models_section():
     summary_path = ROOT / "other-models" / "summary.json"
     if not summary_path.exists():
@@ -145,6 +183,7 @@ def other_models_section():
     summary = json.loads(summary_path.read_text())
     groups = [
         ("llms", "LLMs"),
+        ("vlms", "Vision-language models"),
         ("stt", "Speech-to-Text (STT / ASR)"),
         ("embeddings", "Embeddings"),
         ("duplex", "Full-Duplex Audio Control"),
@@ -266,6 +305,7 @@ Everything ran inside a limit of 6 of the box's 12 CPU threads, with the existin
 |---|---|---|---|---|---|---|---|
 {newline.join(load_rows)}
 {drama3_section()}
+{velvetvoice_section()}
 {emotion_text}
 ## Failures
 

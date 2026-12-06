@@ -136,6 +136,39 @@ The 44.1 kHz mono samples below use `--moe-cache-mib 0`.
 [Play the two-speaker dialogue with sigh and laugh tags](samples/drama3/multi_tags.wav)
 
 
+## VelvetVoice
+
+VelvetVoice by Yatharth Sharma uses CC BY 4.0 model weights and Apache-2.0 code. [Source and license](https://github.com/ysharma3501/VelvetVoice/tree/5207936520146cd2501cfb238fc994652a57f8fc)
+
+Mini at 24 kHz on CUDA was the fastest tested setting at 92.92× real time and had zero Whisper word edits across the eight clips. Small at 24 kHz recovered all words on CPU. The expressive demos use Small with 48 kHz enhancement. [Model card](https://huggingface.co/YatharthS/VelvetVoice) · [Raw results](other-models/velvetvoice.json)
+
+Warm timing is the median of three batch-one runs of sentence 1. Streaming is measured separately at 24 kHz. Peak GPU memory is PyTorch reserved memory during the full run, including batches of up to eight.
+
+| Bundle | Device | Output | Warm time | Speech per second | First stream chunk | Peak GPU memory | Word edits across 8 clips |
+|---|---|---|---|---|---|---|---|
+| Mini | CPU | 24 kHz | 0.3117 s | 16.68x | 28 ms | — | 2 / 134 |
+| Mini | CPU | 48 kHz | 0.3615 s | 14.37x | 28 ms | — | 2 / 134 |
+| Mini | GPU | 24 kHz | 0.0560 s | 92.92x | 65 ms | 1,458 MiB | 0 / 134 |
+| Mini | GPU | 48 kHz | 0.0601 s | 86.40x | 66 ms | 1,524 MiB | 0 / 134 |
+| Small | CPU | 24 kHz | 0.3903 s | 13.94x | 38 ms | — | 0 / 134 |
+| Small | CPU | 48 kHz | 0.4851 s | 11.21x | 44 ms | — | 0 / 134 |
+| Small | GPU | 24 kHz | 0.0672 s | 83.35x | 64 ms | 1,664 MiB | 1 / 134 |
+| Small | GPU | 48 kHz | 0.0728 s | 76.96x | 69 ms | 1,732 MiB | 1 / 134 |
+
+The three voice-design takes use identical text. The math demo's word count includes differences in how Whisper formats numerals.
+
+| Demo | Play | Whisper word edits | Emotion2vec label |
+|---|---|---|---|
+| Delight | [play](samples/velvetvoice/delight.wav) | 0 | neutral |
+| Suspense | [play](samples/velvetvoice/suspense.wav) | 0 | neutral |
+| Urgency | [play](samples/velvetvoice/urgency.wav) | 3 | neutral |
+| Synthetic reference voice | [play](samples/velvetvoice/reference.wav) | 0 | sad |
+| Neural normalization of math notation | [play](samples/velvetvoice/math.wav) | 8 | neutral |
+| Bright and fast | [play](samples/velvetvoice/bright.wav) | 0 | happy |
+| Sad and slow | [play](samples/velvetvoice/sad.wav) | 0 | neutral |
+| Fearful and restrained | [play](samples/velvetvoice/tense.wav) | 0 | happy |
+
+
 ## Emotion listener
 
 [emotion2vec+ large](https://huggingface.co/emotion2vec/emotion2vec_plus_large) does not speak. It hears a clip and names an emotion. Same model as iic/emotion2vec_plus_large (ModelScope), same model.pt SHA-256. License: FunASR Model License 1.1 (ModelScope page says Apache-2.0).

@@ -1,0 +1,1632 @@
+{
+  "model_card": "https://huggingface.co/YatharthS/VelvetVoice",
+  "author": "Yatharth Sharma",
+  "license": {
+    "weights": "CC BY 4.0",
+    "code": "Apache-2.0"
+  },
+  "weight_revision": "6f00ac82c9e6035f69c069e7031ad3013116f39a",
+  "source": "https://github.com/ysharma3501/VelvetVoice/tree/5207936520146cd2501cfb238fc994652a57f8fc",
+  "runtime": {
+    "velvet_tts": "0.7.0",
+    "gpu": "RTX 3060 12 GB",
+    "cpu": "Ryzen 5 8500G",
+    "normalizer": "llama-cpp-python 0.3.38 on CPU"
+  },
+  "recommendation": "Mini at 24 kHz on CUDA was the fastest tested setting at 92.92× real time and had zero Whisper word edits across the eight clips. Small at 24 kHz recovered all words on CPU. The expressive demos use Small with 48 kHz enhancement.",
+  "configurations": [
+    {
+      "bundle": "mini",
+      "device": "cpu",
+      "codec": "24k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.4005,
+      "sample_rate": 24000,
+      "first_s": 0.486,
+      "warm_times_s": [
+        0.3117,
+        0.2799,
+        0.3137
+      ],
+      "warm_median_s": 0.3117,
+      "audio_s": 5.2,
+      "rtfx": 16.68,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.2,
+          "wall_s": 0.3307,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1114
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 6.4,
+          "wall_s": 0.4049,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30 p.m. on March 14, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1048
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.16,
+          "wall_s": 0.2642,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.1065
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 6.48,
+          "wall_s": 0.3555,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped for sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 2,
+              "words": 21
+            },
+            "rms": 0.1134
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.48,
+          "wall_s": 0.2535,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0343
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 4.96,
+          "wall_s": 0.2832,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0277
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 3.52,
+          "wall_s": 0.2225,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0431
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 4.88,
+          "wall_s": 0.2592,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0401
+          }
+        }
+      ],
+      "batches": {},
+      "stream": {
+        "first_chunk_s": 0.0275,
+        "chunks": 17,
+        "total_s": 0.3774,
+        "sample_rate": 24000
+      },
+      "process_rss_mib": 967
+    },
+    {
+      "bundle": "mini",
+      "device": "cpu",
+      "codec": "48k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.3512,
+      "sample_rate": 48000,
+      "first_s": 0.7412,
+      "warm_times_s": [
+        0.3572,
+        0.3615,
+        0.3651
+      ],
+      "warm_median_s": 0.3615,
+      "audio_s": 5.1947,
+      "rtfx": 14.37,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.1947,
+          "wall_s": 0.3613,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1115
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 6.4,
+          "wall_s": 0.4748,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30 p.m. on March 14, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1048
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.16,
+          "wall_s": 0.2899,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.1066
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 6.4747,
+          "wall_s": 0.4469,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped for sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 2,
+              "words": 21
+            },
+            "rms": 0.1135
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.48,
+          "wall_s": 0.3096,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0343
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 4.96,
+          "wall_s": 0.3442,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0277
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 3.52,
+          "wall_s": 0.2832,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0431
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 4.8747,
+          "wall_s": 0.3415,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0401
+          }
+        }
+      ],
+      "batches": {},
+      "stream": {
+        "first_chunk_s": 0.0284,
+        "chunks": 17,
+        "total_s": 0.3778,
+        "sample_rate": 24000
+      },
+      "process_rss_mib": 1096
+    },
+    {
+      "bundle": "mini",
+      "device": "cuda",
+      "codec": "24k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.2572,
+      "sample_rate": 24000,
+      "first_s": 0.8466,
+      "warm_times_s": [
+        0.0581,
+        0.0559,
+        0.056
+      ],
+      "warm_median_s": 0.056,
+      "audio_s": 5.2,
+      "rtfx": 92.92,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.2,
+          "wall_s": 0.0974,
+          "check": {
+            "whisper": {
+              "text": "Hello. This is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1006
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 6.4,
+          "wall_s": 0.0681,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30 p.m. on March 14, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1047
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.0,
+          "wall_s": 0.0492,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.105
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 5.92,
+          "wall_s": 0.0619,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.1107
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.24,
+          "wall_s": 0.0949,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0369
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 5.2,
+          "wall_s": 0.0536,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30 p.m. on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0267
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 3.36,
+          "wall_s": 0.0438,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0404
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 4.88,
+          "wall_s": 0.0549,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0388
+          }
+        }
+      ],
+      "batches": {
+        "1": {
+          "median_s": 0.0531,
+          "audio_s": 5.2,
+          "aggregate_rtfx": 98.0
+        },
+        "4": {
+          "median_s": 0.1134,
+          "audio_s": 22.56,
+          "aggregate_rtfx": 198.96
+        },
+        "8": {
+          "median_s": 0.1517,
+          "audio_s": 45.28,
+          "aggregate_rtfx": 298.54
+        }
+      },
+      "stream": {
+        "first_chunk_s": 0.0652,
+        "chunks": 17,
+        "total_s": 0.2298,
+        "sample_rate": 24000
+      },
+      "peak_vram_mib": 1458,
+      "process_rss_mib": 1660
+    },
+    {
+      "bundle": "mini",
+      "device": "cuda",
+      "codec": "48k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.2098,
+      "sample_rate": 48000,
+      "first_s": 0.9787,
+      "warm_times_s": [
+        0.0606,
+        0.0601,
+        0.06
+      ],
+      "warm_median_s": 0.0601,
+      "audio_s": 5.1947,
+      "rtfx": 86.4,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.1947,
+          "wall_s": 0.0999,
+          "check": {
+            "whisper": {
+              "text": "Hello. This is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1007
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 6.4,
+          "wall_s": 0.076,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30 p.m. on March 14, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1048
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.0,
+          "wall_s": 0.055,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.105
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 5.92,
+          "wall_s": 0.0711,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.1107
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.2347,
+          "wall_s": 0.1122,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0369
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 5.1947,
+          "wall_s": 0.0581,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30 p.m. on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0267
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 3.36,
+          "wall_s": 0.0523,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0405
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 4.8747,
+          "wall_s": 0.0711,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0388
+          }
+        }
+      ],
+      "batches": {
+        "1": {
+          "median_s": 0.0592,
+          "audio_s": 5.1947,
+          "aggregate_rtfx": 87.77
+        },
+        "4": {
+          "median_s": 0.1304,
+          "audio_s": 22.5547,
+          "aggregate_rtfx": 172.99
+        },
+        "8": {
+          "median_s": 0.1856,
+          "audio_s": 45.28,
+          "aggregate_rtfx": 244.01
+        }
+      },
+      "stream": {
+        "first_chunk_s": 0.0663,
+        "chunks": 17,
+        "total_s": 0.215,
+        "sample_rate": 24000
+      },
+      "peak_vram_mib": 1524,
+      "process_rss_mib": 1947
+    },
+    {
+      "bundle": "small",
+      "device": "cpu",
+      "codec": "24k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.377,
+      "sample_rate": 24000,
+      "first_s": 0.4976,
+      "warm_times_s": [
+        0.3789,
+        0.3903,
+        0.3937
+      ],
+      "warm_median_s": 0.3903,
+      "audio_s": 5.44,
+      "rtfx": 13.94,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.44,
+          "wall_s": 0.3934,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1163
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 5.92,
+          "wall_s": 0.4786,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1117
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.8,
+          "wall_s": 0.3438,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0962
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 6.0,
+          "wall_s": 0.573,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.1254
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.8,
+          "wall_s": 0.3316,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.043
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 4.8,
+          "wall_s": 0.33,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0419
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.0,
+          "wall_s": 0.2837,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.041
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 5.52,
+          "wall_s": 0.3897,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0504
+          }
+        }
+      ],
+      "batches": {},
+      "stream": {
+        "first_chunk_s": 0.0381,
+        "chunks": 17,
+        "total_s": 0.4437,
+        "sample_rate": 24000
+      },
+      "process_rss_mib": 1094
+    },
+    {
+      "bundle": "small",
+      "device": "cpu",
+      "codec": "48k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.3647,
+      "sample_rate": 48000,
+      "first_s": 0.7631,
+      "warm_times_s": [
+        0.4852,
+        0.4819,
+        0.4851
+      ],
+      "warm_median_s": 0.4851,
+      "audio_s": 5.44,
+      "rtfx": 11.21,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.44,
+          "wall_s": 0.5111,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1164
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 5.92,
+          "wall_s": 0.6703,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1117
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.8,
+          "wall_s": 0.4823,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0963
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 5.9947,
+          "wall_s": 0.6487,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.1255
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.8,
+          "wall_s": 0.4604,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.043
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 4.8,
+          "wall_s": 0.4628,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0419
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.0,
+          "wall_s": 0.3955,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.041
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 5.5147,
+          "wall_s": 0.5372,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0505
+          }
+        }
+      ],
+      "batches": {},
+      "stream": {
+        "first_chunk_s": 0.0439,
+        "chunks": 17,
+        "total_s": 0.5076,
+        "sample_rate": 24000
+      },
+      "process_rss_mib": 1224
+    },
+    {
+      "bundle": "small",
+      "device": "cuda",
+      "codec": "24k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.2484,
+      "sample_rate": 24000,
+      "first_s": 0.3876,
+      "warm_times_s": [
+        0.0678,
+        0.0672,
+        0.0646
+      ],
+      "warm_median_s": 0.0672,
+      "audio_s": 5.6,
+      "rtfx": 83.35,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.6,
+          "wall_s": 0.1063,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1167
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 6.48,
+          "wall_s": 0.0786,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1057
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 5.12,
+          "wall_s": 0.0661,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0952
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 6.32,
+          "wall_s": 0.0742,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.1193
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.88,
+          "wall_s": 0.1073,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0507
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 4.8,
+          "wall_s": 0.0629,
+          "check": {
+            "whisper": {
+              "text": "The meeting moves to 3.30 p.m. on March 14th, so we have about 45 minutes left.",
+              "errors": 1,
+              "words": 17
+            },
+            "rms": 0.0302
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.24,
+          "wall_s": 0.0579,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0353
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 5.44,
+          "wall_s": 0.0707,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0427
+          }
+        }
+      ],
+      "batches": {
+        "1": {
+          "median_s": 0.067,
+          "audio_s": 5.6,
+          "aggregate_rtfx": 83.61
+        },
+        "4": {
+          "median_s": 0.1425,
+          "audio_s": 22.88,
+          "aggregate_rtfx": 160.51
+        },
+        "8": {
+          "median_s": 0.2092,
+          "audio_s": 45.36,
+          "aggregate_rtfx": 216.79
+        }
+      },
+      "stream": {
+        "first_chunk_s": 0.0641,
+        "chunks": 18,
+        "total_s": 0.2289,
+        "sample_rate": 24000
+      },
+      "peak_vram_mib": 1664,
+      "process_rss_mib": 1715
+    },
+    {
+      "bundle": "small",
+      "device": "cuda",
+      "codec": "48k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4,
+      "torch": "2.9.1+cu128",
+      "load_s": 0.2605,
+      "sample_rate": 48000,
+      "first_s": 0.805,
+      "warm_times_s": [
+        0.0735,
+        0.0725,
+        0.0728
+      ],
+      "warm_median_s": 0.0728,
+      "audio_s": 5.6,
+      "rtfx": 76.96,
+      "clips": [
+        {
+          "file": "anna-1.wav",
+          "voice": "anna",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 5.6,
+          "wall_s": 0.1167,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1168
+          }
+        },
+        {
+          "file": "anna-2.wav",
+          "voice": "anna",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 6.4747,
+          "wall_s": 0.1294,
+          "check": {
+            "whisper": {
+              "text": "The meeting moved to 3.30pm on March 14th, so we have about 45 minutes left.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.1058
+          }
+        },
+        {
+          "file": "anna-3.wav",
+          "voice": "anna",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 5.12,
+          "wall_s": 0.074,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0953
+          }
+        },
+        {
+          "file": "anna-4.wav",
+          "voice": "anna",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 6.3147,
+          "wall_s": 0.0819,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.1194
+          }
+        },
+        {
+          "file": "marius-1.wav",
+          "voice": "marius",
+          "sentence": 1,
+          "text": "Hello! This is a test of a small speech model running on our own machine at home.",
+          "audio_s": 4.8747,
+          "wall_s": 0.1219,
+          "check": {
+            "whisper": {
+              "text": "Hello, this is a test of a small speech model running on our own machine at home.",
+              "errors": 0,
+              "words": 17
+            },
+            "rms": 0.0508
+          }
+        },
+        {
+          "file": "marius-2.wav",
+          "voice": "marius",
+          "sentence": 2,
+          "text": "The meeting moved to 3:30 pm on March 14th, so we have about 45 minutes left.",
+          "audio_s": 4.8,
+          "wall_s": 0.0718,
+          "check": {
+            "whisper": {
+              "text": "The meeting moves to 3.30 p.m. on March 14th, so we have about 45 minutes left.",
+              "errors": 1,
+              "words": 17
+            },
+            "rms": 0.0302
+          }
+        },
+        {
+          "file": "marius-3.wav",
+          "voice": "marius",
+          "sentence": 3,
+          "text": "Wait, are you serious? I really thought you had forgotten my birthday!",
+          "audio_s": 4.2347,
+          "wall_s": 0.074,
+          "check": {
+            "whisper": {
+              "text": "Wait, are you serious? I really thought you had forgotten my birthday.",
+              "errors": 0,
+              "words": 12
+            },
+            "rms": 0.0353
+          }
+        },
+        {
+          "file": "marius-4.wav",
+          "voice": "marius",
+          "sentence": 4,
+          "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+          "audio_s": 5.44,
+          "wall_s": 0.0783,
+          "check": {
+            "whisper": {
+              "text": "The rain stopped just before sunrise, and for a long while nobody in the old house wanted to say a word.",
+              "errors": 0,
+              "words": 21
+            },
+            "rms": 0.0427
+          }
+        }
+      ],
+      "batches": {
+        "1": {
+          "median_s": 0.0695,
+          "audio_s": 5.6,
+          "aggregate_rtfx": 80.59
+        },
+        "4": {
+          "median_s": 0.1582,
+          "audio_s": 22.88,
+          "aggregate_rtfx": 144.64
+        },
+        "8": {
+          "median_s": 0.2405,
+          "audio_s": 45.36,
+          "aggregate_rtfx": 188.63
+        }
+      },
+      "stream": {
+        "first_chunk_s": 0.0686,
+        "chunks": 18,
+        "total_s": 0.2452,
+        "sample_rate": 24000
+      },
+      "peak_vram_mib": 1732,
+      "process_rss_mib": 2005
+    }
+  ],
+  "showcase": {
+    "id": "velvet",
+    "device": "cuda",
+    "config": {
+      "bundle": "small",
+      "codec": "48k",
+      "flow_gain": 1.0,
+      "seed": 42,
+      "cpu_threads": 4
+    },
+    "clips": {
+      "delight": {
+        "input": {
+          "id": "delight",
+          "label": "Delight",
+          "text": "We made it! The whole room is on its feet. Come on, they're calling your name!",
+          "voice": "anna"
+        },
+        "file": "delight.wav",
+        "sample_rate": 48000,
+        "audio_s": 5.28,
+        "gen_s": 0.1179,
+        "check": {
+          "whisper": {
+            "text": "We made it! The whole room is on its feet. Come on, they're calling your name.",
+            "errors": 0,
+            "words": 16
+          },
+          "rms": 0.1276,
+          "emotion2vec": {
+            "angry": 0.0,
+            "disgusted": 0.0,
+            "fearful": 0.0,
+            "happy": 0.0,
+            "neutral": 0.998,
+            "other": 0.0,
+            "sad": 0.0,
+            "surprised": 0.0,
+            "unk": 0.002
+          }
+        }
+      },
+      "suspense": {
+        "input": {
+          "id": "suspense",
+          "label": "Suspense",
+          "text": "The lighthouse went dark. Then, through the fog, someone rang the bell. Three times.",
+          "voice": "marius"
+        },
+        "file": "suspense.wav",
+        "sample_rate": 48000,
+        "audio_s": 4.3947,
+        "gen_s": 0.1084,
+        "check": {
+          "whisper": {
+            "text": "The lighthouse went dark then through the fog someone rang the bell three times",
+            "errors": 0,
+            "words": 14
+          },
+          "rms": 0.0341,
+          "emotion2vec": {
+            "angry": 0.001,
+            "disgusted": 0.002,
+            "fearful": 0.001,
+            "happy": 0.004,
+            "neutral": 0.896,
+            "other": 0.0,
+            "sad": 0.002,
+            "surprised": 0.001,
+            "unk": 0.094
+          }
+        }
+      },
+      "urgency": {
+        "input": {
+          "id": "urgency",
+          "label": "Urgency",
+          "text": "Wait! The doors close in ten seconds. Take my hand. We can still make it!",
+          "voice": "anna"
+        },
+        "file": "urgency.wav",
+        "sample_rate": 48000,
+        "audio_s": 5.28,
+        "gen_s": 0.1094,
+        "check": {
+          "whisper": {
+            "text": "Wait! The door is closed in ten seconds. Take my hand. We can still make it.",
+            "errors": 3,
+            "words": 15
+          },
+          "rms": 0.099,
+          "emotion2vec": {
+            "angry": 0.0,
+            "disgusted": 0.0,
+            "fearful": 0.0,
+            "happy": 0.0,
+            "neutral": 0.999,
+            "other": 0.0,
+            "sad": 0.001,
+            "surprised": 0.0,
+            "unk": 0.0
+          }
+        }
+      },
+      "reference": {
+        "input": {
+          "id": "reference",
+          "label": "Synthetic reference voice",
+          "text": "The kettle is on. Come in and tell me everything.",
+          "voice": "/lab/out/showcase/kokoro/suspense.wav"
+        },
+        "file": "reference.wav",
+        "sample_rate": 48000,
+        "audio_s": 3.4347,
+        "gen_s": 0.129,
+        "check": {
+          "whisper": {
+            "text": "The kettle is on. Come in and tell me everything.",
+            "errors": 0,
+            "words": 10
+          },
+          "rms": 0.0314,
+          "emotion2vec": {
+            "angry": 0.007,
+            "disgusted": 0.138,
+            "fearful": 0.007,
+            "happy": 0.001,
+            "neutral": 0.092,
+            "other": 0.231,
+            "sad": 0.499,
+            "surprised": 0.0,
+            "unk": 0.025
+          }
+        }
+      },
+      "math": {
+        "input": {
+          "id": "math",
+          "label": "Neural normalization of math notation",
+          "text": "For x in the half-open interval from minus three to five, the absolute value of two x minus one-half is less than or equal to ten point five when x is not zero.",
+          "voice": "anna",
+          "written_input": "For x ∈ [-3, 5), |2x - 1/2| ≤ 10.5 when x ≠ 0."
+        },
+        "file": "math.wav",
+        "sample_rate": 48000,
+        "audio_s": 10.6347,
+        "gen_s": 0.2201,
+        "check": {
+          "whisper": {
+            "text": "For x in the half open interval from minus 3 to 5, the absolute value of 2x minus 1 half is less than or equal to 10.5 when x is not 0.",
+            "errors": 8,
+            "words": 35
+          },
+          "rms": 0.0999,
+          "emotion2vec": {
+            "angry": 0.0,
+            "disgusted": 0.0,
+            "fearful": 0.0,
+            "happy": 0.0,
+            "neutral": 1.0,
+            "other": 0.0,
+            "sad": 0.0,
+            "surprised": 0.0,
+            "unk": 0.0
+          }
+        }
+      },
+      "bright": {
+        "input": {
+          "id": "bright",
+          "label": "Bright and fast",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "/work/out/designed-bright.wav",
+          "description": "A clear adult female narrator with a soft voice.",
+          "emotion": "happy",
+          "emotion_strength": 1.0,
+          "speed": 1.15,
+          "pitch": 1.5,
+          "selected_character": "emolia_c0570"
+        },
+        "file": "bright.wav",
+        "sample_rate": 48000,
+        "audio_s": 5.12,
+        "gen_s": 0.1396,
+        "check": {
+          "whisper": {
+            "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+            "errors": 0,
+            "words": 15
+          },
+          "rms": 0.0578,
+          "emotion2vec": {
+            "angry": 0.0,
+            "disgusted": 0.0,
+            "fearful": 0.0,
+            "happy": 1.0,
+            "neutral": 0.0,
+            "other": 0.0,
+            "sad": 0.0,
+            "surprised": 0.0,
+            "unk": 0.0
+          }
+        }
+      },
+      "sad": {
+        "input": {
+          "id": "sad",
+          "label": "Sad and slow",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "/work/out/designed-sad.wav",
+          "description": "A clear adult female narrator with a soft voice.",
+          "emotion": "sad",
+          "emotion_strength": 1.0,
+          "speed": 0.88,
+          "pitch": -1.5,
+          "selected_character": "emolia_c0570"
+        },
+        "file": "sad.wav",
+        "sample_rate": 48000,
+        "audio_s": 5.76,
+        "gen_s": 0.1452,
+        "check": {
+          "whisper": {
+            "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+            "errors": 0,
+            "words": 15
+          },
+          "rms": 0.0626,
+          "emotion2vec": {
+            "angry": 0.001,
+            "disgusted": 0.001,
+            "fearful": 0.0,
+            "happy": 0.113,
+            "neutral": 0.854,
+            "other": 0.001,
+            "sad": 0.007,
+            "surprised": 0.0,
+            "unk": 0.024
+          }
+        }
+      },
+      "tense": {
+        "input": {
+          "id": "tense",
+          "label": "Fearful and restrained",
+          "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+          "voice": "/work/out/designed-tense.wav",
+          "description": "A clear adult female narrator with a soft voice.",
+          "emotion": "fearful",
+          "emotion_strength": 1.0,
+          "speed": 0.96,
+          "pitch": -0.5,
+          "selected_character": "emolia_c0570"
+        },
+        "file": "tense.wav",
+        "sample_rate": 48000,
+        "audio_s": 5.6,
+        "gen_s": 0.1435,
+        "check": {
+          "whisper": {
+            "text": "Look at that. I never thought we'd see this day. The room is finally ours.",
+            "errors": 0,
+            "words": 15
+          },
+          "rms": 0.0542,
+          "emotion2vec": {
+            "angry": 0.0,
+            "disgusted": 0.0,
+            "fearful": 0.0,
+            "happy": 1.0,
+            "neutral": 0.0,
+            "other": 0.0,
+            "sad": 0.0,
+            "surprised": 0.0,
+            "unk": 0.0
+          }
+        }
+      }
+    },
+    "errors": {}
+  }
+}
