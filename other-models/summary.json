@@ -86,5 +86,17 @@
       "quality": "Passed test_streaming & test_listen_think; caught barge-in STOP=1.0 at 800 ms; silent WAIT=1.0",
       "file": "other-models/duplex-v0.json"
     }
+  ],
+  "vlms": [
+    {
+      "name": "Molmo3-4B",
+      "repo": "allenai/Molmo3-4B",
+      "license": "Apache-2.0",
+      "quant_or_scope": "MLX affine 4-bit, CUDA, batch 1, max 8 image crops",
+      "speed": "0.68 s OCR, 1.65 s 8-frame track, 4.50 s 24-frame track (warm medians)",
+      "memory": "3.70 GiB loaded, 7.47 GiB peak allocated",
+      "quality": "9/9 scored checks, structured 3D box, mask IoU 0.959, 24/24 frames tracked, [grounding preview](other-models/molmo3-grounding.png)",
+      "file": "other-models/molmo3.json"
+    }
   ]
 }

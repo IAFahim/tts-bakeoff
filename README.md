@@ -339,6 +339,12 @@ Benchmarked standalone on the same RTX 3060 12 GB + Ryzen 5 8500G machine (no se
 | [LFM3-1.7B-Looped (Q8_0 + DSpark)](https://huggingface.co/vaultpls/LFM3-1.7B-Looped) | Q8_0 (2.11 GB) + DSpark Q8_0 (0.35 GB), 128K ctx | DSpark OFF 125.0-134.7 tok/s; n-max 4: 186.7 prose (+38.6%), 379.0 JSON (+182.0%), 361.6 arith (+168.6%); n-max 6: 400.1 JSON (+197.7%) | 5,313 MiB peak VRAM (4,133 MiB OFF); 622 MiB RAM | Base checkpoint; passes 8K needle (Cobalt-Falcon-492) & arithmetic (41+37=78); missed 5-shot ARC gravity | LFM 1.0 (other) | [json](other-models/lfm3-loop.json) |
 | [KLM-1.6-Chat (99M)](https://huggingface.co/MinimaLabs/KLM-1.6-Chat) | 99M PyTorch GPU & CPU (4t) | GPU 32.0-47.0 tok/s (no-think 26.1-37.6); CPU 23.2 tok/s | 2,616 MiB peak VRAM (500 MiB loaded); 1,447 MiB RAM | Failed 7-turn tele-sales roleplay (repeats Turn-1 intro, hallucinates $20-$50 battery); valid tool JSON | Apache-2.0 | [json](other-models/klm.json) |
 
+### Vision-language models
+
+| Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |
+|---|---|---|---|---|---|---|
+| [Molmo3-4B](https://huggingface.co/allenai/Molmo3-4B) | MLX affine 4-bit, CUDA, batch 1, max 8 image crops | 0.68 s OCR, 1.65 s 8-frame track, 4.50 s 24-frame track (warm medians) | 3.70 GiB loaded, 7.47 GiB peak allocated | 9/9 scored checks, structured 3D box, mask IoU 0.959, 24/24 frames tracked, [grounding preview](other-models/molmo3-grounding.png) | Apache-2.0 | [json](other-models/molmo3.json) |
+
 ### Speech-to-Text (STT / ASR)
 
 | Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |
