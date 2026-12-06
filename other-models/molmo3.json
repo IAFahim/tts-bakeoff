@@ -14,15 +14,20 @@
       512,
       288
     ],
-    "warm_measurement": "One warm-up for each selected prompt and input shape, followed by three requests with fresh KV caches. Times include MLX-VLM input preparation, prefill, and generation and exclude structured-output decoding.",
+    "warm_measurement": "One warm-up for each selected prompt and input shape, followed by three requests with fresh KV caches. Times include MLX-VLM input preparation, prefill, and generation. The input media was already opened or decoded. Structured-output decoding is excluded.",
     "first_pass_measurement": "Single request per case. Several cases include first-use CUDA compilation and were recorded in separate processes.",
     "memory_measurement": "MLX allocator active bytes immediately after loading and peak allocated bytes per request. CUDA driver/context overhead is outside those readings.",
     "scope": "Small smoke-test suite for local capability and headroom. No aggregate visual accuracy or metric depth score is inferred.",
     "photo_fixture": "https://github.com/scikit-image/scikit-image/blob/v0.19.3/skimage/data/coffee.png",
     "grounding_preview": "molmo3-grounding.png"
   },
+  "references": {
+    "hardware_recommendations": "https://huggingface.co/allenai/Molmo3-8B#hardware-requirements",
+    "mlx_cuda_installation": "https://ml-explore.github.io/mlx/build/html/install.html",
+    "mlx_vlm_molmo3": "https://github.com/Blaizzy/mlx-vlm/blob/main/mlx_vlm/models/molmo3/README.md"
+  },
   "criteria": {
-    "photo_qa": "Names coffee or espresso and a spoon.",
+    "photo_qa": "Names a coffee drink and a spoon. Named coffee drinks are accepted at the coffee-category level.",
     "ocr": "Contains the four-character identifier A7K9.",
     "count": "Answers 3.",
     "point": "Exactly three structured points, with each target center within 32 pixels of a point.",
@@ -831,6 +836,817 @@
           }
         ]
       }
+    },
+    {
+      "model": "allenai/Molmo3-8B",
+      "checkpoint": "VisualInference/Molmo3-8B-MLX-4bit",
+      "config": {
+        "quantization": "MLX affine 4-bit, group size 64",
+        "image_max_crops": 8,
+        "device": "Device(gpu, 0)",
+        "batch_size": 1
+      },
+      "runtime": {
+        "mlx": "0.32.5",
+        "mlx_vlm": "0.8.3",
+        "gpu": "NVIDIA GeForce RTX 3060"
+      },
+      "load_s": 2.98,
+      "model_vram_mib": 6210.1,
+      "cases": {
+        "photo_qa": {
+          "prompt": "Name the drink and the utensil in this image in one short sentence.",
+          "max_new_tokens": 48,
+          "document": {
+            "text": "The image shows a cappuccino in a red cup with a silver spoon.",
+            "multi_modal": [],
+            "type": "text"
+          },
+          "input_tokens": 775,
+          "generated_tokens": 18,
+          "total_s": 44.561,
+          "prompt_tok_s": 18.72,
+          "decode_tok_s": 27.07,
+          "result": {
+            "pass": true
+          },
+          "peak_allocated_mib": 8338.7
+        },
+        "ocr": {
+          "prompt": "What is the four-character code printed in the image? Output only the code.",
+          "max_new_tokens": 24,
+          "document": {
+            "text": "A7K9",
+            "multi_modal": [],
+            "type": "text"
+          },
+          "input_tokens": 776,
+          "generated_tokens": 5,
+          "total_s": 1.199,
+          "prompt_tok_s": 839.93,
+          "decode_tok_s": 21.35,
+          "result": {
+            "pass": true
+          },
+          "peak_allocated_mib": 9029.6
+        },
+        "count": {
+          "prompt": "How many red circles are there? Answer with only a number.",
+          "max_new_tokens": 24,
+          "document": {
+            "text": "3",
+            "multi_modal": [],
+            "type": "text"
+          },
+          "input_tokens": 773,
+          "generated_tokens": 2,
+          "total_s": 1.158,
+          "prompt_tok_s": 786.48,
+          "decode_tok_s": 14.92,
+          "result": {
+            "pass": true
+          },
+          "peak_allocated_mib": 9029.6
+        },
+        "point": {
+          "prompt": "Point to each red circle.",
+          "max_new_tokens": 96,
+          "document": {
+            "text": "<points id=\"1\">red circle</points>",
+            "multi_modal": [
+              {
+                "coordinates": [
+                  {
+                    "mm_ix": 0,
+                    "x": 121.04347826086956,
+                    "y": 105.3913043478261,
+                    "x_norm": 0.23641304347826086,
+                    "y_norm": 0.27445652173913043
+                  },
+                  {
+                    "mm_ix": 0,
+                    "x": 390.95652173913044,
+                    "y": 151.30434782608694,
+                    "x_norm": 0.7635869565217391,
+                    "y_norm": 0.39402173913043476
+                  },
+                  {
+                    "mm_ix": 0,
+                    "x": 165.56521739130434,
+                    "y": 301.5652173913044,
+                    "x_norm": 0.3233695652173913,
+                    "y_norm": 0.7853260869565218
+                  }
+                ],
+                "label": "red circle",
+                "confidence": 0.9997198398341425,
+                "ordered": false,
+                "type": "points",
+                "grounding_id": 1,
+                "text": "<points coords=\"<|PATCH_339|><|SUBPATCH_0|><|LOC_14|>1<|PATCH_420|><|SUBPATCH_1|><|LOC_0|>2<|PATCH_617|><|SUBPATCH_0|><|LOC_12|>3<|PATCH_32768|>\">red circle</points>"
+              }
+            ],
+            "type": "text"
+          },
+          "input_tokens": 766,
+          "generated_tokens": 24,
+          "total_s": 5.899,
+          "prompt_tok_s": 853.9,
+          "decode_tok_s": 4.84,
+          "result": {
+            "pass": true,
+            "found": 3,
+            "matched": 3,
+            "distance_px_to_nearest_prediction": [
+              1.74,
+              1.66,
+              1.62
+            ]
+          },
+          "peak_allocated_mib": 9029.6
+        },
+        "mask": {
+          "prompt": "Segment the blue rectangle.",
+          "max_new_tokens": 96,
+          "document": {
+            "text": "<seg id=\"1\">blue rectangle</seg>",
+            "multi_modal": [
+              {
+                "masks": [
+                  {
+                    "size": [
+                      384,
+                      512
+                    ],
+                    "counts": "edT45Q2NQNO`9;mGHdN6]94hGClN5M4^9W2N2O000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001O0000O1000000000000000000000000000000000000000000000000000000000000000000000000000000000000001O000OV2bM`D1i;MSib0"
+                  }
+                ],
+                "label": "blue rectangle",
+                "mm_ids": null,
+                "confidence": 0.9999102808287716,
+                "type": "segmentation",
+                "grounding_id": 1,
+                "text": "<seg coords=\"<|PATCH_605|><|MASK|><|PATCH_32768|>\">blue rectangle</seg>"
+              }
+            ],
+            "type": "text"
+          },
+          "input_tokens": 765,
+          "generated_tokens": 14,
+          "total_s": 8.689,
+          "prompt_tok_s": 801.72,
+          "decode_tok_s": 1.82,
+          "result": {
+            "pass": true,
+            "mask_count": 1,
+            "iou": 0.96
+          },
+          "peak_allocated_mib": 9029.6
+        },
+        "geometry": {
+          "prompt": "Find the 3D boxes for cup.",
+          "max_new_tokens": 112,
+          "document": {
+            "text": "<camera hfov=51.11 vfov=32.11/> <box3d id=\"1\">cup</box3d>",
+            "multi_modal": [
+              {
+                "coordinates": [
+                  {
+                    "mm_ix": 0,
+                    "center": [
+                      -0.020326146680267488,
+                      -0.08563521478482461,
+                      1.1173949068544582
+                    ],
+                    "size": [
+                      0.41,
+                      0.21,
+                      0.41
+                    ],
+                    "rotation": [
+                      [
+                        -0.9924843200918293,
+                        -0.05074021263025383,
+                        0.11135665761011296
+                      ],
+                      [
+                        0.07017565899639198,
+                        0.5094963070541251,
+                        0.857606489004503
+                      ],
+                      [
+                        -0.10025094142341712,
+                        0.8589755199774003,
+                        -0.5021063680369661
+                      ]
+                    ],
+                    "time": null,
+                    "object_id": null,
+                    "bbox_2d": null,
+                    "reference_point_2d": [
+                      314.6739130434783,
+                      218.47826086956525
+                    ],
+                    "center_2d": [
+                      288.5869565217391,
+                      146.73913043478262
+                    ],
+                    "depth": 1.1173949068544582,
+                    "mask_2d": null,
+                    "center_2d_norm": [
+                      0.4809782608695652,
+                      0.36684782608695654
+                    ],
+                    "reference_point_2d_norm": [
+                      0.5244565217391305,
+                      0.5461956521739131
+                    ],
+                    "bbox_2d_norm": null
+                  }
+                ],
+                "label": "cup",
+                "K": [
+                  [
+                    627.4124089981902,
+                    0.0,
+                    300.0
+                  ],
+                  [
+                    0.0,
+                    694.9643851113441,
+                    200.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "confidence": 0.998847347102128,
+                "type": "bounding_boxes_3d",
+                "grounding_id": 1,
+                "text": "<box3d coords=\"<|PATCH_484|><|SUBPATCH_2|><|LOC_0|><|CENTER_PATCH_391|><|SUBPATCH_0|><|LOC_3|>0.111 0.41 0.21 0.41 -0.99 0.07 -0.10 -0.05 0.51 0.86 <|PATCH_32768|>\">cup</box3d>"
+              },
+              {
+                "type": "camera_intrinsics",
+                "label": null,
+                "coordinates": [
+                  {
+                    "mm_ix": 0,
+                    "hfov": 51.11,
+                    "vfov": 32.11
+                  }
+                ]
+              }
+            ],
+            "type": "text"
+          },
+          "input_tokens": 769,
+          "generated_tokens": 91,
+          "total_s": 4.085,
+          "prompt_tok_s": 783.32,
+          "decode_tok_s": 29.72,
+          "result": {
+            "structured_output": true,
+            "box_count": 1
+          },
+          "peak_allocated_mib": 9029.6
+        },
+        "two_images": {
+          "prompt": "Which image has a cup of coffee, the first or the second? Start with First or Second.",
+          "max_new_tokens": 48,
+          "document": {
+            "text": "Second.",
+            "multi_modal": [],
+            "type": "text"
+          },
+          "input_tokens": 1538,
+          "generated_tokens": 3,
+          "total_s": 1.778,
+          "prompt_tok_s": 987.47,
+          "decode_tok_s": 17.9,
+          "result": {
+            "pass": true
+          },
+          "peak_allocated_mib": 9116.2
+        },
+        "video_direction": {
+          "prompt": "In which horizontal direction does the red circle move? Answer briefly.",
+          "max_new_tokens": 48,
+          "frames": 8,
+          "document": {
+            "text": "The red circle moves to the right.",
+            "multi_modal": [],
+            "type": "text"
+          },
+          "input_tokens": 710,
+          "generated_tokens": 9,
+          "total_s": 1.406,
+          "prompt_tok_s": 711.03,
+          "decode_tok_s": 24.84,
+          "result": {
+            "pass": true
+          },
+          "peak_allocated_mib": 9294.3
+        },
+        "video_tracking": {
+          "prompt": "Track the red circle.",
+          "max_new_tokens": 232,
+          "frames": 8,
+          "document": {
+            "text": "<tracks id=\"1\">red circle</tracks>",
+            "multi_modal": [
+              {
+                "coordinates": [
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 0.0,
+                    "x": 54.51851851851852,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.10648148148148148,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 0.5,
+                    "x": 82.96296296296296,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.16203703703703703,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 1.0,
+                    "x": 111.4074074074074,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.2175925925925926,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 1.5,
+                    "x": 139.85185185185185,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.27314814814814814,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 2.0,
+                    "x": 168.2962962962963,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.3287037037037037,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 2.5,
+                    "x": 196.74074074074073,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.38425925925925924,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 3.0,
+                    "x": 225.1851851851852,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.4398148148148148,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 3.5,
+                    "x": 248.88888888888889,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.4861111111111111,
+                    "y_norm": 0.49537037037037035
+                  }
+                ],
+                "label": "red circle",
+                "confidence": 0.999989385734807,
+                "type": "video_tracks",
+                "grounding_id": 1,
+                "text": "<tracks coords=\"<|PATCH_36|><|SUBPATCH_5|><|LOC_14|>0<|PATCH_118|><|SUBPATCH_4|><|LOC_5|>0<|PATCH_199|><|SUBPATCH_5|><|LOC_14|>0<|PATCH_281|><|SUBPATCH_4|><|LOC_5|>0<|PATCH_362|><|SUBPATCH_5|><|LOC_13|>0<|PATCH_444|><|SUBPATCH_4|><|LOC_5|>0<|PATCH_525|><|SUBPATCH_5|><|LOC_13|>0<|PATCH_607|><|SUBPATCH_4|><|LOC_1|>0<|PATCH_32768|>\">red circle</tracks>"
+              }
+            ],
+            "type": "text"
+          },
+          "input_tokens": 702,
+          "generated_tokens": 44,
+          "total_s": 2.574,
+          "prompt_tok_s": 696.12,
+          "decode_tok_s": 28.98,
+          "result": {
+            "pass": true,
+            "points": 8,
+            "matched_frames": 8,
+            "frames": 8
+          },
+          "peak_allocated_mib": 9294.3
+        },
+        "video_tracking_24_frames": {
+          "prompt": "Track the red circle.",
+          "max_new_tokens": 256,
+          "frames": 24,
+          "document": {
+            "text": "<tracks id=\"1\">red circle</tracks>",
+            "multi_modal": [
+              {
+                "coordinates": [
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 0.0,
+                    "x": 54.51851851851852,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.10648148148148148,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 0.5,
+                    "x": 73.48148148148148,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.14351851851851852,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 1.0,
+                    "x": 87.70370370370371,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.1712962962962963,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 1.5,
+                    "x": 106.66666666666667,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.20833333333333334,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 2.0,
+                    "x": 120.88888888888889,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.2361111111111111,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 2.5,
+                    "x": 139.85185185185185,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.27314814814814814,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 3.0,
+                    "x": 154.07407407407408,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.30092592592592593,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 3.5,
+                    "x": 173.03703703703704,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.33796296296296297,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 4.0,
+                    "x": 192.0,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.375,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 4.5,
+                    "x": 206.22222222222223,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.4027777777777778,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 5.0,
+                    "x": 225.1851851851852,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.4398148148148148,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 5.5,
+                    "x": 244.14814814814815,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.47685185185185186,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 6.0,
+                    "x": 258.3703703703704,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.5046296296296297,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 6.5,
+                    "x": 277.3333333333333,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.5416666666666666,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 7.0,
+                    "x": 291.55555555555554,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.5694444444444444,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 7.5,
+                    "x": 310.51851851851853,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.6064814814814815,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 8.0,
+                    "x": 324.74074074074076,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.6342592592592593,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 8.5,
+                    "x": 343.7037037037037,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.6712962962962963,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 9.0,
+                    "x": 362.6666666666667,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.7083333333333334,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 9.5,
+                    "x": 376.8888888888889,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.7361111111111112,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 10.0,
+                    "x": 395.85185185185185,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.7731481481481481,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 10.5,
+                    "x": 410.0740740740741,
+                    "y": 145.33333333333334,
+                    "x_norm": 0.8009259259259259,
+                    "y_norm": 0.5046296296296297
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 11.0,
+                    "x": 429.037037037037,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.8379629629629629,
+                    "y_norm": 0.49537037037037035
+                  },
+                  {
+                    "mm_ix": 0,
+                    "object_id": 0,
+                    "time": 11.5,
+                    "x": 448.0,
+                    "y": 142.66666666666666,
+                    "x_norm": 0.875,
+                    "y_norm": 0.49537037037037035
+                  }
+                ],
+                "label": "red circle",
+                "confidence": 0.9999977158918227,
+                "type": "video_tracks",
+                "grounding_id": 1,
+                "text": "<tracks coords=\"<|PATCH_36|><|SUBPATCH_5|><|LOC_14|>0<|PATCH_118|><|SUBPATCH_3|><|LOC_14|>0<|PATCH_199|><|SUBPATCH_4|><|LOC_10|>0<|PATCH_280|><|SUBPATCH_5|><|LOC_10|>0<|PATCH_362|><|SUBPATCH_3|><|LOC_6|>0<|PATCH_443|><|SUBPATCH_4|><|LOC_6|>0<|PATCH_524|><|SUBPATCH_5|><|LOC_2|>0<|PATCH_606|><|SUBPATCH_3|><|LOC_2|>0<|PATCH_687|><|SUBPATCH_4|><|LOC_2|>0<|PATCH_768|><|SUBPATCH_4|><|LOC_14|>0<|PATCH_849|><|SUBPATCH_5|><|LOC_14|>0<|PATCH_931|><|SUBPATCH_3|><|LOC_14|>0<|PATCH_1012|><|SUBPATCH_4|><|LOC_10|>0<|PATCH_1093|><|SUBPATCH_5|><|LOC_9|>0<|PATCH_1175|><|SUBPATCH_3|><|LOC_5|>0<|PATCH_1256|><|SUBPATCH_4|><|LOC_5|>0<|PATCH_1337|><|SUBPATCH_5|><|LOC_1|>0<|PATCH_1419|><|SUBPATCH_3|><|LOC_2|>0<|PATCH_1500|><|SUBPATCH_4|><|LOC_2|>0<|PATCH_1581|><|SUBPATCH_4|><|LOC_14|>0<|PATCH_1662|><|SUBPATCH_5|><|LOC_13|>0<|PATCH_1744|><|SUBPATCH_3|><|LOC_10|>0<|PATCH_1825|><|SUBPATCH_4|><|LOC_9|>0<|PATCH_1906|><|SUBPATCH_5|><|LOC_9|>0<|PATCH_32768|>\">red circle</tracks>"
+              }
+            ],
+            "type": "text"
+          },
+          "input_tokens": 2082,
+          "generated_tokens": 108,
+          "total_s": 6.426,
+          "prompt_tok_s": 852.82,
+          "decode_tok_s": 27.59,
+          "result": {
+            "pass": true,
+            "points": 24,
+            "matched_frames": 24,
+            "frames": 24
+          },
+          "peak_allocated_mib": 10066.4
+        }
+      },
+      "warm": {
+        "ocr": {
+          "median_s": 0.968,
+          "peak_allocated_mib": 9029.6,
+          "samples": [
+            {
+              "input_tokens": 776,
+              "generated_tokens": 5,
+              "total_s": 0.972,
+              "prompt_tok_s": 1128.26,
+              "decode_tok_s": 21.47,
+              "peak_allocated_mib": 9029.6
+            },
+            {
+              "input_tokens": 776,
+              "generated_tokens": 5,
+              "total_s": 0.968,
+              "prompt_tok_s": 1128.45,
+              "decode_tok_s": 21.31,
+              "peak_allocated_mib": 9029.6
+            },
+            {
+              "input_tokens": 776,
+              "generated_tokens": 5,
+              "total_s": 0.966,
+              "prompt_tok_s": 1130.8,
+              "decode_tok_s": 21.33,
+              "peak_allocated_mib": 9029.6
+            }
+          ]
+        },
+        "two_images": {
+          "median_s": 1.557,
+          "peak_allocated_mib": 9116.2,
+          "samples": [
+            {
+              "input_tokens": 1538,
+              "generated_tokens": 3,
+              "total_s": 1.547,
+              "prompt_tok_s": 1159.85,
+              "decode_tok_s": 18.06,
+              "peak_allocated_mib": 9116.2
+            },
+            {
+              "input_tokens": 1538,
+              "generated_tokens": 3,
+              "total_s": 1.557,
+              "prompt_tok_s": 1158.6,
+              "decode_tok_s": 17.98,
+              "peak_allocated_mib": 9116.2
+            },
+            {
+              "input_tokens": 1538,
+              "generated_tokens": 3,
+              "total_s": 1.561,
+              "prompt_tok_s": 1156.0,
+              "decode_tok_s": 18.03,
+              "peak_allocated_mib": 9116.2
+            }
+          ]
+        },
+        "video_tracking": {
+          "median_s": 2.341,
+          "peak_allocated_mib": 9294.3,
+          "samples": [
+            {
+              "input_tokens": 702,
+              "generated_tokens": 44,
+              "total_s": 2.339,
+              "prompt_tok_s": 911.05,
+              "decode_tok_s": 28.89,
+              "peak_allocated_mib": 9294.3
+            },
+            {
+              "input_tokens": 702,
+              "generated_tokens": 44,
+              "total_s": 2.347,
+              "prompt_tok_s": 905.02,
+              "decode_tok_s": 28.84,
+              "peak_allocated_mib": 9294.3
+            },
+            {
+              "input_tokens": 702,
+              "generated_tokens": 44,
+              "total_s": 2.341,
+              "prompt_tok_s": 910.93,
+              "decode_tok_s": 28.87,
+              "peak_allocated_mib": 9294.3
+            }
+          ]
+        },
+        "video_tracking_24_frames": {
+          "median_s": 6.206,
+          "peak_allocated_mib": 10066.4,
+          "samples": [
+            {
+              "input_tokens": 2082,
+              "generated_tokens": 108,
+              "total_s": 6.19,
+              "prompt_tok_s": 950.82,
+              "decode_tok_s": 27.48,
+              "peak_allocated_mib": 10066.4
+            },
+            {
+              "input_tokens": 2082,
+              "generated_tokens": 108,
+              "total_s": 6.206,
+              "prompt_tok_s": 944.97,
+              "decode_tok_s": 27.46,
+              "peak_allocated_mib": 10066.4
+            },
+            {
+              "input_tokens": 2082,
+              "generated_tokens": 108,
+              "total_s": 6.206,
+              "prompt_tok_s": 947.19,
+              "decode_tok_s": 27.43,
+              "peak_allocated_mib": 10066.4
+            }
+          ]
+        }
+      },
+      "whole_gpu_peak_sampled_mib": 11747,
+      "whole_gpu_sampling_interval_ms": 200,
+      "checkpoint_files": {
+        "revision": "fe6fb4e9a4bc49aa7a61eafa22bed9f5fcf50b77",
+        "weights": [
+          {
+            "file": "model-00001-of-00002.safetensors",
+            "bytes": 5359861741,
+            "sha256": "0d24660586aa1a707e598784acaf089817d2e0a802c0fcf636e08efb88ccebf6"
+          },
+          {
+            "file": "model-00002-of-00002.safetensors",
+            "bytes": 1150720335,
+            "sha256": "4bdb523bfa54f5fc6e82e50dac0b30152f59f96bf46cf07801debc6ff4da34fd"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "recommendation": {
+    "default": "allenai/Molmo3-4B",
+    "configuration": "MLX affine 4-bit on CUDA, batch 1, max 8 image crops",
+    "reason": "The same scored capabilities in the smoke suite with lower latency and peak allocation.",
+    "eight_b": "Fits all tested requests. Whole-device memory peaked within about 0.5 GiB of capacity in 200 ms samples."
+  }
 }

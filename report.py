@@ -194,6 +194,8 @@ def other_models_section():
         if not entries:
             continue
         out.append(f"### {heading}\n")
+        if key == "vlms" and summary.get("vlms_note"):
+            out.append(summary["vlms_note"] + "\n")
         out.append("| Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |")
         out.append("|---|---|---|---|---|---|---|")
         for item in entries:

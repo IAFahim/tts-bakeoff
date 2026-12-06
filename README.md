@@ -341,9 +341,12 @@ Benchmarked standalone on the same RTX 3060 12 GB + Ryzen 5 8500G machine (no se
 
 ### Vision-language models
 
+**Molmo3-4B is the default for this RTX 3060.** Both 4-bit variants passed the nine scored smoke tests. 4B was faster on all four warm comparisons and had 2.37 GiB less peak MLX allocation. The 8B run fit, with about 0.5 GiB of VRAM headroom at its sampled peak.
+
 | Model | Scope / Config | Speed | Memory | Quality / Notes | License | Raw data |
 |---|---|---|---|---|---|---|
 | [Molmo3-4B](https://huggingface.co/allenai/Molmo3-4B) | MLX affine 4-bit, CUDA, batch 1, max 8 image crops | 0.68 s OCR, 1.65 s 8-frame track, 4.50 s 24-frame track (warm medians) | 3.70 GiB loaded, 7.47 GiB peak allocated | 9/9 scored checks, structured 3D box, mask IoU 0.959, 24/24 frames tracked, [grounding preview](other-models/molmo3-grounding.png) | Apache-2.0 | [json](other-models/molmo3.json) |
+| [Molmo3-8B](https://huggingface.co/allenai/Molmo3-8B) | MLX affine 4-bit, CUDA, batch 1, max 8 image crops | 0.97 s OCR, 2.34 s 8-frame track, 6.21 s 24-frame track (warm medians) | 6.06 GiB loaded, 9.83 GiB peak allocated | 9/9 scored checks, structured 3D box, mask IoU 0.960, 24/24 frames tracked | Apache-2.0 | [json](other-models/molmo3.json) |
 
 ### Speech-to-Text (STT / ASR)
 

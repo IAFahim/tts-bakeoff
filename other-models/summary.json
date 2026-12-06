@@ -97,6 +97,17 @@
       "memory": "3.70 GiB loaded, 7.47 GiB peak allocated",
       "quality": "9/9 scored checks, structured 3D box, mask IoU 0.959, 24/24 frames tracked, [grounding preview](other-models/molmo3-grounding.png)",
       "file": "other-models/molmo3.json"
+    },
+    {
+      "name": "Molmo3-8B",
+      "repo": "allenai/Molmo3-8B",
+      "license": "Apache-2.0",
+      "quant_or_scope": "MLX affine 4-bit, CUDA, batch 1, max 8 image crops",
+      "speed": "0.97 s OCR, 2.34 s 8-frame track, 6.21 s 24-frame track (warm medians)",
+      "memory": "6.06 GiB loaded, 9.83 GiB peak allocated",
+      "quality": "9/9 scored checks, structured 3D box, mask IoU 0.960, 24/24 frames tracked",
+      "file": "other-models/molmo3.json"
     }
-  ]
+  ],
+  "vlms_note": "**Molmo3-4B is the default for this RTX 3060.** Both 4-bit variants passed the nine scored smoke tests. 4B was faster on all four warm comparisons and had 2.37 GiB less peak MLX allocation. The 8B run fit, with about 0.5 GiB of VRAM headroom at its sampled peak."
 }
