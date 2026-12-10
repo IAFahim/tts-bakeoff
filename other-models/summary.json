@@ -34,10 +34,10 @@
       "name": "Nanbeige4.3-3B (Q4_K_M)",
       "repo": "Nanbeige/Nanbeige4.3-3B",
       "license": "Apache-2.0",
-      "quant_or_scope": "Official Q4_K_M (2.60 GiB), Ryzen 5 8500G CPU (6 threads), 16K ctx (q5_1 KV)",
-      "speed": "12.24 tok/s warm median (12.23–12.24); 1.9K prompt prefill 16.0 tok/s",
-      "memory": "5,169 MiB peak process RSS, CPU only",
-      "quality": "3/6 checks. Passed TTL/LRU code, tool call, 3-turn telesales. Missed strict JSON, Diophantine math, exact-format context retrieval. Retrieved the correct code with extra text. Schema-constrained JSON passed.",
+      "quant_or_scope": "Official Q4_K_M (2.60 GiB), Ryzen 5 8500G CPU and RTX 3060 CUDA, 16K ctx (q5_1 CUDA KV)",
+      "speed": "GPU 62.34 tok/s warm median (5.09× CPU). CPU 12.24 tok/s. GPU 9.6K prompt prefill 1542.1 tok/s",
+      "memory": "3,599 MiB peak device VRAM. CPU 5,169 MiB peak RSS",
+      "quality": "3/6 strict checks on GPU, 3/6 on CPU. 9.6K code found with extra text. Schema-constrained JSON passed.",
       "file": "other-models/nanbeige43-3b.json"
     },
     {
