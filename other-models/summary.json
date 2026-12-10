@@ -31,6 +31,16 @@
       "file": "other-models/minicpm5.json"
     },
     {
+      "name": "Nanbeige4.3-3B (Q4_K_M)",
+      "repo": "Nanbeige/Nanbeige4.3-3B",
+      "license": "Apache-2.0",
+      "quant_or_scope": "Official Q4_K_M (2.60 GiB), Ryzen 5 8500G CPU (6 threads), 16K ctx (q5_1 KV)",
+      "speed": "12.24 tok/s warm median (12.23–12.24); 1.9K prompt prefill 16.0 tok/s",
+      "memory": "5,169 MiB peak process RSS, CPU only",
+      "quality": "3/6 checks. Passed TTL/LRU code, tool call, 3-turn telesales. Missed strict JSON, Diophantine math, exact-format context retrieval. Retrieved the correct code with extra text. Schema-constrained JSON passed.",
+      "file": "other-models/nanbeige43-3b.json"
+    },
+    {
       "name": "LFM3-1.7B-Looped (Q8_0 + DSpark)",
       "repo": "vaultpls/LFM3-1.7B-Looped",
       "license": "LFM 1.0 (other)",

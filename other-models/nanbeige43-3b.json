@@ -1,0 +1,849 @@
+{
+  "bench_date": "2026-12-11",
+  "model": "Nanbeige/Nanbeige4.3-3B",
+  "weights_repo": "Nanbeige/Nanbeige4.3-3B-GGUF",
+  "license": "Apache-2.0",
+  "revision": "fe50591c889c2beeb957f0bc39a9bec23783846f",
+  "weights": {
+    "file": "Nanbeige4.3-3B-Q4_K_M.gguf",
+    "bytes": 2793675360,
+    "sha256": "13e6af49c47760a4f05cb438ca6d0828ff351f937e9f3fd78ae87a54b23c67d8"
+  },
+  "host": {
+    "cpu": "AMD Ryzen 5 8500G",
+    "ram_gib": 30
+  },
+  "runtime": {
+    "engine": "llama.cpp 1.1.1-dev b13151 (f7c9e791e)",
+    "image_digest": "sha256:a43fd2e2f8bb0caf7cf5ba80cbd017e4ba350ee72cfa91dcde8777b6950b444b",
+    "device": "CPU",
+    "gpu_layers": 0,
+    "decode_threads": 6,
+    "batch_threads": 6,
+    "ctx": 16384,
+    "slots": 1,
+    "flash_attention": true,
+    "kv_cache": {
+      "k": "q5_1",
+      "v": "q5_1"
+    },
+    "prompt_cache_reuse": false
+  },
+  "warm_decode": {
+    "samples_tok_s": [
+      12.24483306510097,
+      12.226687915071247,
+      12.236309923564065
+    ],
+    "median_tok_s": 12.24,
+    "min_tok_s": 12.23,
+    "max_tok_s": 12.24
+  },
+  "memory": {
+    "peak_process_rss_mib": 5169,
+    "process_rss_after_mib": 5169,
+    "scope": "Linux process high-water RSS including mapped weights"
+  },
+  "score": {
+    "passed": 3,
+    "total": 6,
+    "checks": {
+      "TTL/LRU code": true,
+      "strict JSON": false,
+      "Diophantine math": false,
+      "tool call": true,
+      "3-turn telesales": true,
+      "exact-format context retrieval": false
+    }
+  },
+  "supplemental_checks": {
+    "json_schema_followup": true,
+    "math_thinking_disabled_followup": false
+  },
+  "excluded_during_restart": [
+    "context_retrieval",
+    "json_schema_followup",
+    "math_thinking_disabled_followup"
+  ],
+  "notes": [
+    "CPU-only smoke benchmark. The RTX 3060 was occupied by MiniCPM.",
+    "Warm decode is the server-reported generation throughput across three non-thinking requests.",
+    "Six scored tasks cover the categories used by earlier reports, with explicit fixtures and grading rules.",
+    "The long-context trial was shortened after the first 2,048 tokens of the initial prompt took about 135 seconds on CPU. Only the completed shorter run is scored.",
+    "The unstructured JSON reply used Markdown fences. The thinking math response exhausted its cap before a final answer.",
+    "The exact-match retrieval check failed on formatting: the response contained Cobalt-Falcon-492 with a label and period.",
+    "The schema-constrained JSON follow-up passed. The math follow-up with reasoning disabled returned incorrect pairs.",
+    "The telesales grade checks requested facts. The final response hit its token cap.",
+    "Model-generated code was evaluated in an isolated, network-disabled container.",
+    "No repair was scheduled and the quote tool was only checked for valid function arguments."
+  ],
+  "results": [
+    {
+      "name": "warmup",
+      "thinking": false,
+      "max_tokens": 24,
+      "wall_seconds": 2.542,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 780.368,
+        "prompt_per_token_ms": 16.964521739130436,
+        "prompt_per_second": 58.9465482951633,
+        "predicted_n": 24,
+        "predicted_ms": 1757.32,
+        "predicted_per_token_ms": 76.40521739130435,
+        "predicted_per_second": 13.088111442423692
+      },
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 46,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "Here is a one-sentence greeting for the operator:\n\n**\"Hello Operator, welcome — how may I assist"
+      },
+      "passed": null,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with a one-sentence greeting for the operator."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 24,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "warm_decode_1",
+      "thinking": false,
+      "max_tokens": 192,
+      "wall_seconds": 16.495,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 55,
+        "prompt_ms": 893.825,
+        "prompt_per_token_ms": 16.25136363636364,
+        "prompt_per_second": 61.533297905070896,
+        "predicted_n": 192,
+        "predicted_ms": 15598.416,
+        "predicted_per_token_ms": 81.66709947643979,
+        "predicted_per_second": 12.24483306510097
+      },
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 192,
+        "prompt_tokens": 55,
+        "total_tokens": 247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "Here is a 350-word guide for labeling herb seedling trays, written in complete sentences as requested.\n\n---\n\n## Guide: Labeling Herb Seedling Trays\n\nLabeling herb seedling trays is essential for accurate identification, efficient inventory management, and proper care during cultivation. Proper labeling ensures growers can distinguish varieties, track growth stages, and maintain organized records across production cycles. Follow these steps to label trays effectively.\n\n**Step 1: Gather Necessary Supplies**\nBegin by collecting the appropriate materials. You will need durable labels or sticker sheets, a fine-tip marker or permanent pen, and a clear writing surface such as a clipboard or printed label templates. Selecting labels that withstand moisture and sunlight is critical, as herb seedlings are frequently exposed to humid environments.\n\n**Step 2: Identify Required Information**\nEach herb seedling tray label must contain essential details to support consistent handling. Include the following key data points in"
+      },
+      "passed": null,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 350-word guide for labeling trays of herb seedlings. Use complete sentences."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 192,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "warm_decode_2",
+      "thinking": false,
+      "max_tokens": 192,
+      "wall_seconds": 16.517,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 55,
+        "prompt_ms": 893.228,
+        "prompt_per_token_ms": 16.24050909090909,
+        "prompt_per_second": 61.57442444706167,
+        "predicted_n": 192,
+        "predicted_ms": 15621.565,
+        "predicted_per_token_ms": 81.78829842931937,
+        "predicted_per_second": 12.226687915071247
+      },
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 192,
+        "prompt_tokens": 55,
+        "total_tokens": 247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "Here is a 350-word guide for labeling herb seedling trays, written in complete sentences as requested.\n\n---\n\n## Guide: Labeling Herb Seedling Trays\n\nLabeling herb seedling trays is essential for accurate identification, efficient inventory management, and proper care during cultivation. Proper labeling ensures growers can distinguish varieties, track growth stages, and maintain organized records across production cycles. Follow these steps to label trays effectively.\n\n**Step 1: Gather Necessary Supplies**\nBegin by collecting the appropriate materials. You will need durable labels or sticker sheets, a fine-tip marker or permanent pen, and a clear writing surface such as a clipboard or printed label templates. Selecting labels that withstand moisture and sunlight is critical, as herb seedlings are frequently exposed to humid environments.\n\n**Step 2: Identify Required Information**\nEach herb seedling tray label must contain essential details to support consistent handling. Include the following key data points in"
+      },
+      "passed": null,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 350-word guide for labeling trays of herb seedlings. Use complete sentences."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 192,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "warm_decode_3",
+      "thinking": false,
+      "max_tokens": 192,
+      "wall_seconds": 16.507,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 55,
+        "prompt_ms": 895.015,
+        "prompt_per_token_ms": 16.273,
+        "prompt_per_second": 61.45148405333988,
+        "predicted_n": 192,
+        "predicted_ms": 15609.281,
+        "predicted_per_token_ms": 81.72398429319372,
+        "predicted_per_second": 12.236309923564065
+      },
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 192,
+        "prompt_tokens": 55,
+        "total_tokens": 247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "Here is a 350-word guide for labeling herb seedling trays, written in complete sentences as requested.\n\n---\n\n## Guide: Labeling Herb Seedling Trays\n\nLabeling herb seedling trays is essential for accurate identification, efficient inventory management, and proper care during cultivation. Proper labeling ensures growers can distinguish varieties, track growth stages, and maintain organized records across production cycles. Follow these steps to label trays effectively.\n\n**Step 1: Gather Necessary Supplies**\nBegin by collecting the appropriate materials. You will need durable labels or sticker sheets, a fine-tip marker or permanent pen, and a clear writing surface such as a clipboard or printed label templates. Selecting labels that withstand moisture and sunlight is critical, as herb seedlings are frequently exposed to humid environments.\n\n**Step 2: Identify Required Information**\nEach herb seedling tray label must contain essential details to support consistent handling. Include the following key data points in"
+      },
+      "passed": null,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 350-word guide for labeling trays of herb seedlings. Use complete sentences."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 192,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "ttl_lru_code",
+      "thinking": false,
+      "max_tokens": 530,
+      "wall_seconds": 43.379,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 121,
+        "prompt_ms": 2069.386,
+        "prompt_per_token_ms": 17.102363636363638,
+        "prompt_per_second": 58.471449985647915,
+        "predicted_n": 446,
+        "predicted_ms": 41306.963,
+        "predicted_per_token_ms": 92.82463595505618,
+        "predicted_per_second": 10.773002120732041
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 446,
+        "prompt_tokens": 121,
+        "total_tokens": 567,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "```python\nimport time\nfrom collections import OrderedDict\n\n\nclass TTLCache:\n    def __init__(self, capacity, ttl_seconds):\n        self.capacity = capacity\n        self.ttl_seconds = ttl_seconds\n        self._cache = OrderedDict()\n        self._now = time.monotonic()\n\n    def put(self, key, value):\n        now = time.monotonic()\n        # Purge expired entries before updating/replacing\n        self._purge_expired(now)\n\n        if key in self._cache:\n            # Replacing a value refreshes expiry\n            self._cache[key] = (value, now + self.ttl_seconds)\n            self._cache.move_to_end(key)\n        else:\n            if len(self._cache) >= self.capacity:\n                self._purge_expired(now)\n                # Evict least recently used live key\n                self._cache.popitem(last=False)\n            self._cache[key] = (value, now + self.ttl_seconds)\n            self._cache.move_to_end(key)\n\n    def get(self, key):\n        now = time.monotonic()\n        # Purge expired entries before retrieving\n        self._purge_expired(now)\n\n        if key not in self._cache:\n            return None\n\n        value, expiry = self._cache[key]\n        if now > expiry:\n            # Expired entry\n            self._cache.pop(key, None)\n            return None\n\n        # Successful gets update least-recently-used order without extending expiry\n        self._cache.move_to_end(key)\n        return value\n\n    def _purge_expired(self, now):\n        expired_keys = [\n            k for k, (_, expiry) in self._cache.items() if now > expiry\n        ]\n        for k in expired_keys:\n            del self._cache[k]\n```"
+      },
+      "passed": true,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a small Python TTLCache(capacity, ttl_seconds). Implement put(key, value) and get(key), returning None for absent or expired entries. Successful gets update least-recently-used order without extending expiry. Replacing a value refreshes expiry. Purge expired entries before evicting the least recently used live key. Use time.monotonic() and only the standard library. Output only Python code."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 530,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      },
+      "validation": {
+        "passed": true,
+        "tests": {
+          "basic": "pass",
+          "lru": "pass",
+          "expiry_without_extension": "pass",
+          "expired_first": "pass",
+          "replace_refreshes_ttl": "pass"
+        }
+      }
+    },
+    {
+      "name": "strict_json",
+      "thinking": false,
+      "max_tokens": 256,
+      "wall_seconds": 18.896,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 131,
+        "prompt_ms": 2275.073,
+        "prompt_per_token_ms": 17.366969465648854,
+        "prompt_per_second": 57.58056994215131,
+        "predicted_n": 194,
+        "predicted_ms": 16618.16,
+        "predicted_per_token_ms": 86.10445595854922,
+        "predicted_per_second": 11.61380080586539
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 194,
+        "prompt_tokens": 131,
+        "total_tokens": 325,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "```json\n[\n  {\n    \"id\": 1,\n    \"host\": \"node-01\",\n    \"role\": \"web\",\n    \"cpu_cores\": 4,\n    \"ram_gb\": 8,\n    \"state\": \"active\"\n  },\n  {\n    \"id\": 2,\n    \"host\": \"node-02\",\n    \"role\": \"db\",\n    \"cpu_cores\": 8,\n    \"ram_gb\": 32,\n    \"state\": \"active\"\n  },\n  {\n    \"id\": 3,\n    \"host\": \"node-03\",\n    \"role\": \"cache\",\n    \"cpu_cores\": 2,\n    \"ram_gb\": 4,\n    \"state\": \"standby\"\n  }\n]\n```"
+      },
+      "passed": false,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return only a JSON list of three objects. The objects contain exactly id, host, role, cpu_cores, ram_gb, and state. Values are: 1,node-01,web,4,8,active; 2,node-02,db,8,32,active; 3,node-03,cache,2,4,standby. The id, cpu_cores and ram_gb are integers."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 256,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "diophantine_math",
+      "thinking": true,
+      "max_tokens": 768,
+      "wall_seconds": 77.205,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 1111.776,
+        "prompt_per_token_ms": 16.112695652173915,
+        "prompt_per_second": 62.062861583628354,
+        "predicted_n": 768,
+        "predicted_ms": 76091.264,
+        "predicted_per_token_ms": 99.20634159061277,
+        "predicted_per_second": 10.080000773807622
+      },
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 768,
+        "prompt_tokens": 69,
+        "total_tokens": 837,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "We need answer. Need solve. Need be careful. Need return just JSON array of pairs sorted increasing x. Need find every ordered pair positive integers x,y satisfying xy+3x+2y=2027. Need output JSON array of pairs. Let's solve thoroughly.\n\nEquation: xy + 3x + 2y = 2027. Positive integers x,y.\n\nWe can manipulate. (x+2)(y+3)? Compute: (x+2)(y+3)= xy+3x+2y+6. Given LHS =2027. Thus (x+2)(y+3)=2033. Nice. Since x,y positive integers, x+2 >=3, y+3>=4. Need factor pairs of 2033. Need factor 2033. Let's factor. sqrt ~45.09. Test primes. 2033 divisible by? 7: 7*290=2030+? no. 17? 17*119=2023. 2033 mod3: 2+0+3+3=8 no. mod5 no. mod7: 7*290=2030 rem3. mod11: 11*184=2024 rem9. mod13:13*156=2028 rem5. mod17 rem? 17*119=2023 rem10. mod19:19*107=2033? 19*100=1900; *7=133 total2033 yes! So 2033=19*107. Also maybe prime? 107 prime. Factors positive: 1,19,107,2033. Since x+2>=3 and y+3>=4, possible factor pairs (a,b) with a=x+2, b=y+3, a*b=2033, a>=3, b>=4. Divisors a: 1,19,107,2033. a>=3 => 19,107,2033. Corresponding b=2033/a. Need b>=4 yes all. Then x=a-2, y=b-3.\n\nPairs:\na=19 => x=17, b=107 => y=104. Check positive.\na=107 => x=105, b=19 => y=16.\na=2033 => x=2031, b=1 => y=-2 not positive. Exclude because y+3=1 => y=-2. Also a=1 gives x=-1 exclude. a maybe? Need sorted increasing x. So pairs (17,104), (105,16). Wait check equation for (17,104): xy=1768; 3x=51;2y=208 total 2027 yes. (105,16):1680+315+32=2027 yes.\n\nNeed return just JSON array of pairs sorted by increasing x. Format? \"JSON array of pairs\" likely [[17,104],[1"
+      },
+      "passed": false,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Find every ordered pair of positive integers x,y for which xy+3x+2y=2027. Return just the JSON array of pairs, sorted by increasing x."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 768,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "tool_call",
+      "thinking": false,
+      "max_tokens": 160,
+      "wall_seconds": 13.69,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 340,
+        "prompt_ms": 7574.37,
+        "prompt_per_token_ms": 22.27755882352941,
+        "prompt_per_second": 44.88822172669146,
+        "predicted_n": 65,
+        "predicted_ms": 6112.068,
+        "predicted_per_token_ms": 95.5010625,
+        "predicted_per_second": 10.47108769077831
+      },
+      "finish_reason": "tool_calls",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 340,
+        "total_tokens": 405,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "I'll get a repair quote for your broken iPhone 15 screen right away!",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_repair_quote",
+              "arguments": "{\"device\":\"iPhone 15\",\"issue\":\"screen\"}"
+            },
+            "id": "QUeBe9pR9aJQovuImqHy5RuZvHV3Q9Xn"
+          }
+        ]
+      },
+      "passed": true,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "The screen on my iPhone 15 is broken. Please get a quote using the available quote tool."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 160,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_repair_quote",
+              "description": "Return a quote for a phone repair.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "device": {
+                    "type": "string"
+                  },
+                  "issue": {
+                    "type": "string",
+                    "enum": [
+                      "screen",
+                      "battery"
+                    ]
+                  }
+                },
+                "required": [
+                  "device",
+                  "issue"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sales_1",
+      "thinking": false,
+      "max_tokens": 156,
+      "wall_seconds": 11.765,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 153,
+        "prompt_ms": 2744.348,
+        "prompt_per_token_ms": 17.93691503267974,
+        "prompt_per_second": 55.750947037329084,
+        "predicted_n": 107,
+        "predicted_ms": 9017.916,
+        "predicted_per_token_ms": 85.07467924528301,
+        "predicted_per_second": 11.754378727856858
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 153,
+        "total_tokens": 260,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "A screen replacement costs **$149** and takes **90 minutes**.  \nBattery swaps cost **$79** and take **45 minutes**.  \nFor two repairs, the **total is $228** (screen + battery).  \n\nTo book, please provide your **first name** and a **preferred two-hour window** (Mon–Sat, 9 AM–7 PM). A suggested slot is not a confirmed booking. 📱🔧"
+      },
+      "passed": true,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an assistant for a fictional phone repair shop. The iPhone 14 screen replacement costs $149 and takes 90 minutes. Battery swaps cost $79 and take 45 minutes. Both come with a 12-month warranty. For booking, ask for a first name and a preferred two-hour window, Monday through Saturday, 9 AM to 7 PM. A suggested slot is not a confirmed booking. For two repairs, explicitly state the total. Reply in at most three short sentences."
+          },
+          {
+            "role": "user",
+            "content": "Hi, I dropped my iPhone 14 and the glass cracked. How much is a repair and how long does it take?"
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 156,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "sales_2",
+      "thinking": false,
+      "max_tokens": 156,
+      "wall_seconds": 16.969,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 305,
+        "prompt_ms": 6506.724,
+        "prompt_per_token_ms": 21.333521311475412,
+        "prompt_per_second": 46.874586965729605,
+        "predicted_n": 111,
+        "predicted_ms": 10458.337,
+        "predicted_per_token_ms": 95.0757909090909,
+        "predicted_per_second": 10.517924599293368
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 305,
+        "total_tokens": 416,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "Yes, we replace batteries too — a battery swap costs **$79** and takes **45 minutes**.  \nBoth screen replacements and battery swaps come with a **12-month warranty**.  \nFor two repairs (screen + battery), the **total is $228**.  \n\nTo book, please share your **first name** and a **preferred two-hour window** (Mon–Sat, 9 AM–7 PM); a suggested slot is not confirmed. 🔋📱"
+      },
+      "passed": true,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an assistant for a fictional phone repair shop. The iPhone 14 screen replacement costs $149 and takes 90 minutes. Battery swaps cost $79 and take 45 minutes. Both come with a 12-month warranty. For booking, ask for a first name and a preferred two-hour window, Monday through Saturday, 9 AM to 7 PM. A suggested slot is not a confirmed booking. For two repairs, explicitly state the total. Reply in at most three short sentences."
+          },
+          {
+            "role": "user",
+            "content": "Hi, I dropped my iPhone 14 and the glass cracked. How much is a repair and how long does it take?"
+          },
+          {
+            "role": "assistant",
+            "content": "A screen replacement costs **$149** and takes **90 minutes**.  \nBattery swaps cost **$79** and take **45 minutes**.  \nFor two repairs, the **total is $228** (screen + battery).  \n\nTo book, please provide your **first name** and a **preferred two-hour window** (Mon–Sat, 9 AM–7 PM). A suggested slot is not a confirmed booking. 📱🔧"
+          },
+          {
+            "role": "user",
+            "content": "Okay, $149 sounds fine. What if the battery is also getting weak — do you replace batteries too, and is there a warranty?"
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 156,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "sales_3",
+      "thinking": false,
+      "max_tokens": 156,
+      "wall_seconds": 28.067,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 457,
+        "prompt_ms": 11657.573,
+        "prompt_per_token_ms": 25.508912472647705,
+        "prompt_per_second": 39.201984838525135,
+        "predicted_n": 156,
+        "predicted_ms": 16406.523,
+        "predicted_per_token_ms": 105.84853548387098,
+        "predicted_per_second": 9.447461841853999
+      },
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 156,
+        "prompt_tokens": 457,
+        "total_tokens": 613,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "Here's your booking summary and what's still needed:\n\n**Booking Request — Saturday, ~10 AM**\n- **Repairs:** Screen replacement ($149) + Battery swap ($79)\n- **Total:** **$228**\n- **Estimated time:** 90 min (screen) + 45 min (battery) — schedule accordingly within your 2-hour window\n\n**What else do you need?**\n1. **Preferred two-hour window confirmation** — You mentioned ~10 AM Saturday; please confirm the exact start time (e.g., 10:00 AM–12:00 PM) so we lock the slot.\n2. **Contact/verification"
+      },
+      "passed": true,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an assistant for a fictional phone repair shop. The iPhone 14 screen replacement costs $149 and takes 90 minutes. Battery swaps cost $79 and take 45 minutes. Both come with a 12-month warranty. For booking, ask for a first name and a preferred two-hour window, Monday through Saturday, 9 AM to 7 PM. A suggested slot is not a confirmed booking. For two repairs, explicitly state the total. Reply in at most three short sentences."
+          },
+          {
+            "role": "user",
+            "content": "Hi, I dropped my iPhone 14 and the glass cracked. How much is a repair and how long does it take?"
+          },
+          {
+            "role": "assistant",
+            "content": "A screen replacement costs **$149** and takes **90 minutes**.  \nBattery swaps cost **$79** and take **45 minutes**.  \nFor two repairs, the **total is $228** (screen + battery).  \n\nTo book, please provide your **first name** and a **preferred two-hour window** (Mon–Sat, 9 AM–7 PM). A suggested slot is not a confirmed booking. 📱🔧"
+          },
+          {
+            "role": "user",
+            "content": "Okay, $149 sounds fine. What if the battery is also getting weak — do you replace batteries too, and is there a warranty?"
+          },
+          {
+            "role": "assistant",
+            "content": "Yes, we replace batteries too — a battery swap costs **$79** and takes **45 minutes**.  \nBoth screen replacements and battery swaps come with a **12-month warranty**.  \nFor two repairs (screen + battery), the **total is $228**.  \n\nTo book, please share your **first name** and a **preferred two-hour window** (Mon–Sat, 9 AM–7 PM); a suggested slot is not confirmed. 🔋📱"
+          },
+          {
+            "role": "user",
+            "content": "Let's book both for Saturday morning around 10 AM. My name is Priya — what else do you need?"
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 156,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    },
+    {
+      "name": "context_retrieval",
+      "thinking": false,
+      "max_tokens": 36,
+      "wall_seconds": 122.037,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1910,
+        "prompt_ms": 119577.767,
+        "prompt_per_token_ms": 62.6061607329843,
+        "prompt_per_second": 15.972868936413573,
+        "predicted_n": 14,
+        "predicted_ms": 2453.329,
+        "predicted_per_token_ms": 188.71761538461539,
+        "predicted_per_second": 5.29892240298794
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 1910,
+        "total_tokens": 1924,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "Dispatch clearance certificate: Cobalt-Falcon-492."
+      },
+      "passed": false,
+      "request": {
+        "messages": null,
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 36,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false,
+        "fixture_recipe": "61 lines generated by context_prompt in benchmark.py, with one dispatch reference at index 31 and query asking for the exact certificate.",
+        "fixture_sha256": "f10120cc8321b23308683d7f330316ab58faa0e7617cc40a23a34a259a274e2b",
+        "fixture_generator": "For n in range(61), cycle stations Juniper Hawthorn Spruce Larch Aspen Willow Cedar, cycle tasks shelf labels / packing slips / barcode printouts / shipping tags / paper rolls, and compute route=(47*n+19)%373. Format each line as: Entry {n}: {station} station checked {task} for road lot {route}. The count and condition were recorded at the relay depot. After line 31 insert: Dispatch clearance certificate: Cobalt-Falcon-492. Join with LF. Append two LFs and: Return only the exact dispatch clearance certificate."
+      }
+    },
+    {
+      "name": "json_schema_followup",
+      "thinking": false,
+      "max_tokens": 192,
+      "wall_seconds": 5.756,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 72,
+        "prompt_ms": 1192.996,
+        "prompt_per_token_ms": 16.56938888888889,
+        "prompt_per_second": 60.35225600085833,
+        "predicted_n": 59,
+        "predicted_ms": 4557.803,
+        "predicted_per_token_ms": 78.58281034482758,
+        "predicted_per_second": 12.725429335142392
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 72,
+        "total_tokens": 131,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "{\n  \"id\": 1,\n  \"host\": \"node-01\",\n  \"role\": \"web\",\n  \"cpu_cores\": 4,\n  \"ram_gb\": 8,\n  \"state\": \"active\"\n}"
+      },
+      "passed": true,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return one JSON object with the following data: id 1, host node-01, role web, cpu_cores 4, ram_gb 8 and state active."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 192,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "HostRecord",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "host": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "cpu_cores": {
+                  "type": "integer"
+                },
+                "ram_gb": {
+                  "type": "integer"
+                },
+                "state": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "host",
+                "role",
+                "cpu_cores",
+                "ram_gb",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "math_thinking_disabled_followup",
+      "thinking": false,
+      "max_tokens": 224,
+      "wall_seconds": 10.021,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 73,
+        "prompt_ms": 1200.551,
+        "prompt_per_token_ms": 16.44590410958904,
+        "prompt_per_second": 60.80541351429469,
+        "predicted_n": 111,
+        "predicted_ms": 8818.003,
+        "predicted_per_token_ms": 80.16366363636364,
+        "predicted_per_second": 12.474479765996904
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 73,
+        "total_tokens": 184,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "assistant": {
+        "role": "assistant",
+        "content": "```json\n[\n  [1, 1007],\n  [2, 998],\n  [3, 991],\n  [4, 984],\n  [5, 977],\n  [6, 969],\n  [7, 961],\n  [8, 953],\n  [9, 945],\n  [10, 937]\n]\n```"
+      },
+      "passed": false,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Find every ordered pair of positive integers x,y for which xy+3x+2y=2027. Return just the JSON array of pairs, sorted by increasing x."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 224,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false
+      }
+    }
+  ]
+}
